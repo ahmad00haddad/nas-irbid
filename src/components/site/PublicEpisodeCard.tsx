@@ -62,7 +62,7 @@ export function PublicEpisodeCard({ episode, asPreview = false }: { episode: Pub
             alt={`صورة حلقة ${episode.title}`}
             width={480}
             height={360}
-            className="h-full w-full object-cover ease-out group-hover:scale-[1.07] sepia-[0.12] duration-[900ms]"
+            className="h-full w-full object-cover elastic-zoom sepia-[0.12]"
           />
         ) : (
           <div className="flex h-full items-center justify-center pattern-geo" aria-hidden="true">
@@ -73,12 +73,12 @@ export function PublicEpisodeCard({ episode, asPreview = false }: { episode: Pub
 
         {/* hover CTA */}
         {!asPreview && (
-          <span className="pointer-events-none absolute inset-x-0 bottom-0 flex translate-y-3 items-center justify-center gap-2 pb-16 text-sm font-bold text-white opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+          <span className="pointer-events-none absolute inset-x-0 bottom-0 flex translate-y-3 items-center justify-center gap-2 pb-16 text-sm font-bold text-white opacity-0 elastic-move group-hover:translate-y-0 group-hover:opacity-100">
             شاهد الحلقة
           </span>
         )}
 
-        <div className="absolute bottom-4 right-4 flex h-11 w-11 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-glow transition duration-500 group-hover:scale-110">
+        <div className="absolute bottom-4 right-4 flex h-11 w-11 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-glow elastic-move group-hover:scale-110">
           <Play size={16} fill="currentColor" />
         </div>
 

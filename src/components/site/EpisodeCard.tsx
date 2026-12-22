@@ -11,7 +11,7 @@ export function EpisodeCard({ ep }: { ep: Episode }) {
           loading="lazy"
           width={480}
           height={640}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+          className="w-full h-full object-cover elastic-zoom"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-card via-card/20 to-transparent" />
         <div className="absolute top-5 right-5 px-3 py-1 rounded-full bg-background/85 backdrop-blur border border-accent/40">

@@ -167,20 +167,15 @@ function Index() {
 
   return (
     <>
-      {/* الاسم مكتوب في الهيدر فقط. هنا النون، وضيوف البرنامج مكان نقطتها */}
-      <section className="relative w-full pt-8 md:pt-12">
-        <div className="container mx-auto flex items-center justify-center px-6">
-          <LivingNoon className="w-44 md:w-64" />
-        </div>
-      </section>
-
       {/* HERO TEXT */}
       <section className="relative overflow-hidden border-b border-border/60">
         <div className="arch-backdrop" aria-hidden="true" />
         <IdleGoldParticles />
 
-        <div className="container relative z-[1] mx-auto px-6 py-14 md:py-20">
+        <div className="container relative z-[1] mx-auto px-6 pb-14 pt-12 md:pb-20 md:pt-16">
           <FadeIn delay={0.2} className="max-w-3xl mx-auto text-center">
+            {/* الاسم مكتوب في الهيدر فقط. هنا النون، وضيوف البرنامج نقطتها */}
+            <LivingNoon className="mx-auto mb-6 w-28 md:mb-7 md:w-36" />
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/30 mb-6">
               <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
               <span className="text-xs font-semibold text-primary tracking-wider">برنامج وثائقي · موسم ٢٠٢٦</span>
@@ -327,9 +322,9 @@ function Index() {
               <MotionLink to="/episodes/$slug" params={{ slug: episodes[0].slug } as never} whileHover={{ y: -8, scale: 1.01 }} whileTap={{ scale: 0.96 }} transition={elastic} data-cursor-text="شاهد" className="group mb-7 block overflow-hidden rounded-3xl border border-primary/30 bg-card shadow-deep transition-colors hover:border-primary/70">
                 <div className="grid md:grid-cols-[1.35fr_1fr]">
                   <div className="relative min-h-72 overflow-hidden bg-secondary md:min-h-[25rem]">
-                    <img src={episodes[0].cover_image_url ?? `https://img.youtube.com/vi/${episodes[0].youtube_id}/hqdefault.jpg`} srcSet={coverSrcSet(episodes[0].cover_image_url)} sizes="(max-width: 768px) 100vw, 660px" alt={`صورة الحلقة المميزة ${episodes[0].title}`} className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+                    <img src={episodes[0].cover_image_url ?? `https://img.youtube.com/vi/${episodes[0].youtube_id}/hqdefault.jpg`} srcSet={coverSrcSet(episodes[0].cover_image_url)} sizes="(max-width: 768px) 100vw, 660px" alt={`صورة الحلقة المميزة ${episodes[0].title}`} className="h-full w-full object-cover elastic-zoom" />
                     <div className="absolute inset-0 bg-gradient-to-t from-foreground/60 via-transparent to-transparent" />
-                    <div className="absolute bottom-6 right-6 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-glow transition group-hover:scale-110"><Play size={20} fill="currentColor" /></div>
+                    <div className="absolute bottom-6 right-6 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-glow elastic-move group-hover:scale-110"><Play size={20} fill="currentColor" /></div>
                     {episodes[0].instagram_views && episodes[0].instagram_views > 0 ? (
                       <div className="absolute bottom-6 left-6 flex items-center gap-1.5 z-10 text-xs font-bold text-white drop-shadow-md">
                         <Play size={12} fill="currentColor" className="opacity-90" />
@@ -413,7 +408,7 @@ function Index() {
                 <h3 className="font-display text-xl text-foreground mb-2">{title}</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed mb-4">{text}</p>
                 <span className="text-sm font-bold text-primary inline-flex items-center gap-1">
-                  {cta} <ArrowLeft size={14} className="group-hover:-translate-x-1 transition-transform" />
+                  {cta} <ArrowLeft size={14} className="elastic-move group-hover:-translate-x-1" />
                 </span>
               </MotionLink>
             </StaggerItem>

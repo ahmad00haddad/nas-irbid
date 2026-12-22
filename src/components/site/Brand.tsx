@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { HELD_NOON, STAMP, WORDMARK } from "@/lib/brand-paths";
+import { HERO_NOON, STAMP, WORDMARK } from "@/lib/brand-paths";
 import kiosk from "@/assets/faces/kiosk.webp";
 import shabbar from "@/assets/faces/shabbar.webp";
 import abuShtaya from "@/assets/faces/abu-shtaya.webp";
@@ -68,11 +68,11 @@ export function LivingNoon({ className }: { className?: string }) {
   }, [index]);
 
   return (
-    <div className={`relative aspect-[180/154] ${className ?? ""}`} role="img" aria-label="وجوه من ضيوف ناس إربد">
-      <svg viewBox={HELD_NOON.viewBox} className="absolute inset-0 h-full w-full text-primary" fill="currentColor" aria-hidden="true">
-        <path transform="translate(0 152)" d={HELD_NOON.d} />
+    <div className={`relative aspect-[180/184] ${className ?? ""}`} role="img" aria-label="وجوه من ضيوف ناس إربد">
+      <svg viewBox={HERO_NOON.viewBox} className="absolute inset-0 h-full w-full text-primary" fill="currentColor" aria-hidden="true">
+        <path transform={HERO_NOON.shift} d={HERO_NOON.d} />
       </svg>
-      <div className="absolute left-[16.67%] top-[2.6%] aspect-square w-[66.67%]">
+      <div className="absolute aspect-square" style={HERO_NOON.dot}>
         <AnimatePresence initial={false}>
           <motion.img
             key={index}

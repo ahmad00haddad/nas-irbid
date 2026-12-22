@@ -185,7 +185,7 @@ function AboutPage() {
           {/* Philosophy statement */}
           <div className="max-w-3xl mx-auto mt-10 p-8 md:p-10 rounded-2xl bg-background/60 border border-border/60 relative overflow-hidden group">
             <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-            <Quote size={32} className="text-primary/20 absolute top-5 right-5 rotate-180 transition-transform duration-500 group-hover:scale-110 group-hover:text-primary/40" />
+            <Quote size={32} className="text-primary/20 absolute top-5 right-5 rotate-180 elastic-move group-hover:scale-110 group-hover:text-primary/40" />
             <FadeIn delay={0.2}>
               <p className="text-lg md:text-xl text-foreground/90 leading-loose text-center font-display relative z-10">
                 نحنُ لا نطلبُ دعماً {" "}
@@ -250,7 +250,7 @@ function AboutPage() {
             return (
               <div
                 key={t.name}
-                className={`relative p-7 rounded-2xl bg-card border transition hover:-translate-y-1 ${
+                className={`relative p-7 rounded-2xl bg-card border elastic-move hover:-translate-y-1 ${
                   t.featured ? "border-primary/60 shadow-glow" : "border-border/60"
                 }`}
               >
@@ -321,7 +321,7 @@ function AboutPage() {
           ].map((s) => (
             <GlowCard
               key={s.tier}
-              className={`p-5 md:p-8 rounded-2xl bg-card border transition-all duration-300 hover:-translate-y-1 ${
+              className={`p-5 md:p-8 rounded-2xl bg-card border elastic-move hover:-translate-y-1 ${
                 s.featured ? "border-primary/60 shadow-glow" : "border-border/60 hover:border-primary/40"
               }`}
             >
@@ -351,7 +351,7 @@ function AboutPage() {
         <div className="flex justify-center mt-7 md:mt-10">
           <a
             href="mailto:hello@nas-irbid.com?subject=طلب رعاية - ناس إربد"
-            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-gradient-warm text-primary-foreground text-sm font-bold shadow-glow hover:opacity-90 transition hover:scale-105"
+            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-gradient-warm text-primary-foreground text-sm font-bold shadow-glow hover:opacity-90 elastic-move hover:scale-105"
           >
             تواصل معنا لحجز رعايتك
           </a>
@@ -456,7 +456,7 @@ function AboutPage() {
           ].map((item: { icon: typeof Heart; title: string; desc: string; to?: string }) => {
             const Inner = (
               <>
-                <div className="w-11 h-11 rounded-lg bg-primary/10 border border-primary/20 flex shrink-0 items-center justify-center md:mb-4 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
+                <div className="w-11 h-11 rounded-lg bg-primary/10 border border-primary/20 flex shrink-0 items-center justify-center md:mb-4 elastic-move group-hover:scale-110 group-hover:rotate-6">
                   <item.icon size={18} className="text-primary" />
                 </div>
                 <div>
@@ -570,7 +570,7 @@ function AboutPage() {
               <div className="absolute -inset-0.5 bg-gradient-to-r from-primary via-background to-primary rounded-full blur opacity-30 group-hover/glow:opacity-75 transition duration-1000 group-hover/glow:duration-200 animate-tilt"></div>
               <a
                 href={`mailto:${contactEmail}?subject=بدّي أساهم في ناس إربد`}
-                className="relative inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-background text-foreground text-sm font-bold hover:bg-background/90 transition group/btn hover:scale-105"
+                className="relative inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-background text-foreground text-sm font-bold hover:bg-background/90 elastic-move group/btn hover:scale-105"
               >
                 <Heart size={16} fill="currentColor" className="text-primary transition-transform duration-300 group-hover/btn:scale-125 group-hover/btn:animate-pulse" />
                 <span>راسلنا الآن</span>
