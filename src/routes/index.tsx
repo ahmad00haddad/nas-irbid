@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import introLogo from "@/assets/intro-logo.gif.asset.json";
 import { ArrowLeft, Users, HelpCircle, Share2, Play, MapPin } from "lucide-react";
 import { PublicEpisodeCard, type PublicEpisode } from "@/components/site/PublicEpisodeCard";
 import { Skeleton, EpisodeCardSkeleton } from "@/components/ui/skeleton";
@@ -17,8 +16,20 @@ import { elastic } from "@/lib/motion";
 
 const MotionLink = motion.create(Link);
 
+async function fetchHomeEpisodes() {
+  const { data, error } = await supabase
+    .from("episodes").select("*").eq("published", true)
+    .order("episode_number", { ascending: false, nullsFirst: false })
+    .order("published_at", { ascending: false, nullsFirst: false })
+    .limit(4);
+  if (error) throw error;
+  return data;
+}
+
 export const Route = createFileRoute("/")({
   component: Index,
+  // Loaded on the server too, so episode links are in the HTML that crawlers read
+  loader: async () => ({ latest: await fetchHomeEpisodes().catch(() => []) }),
   head: () => ({
     meta: [
       { title: "ناس إربد · حكايات أهل إربد القديمة، مهن وأماكن وذاكرة" },
@@ -120,19 +131,13 @@ function IdleGoldParticles() {
 }
 
 function Index() {
+  const { latest } = Route.useLoaderData();
   const reduceMotion = useReducedMotion();
   const { data: settings } = useSiteSettings();
   const { data: episodes = [], isLoading, isError, refetch } = useQuery({
     queryKey: ["home-episodes"],
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from("episodes").select("*").eq("published", true)
-        .order("episode_number", { ascending: false, nullsFirst: false })
-        .order("published_at", { ascending: false, nullsFirst: false })
-        .limit(4);
-      if (error) throw error;
-      return data;
-    },
+    queryFn: fetchHomeEpisodes,
+    initialData: latest.length ? latest : undefined,
   });
 
   const { data: totalViews = 0 } = useQuery({
@@ -159,7 +164,7 @@ function Index() {
       <section className="relative w-full pt-8 pb-4 md:pt-12 md:pb-6">
         <div className="container mx-auto flex items-center justify-center px-6">
           <img
-            src={introLogo.url}
+            src="/intro-logo.gif"
             alt="ناس إربد"
             style={{ mixBlendMode: "screen" }}
             className="h-28 md:h-40 w-auto max-w-full object-contain"

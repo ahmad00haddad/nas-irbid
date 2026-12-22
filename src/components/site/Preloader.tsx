@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import introLogo from "@/assets/intro-logo.gif.asset.json";
 import { toArabicNumerals } from "@/lib/utils";
 
 const KEY = "nas-irbid-intro-seen";
@@ -71,7 +70,7 @@ export function Preloader() {
               transition={{ duration: 0.7, ease: "easeOut" }}
             >
               <img
-                src={introLogo.url}
+                src={"/intro-logo.gif"}
                 alt=""
                 style={{ mixBlendMode: "screen" }}
                 className="h-24 w-auto object-contain md:h-32"

@@ -12,17 +12,20 @@ import { FadeIn } from "@/components/ui/fade-in";
 import { ErrorState } from "@/components/ui/error-state";
 import { elasticBouncy, elasticSnappy, elasticSoft } from "@/lib/motion";
 
+async function fetchPublicEpisodes() {
+  const { data, error } = await supabase
+    .from("episodes").select("*").eq("published", true)
+    .order("episode_number", { ascending: false, nullsFirst: false })
+    .order("published_at", { ascending: false, nullsFirst: false })
+    .order("created_at", { ascending: false });
+  if (error) throw error;
+  return data ?? [];
+}
+
 export const Route = createFileRoute("/episodes")({
   component: EpisodesPage,
-  loader: async () => {
-    const { data } = await supabase
-      .from("episodes")
-      .select("slug,title,short_description,youtube_id,cover_image_url,published_at,created_at")
-      .eq("published", true)
-      .order("episode_number", { ascending: false, nullsFirst: false })
-      .limit(50);
-    return { list: data ?? [] };
-  },
+  // Loaded on the server too, so episode links are in the HTML that crawlers read
+  loader: async () => ({ list: await fetchPublicEpisodes().catch(() => []) }),
   head: ({ loaderData }) => {
     const list = loaderData?.list ?? [];
     return {
@@ -104,6 +107,7 @@ function useTypewriterPlaceholder(texts: string[], speed = 100, pause = 2000) {
 }
 
 function EpisodesPage() {
+  const { list } = Route.useLoaderData();
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<SortMode>("latest");
   const [visibleCount, setVisibleCount] = useState(6);
@@ -116,15 +120,8 @@ function EpisodesPage() {
 
   const { data: episodes = [], isLoading, isError, refetch } = useQuery({
     queryKey: ["public-episodes"],
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from("episodes").select("*").eq("published", true)
-        .order("episode_number", { ascending: false, nullsFirst: false })
-        .order("published_at", { ascending: false, nullsFirst: false })
-        .order("created_at", { ascending: false });
-      if (error) throw error;
-      return data ?? [];
-    },
+    queryFn: fetchPublicEpisodes,
+    initialData: list.length ? list : undefined,
   });
 
   const searchPlaceholder = useTypewriterPlaceholder([

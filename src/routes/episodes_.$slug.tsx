@@ -35,7 +35,10 @@ export const Route = createFileRoute("/episodes_/$slug")({
       { property: "og:url", content: `https://nas-irbid.com/episodes/${ep.slug}` },
       { property: "og:type", content: "article" },
     ];
-    if (ogImage) meta.push({ property: "og:image", content: ogImage });
+    if (ogImage) {
+      meta.push({ property: "og:image", content: ogImage }, { name: "twitter:image", content: ogImage });
+    }
+    meta.push({ name: "twitter:title", content: pageTitle }, { name: "twitter:description", content: pageDesc });
     return {
       meta,
       links: [{ rel: "canonical", href: `https://nas-irbid.com/episodes/${ep.slug}` }],
