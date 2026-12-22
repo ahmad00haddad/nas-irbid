@@ -15,9 +15,9 @@ export const Route = createFileRoute("/map")({
       { name: "description", content: "استكشف إربد وحكايات ناسها من خلال خريطة تفاعلية للمدينة." },
       { property: "og:title", content: "خريطة الحكايات · ناس إربد" },
       { property: "og:description", content: "استكشف إربد وحكايات ناسها من خلال خريطة تفاعلية للمدينة." },
-      { property: "og:url", content: "https://nas-irbid.lovable.app/map" },
+      { property: "og:url", content: "https://nas-irbid.com/map" },
     ],
-    links: [{ rel: "canonical", href: "https://nas-irbid.lovable.app/map" }],
+    links: [{ rel: "canonical", href: "https://nas-irbid.com/map" }],
   }),
 });
 

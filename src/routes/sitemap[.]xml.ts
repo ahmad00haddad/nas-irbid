@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-const BASE_URL = "https://nas-irbid.lovable.app";
+const BASE_URL = "https://nas-irbid.com";
 
 type SitemapEntry = {
   path: string;

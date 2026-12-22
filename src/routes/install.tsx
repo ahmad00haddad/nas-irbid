@@ -8,9 +8,9 @@ export const Route = createFileRoute("/install")({
       { name: "description", content: "طريقة تثبيت موقع ناس إربد كتطبيق على هاتفك (iPhone وAndroid) وعلى الحاسوب." },
       { property: "og:title", content: "ثبّت التطبيق · ناس إربد" },
       { property: "og:description", content: "دليل مصوّر لخطوات إضافة ناس إربد إلى الشاشة الرئيسية على iPhone وAndroid." },
-      { property: "og:url", content: "https://nas-irbid.lovable.app/install" },
+      { property: "og:url", content: "https://nas-irbid.com/install" },
     ],
-    links: [{ rel: "canonical", href: "https://nas-irbid.lovable.app/install" }],
+    links: [{ rel: "canonical", href: "https://nas-irbid.com/install" }],
   }),
   component: InstallPage,
 });

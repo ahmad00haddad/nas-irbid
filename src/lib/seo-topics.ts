@@ -1,7 +1,7 @@
 // محتوى SEO مستخرج من نصوص حلقات ناس إربد على يوتيوب.
 // كل حلقة: عنوان، ملخص، وكلمات مفتاحية تعكس ما قيل فيها فعلاً.
 
-export const SITE_URL = "https://nas-irbid.lovable.app";
+export const SITE_URL = "https://nas-irbid.com";
 export const PLAYLIST_URL = "https://www.youtube.com/playlist?list=PL2kh_LOeNn-cakuboTWXV3kxhrqTsYRLS";
 
 export type TopicEpisode = {

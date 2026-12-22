@@ -30,13 +30,13 @@ export const Route = createFileRoute("/episodes_/$slug")({
       ...(topic ? [{ name: "keywords", content: topic.keywords.join("، ") }] : []),
       { property: "og:title", content: pageTitle },
       { property: "og:description", content: pageDesc },
-      { property: "og:url", content: `https://nas-irbid.lovable.app/episodes/${ep.slug}` },
+      { property: "og:url", content: `https://nas-irbid.com/episodes/${ep.slug}` },
       { property: "og:type", content: "article" },
     ];
     if (ogImage) meta.push({ property: "og:image", content: ogImage });
     return {
       meta,
-      links: [{ rel: "canonical", href: `https://nas-irbid.lovable.app/episodes/${ep.slug}` }],
+      links: [{ rel: "canonical", href: `https://nas-irbid.com/episodes/${ep.slug}` }],
       scripts: [{
         type: "application/ld+json",
         children: JSON.stringify({
@@ -292,7 +292,7 @@ function EpisodeNav({ current }: { current: PublicEpisode & Record<string, any> 
 
 function ShareActions({ title, slug }: { title: string; slug: string }) {
   const [copied, setCopied] = useState(false);
-  const url = `https://nas-irbid.lovable.app/episodes/${slug}`;
+  const url = `https://nas-irbid.com/episodes/${slug}`;
   
   const copy = async () => {
     await navigator.clipboard.writeText(url);

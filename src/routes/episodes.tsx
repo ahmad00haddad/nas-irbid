@@ -32,10 +32,10 @@ export const Route = createFileRoute("/episodes")({
         { property: "og:title", content: "أرشيف الحلقات · ناس إربد" },
         { property: "og:description", content: "كل حلقات البرنامج بجودة عالية، مع تفاصيل خلف الكواليس." },
         { property: "og:type", content: "website" },
-        { property: "og:url", content: "https://nas-irbid.lovable.app/episodes" },
+        { property: "og:url", content: "https://nas-irbid.com/episodes" },
         { name: "twitter:card", content: "summary" },
       ],
-      links: [{ rel: "canonical", href: "https://nas-irbid.lovable.app/episodes" }],
+      links: [{ rel: "canonical", href: "https://nas-irbid.com/episodes" }],
       scripts: [
         {
           type: "application/ld+json",
@@ -50,7 +50,7 @@ export const Route = createFileRoute("/episodes")({
                 "@type": "VideoObject",
                 name: ep.title,
                 description: ep.short_description ?? ep.title,
-                url: `https://nas-irbid.lovable.app/episodes/${ep.slug}`,
+                url: `https://nas-irbid.com/episodes/${ep.slug}`,
                 thumbnailUrl: ep.cover_image_url
                   ? [ep.cover_image_url]
                   : ep.youtube_id

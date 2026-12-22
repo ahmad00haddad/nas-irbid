@@ -32,9 +32,9 @@ export const Route = createFileRoute("/contact")({
       { title: "تواصل معنا · ناس إربد" },
       { name: "description", content: "راسل فريق ناس إربد لأي استفسار أو تعاون أو دعم." },
       { property: "og:title", content: "تواصل معنا · ناس إربد" },
-      { property: "og:url", content: "https://nas-irbid.lovable.app/contact" },
+      { property: "og:url", content: "https://nas-irbid.com/contact" },
     ],
-    links: [{ rel: "canonical", href: "https://nas-irbid.lovable.app/contact" }],
+    links: [{ rel: "canonical", href: "https://nas-irbid.com/contact" }],
   }),
 });
 

@@ -20,10 +20,10 @@ export const Route = createFileRoute("/about")({
       { property: "og:title", content: "عن البرنامج · ناس إربد" },
       { property: "og:description", content: "الدعم مسؤولية مجتمعية، لا خدمة بمقابل." },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://nas-irbid.lovable.app/about" },
+      { property: "og:url", content: "https://nas-irbid.com/about" },
       { name: "twitter:card", content: "summary" },
     ],
-    links: [{ rel: "canonical", href: "https://nas-irbid.lovable.app/about" }],
+    links: [{ rel: "canonical", href: "https://nas-irbid.com/about" }],
   }),
 });
 

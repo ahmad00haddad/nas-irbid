@@ -3,7 +3,7 @@ import { useLocation } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 
 // Dev/preview environments we never want in real analytics.
-// NOTE: the live site is nas-irbid.lovable.app, so we must NOT exclude all *.lovable.app
+// NOTE: the live site is nas-irbid.com (also nas-irbid.lovable.app), so we must NOT exclude all *.lovable.app
 export const isInternalHost = () => {
   const h = window.location.hostname;
   return (

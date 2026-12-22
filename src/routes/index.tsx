@@ -26,10 +26,10 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "ناس إربد · حكايات أهل إربد القديمة" },
       { property: "og:description", content: "برنامج وثائقي يوثّق إربد بصوت أهلها: مهن قديمة، أماكن عريقة، وذاكرة شفوية." },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://nas-irbid.lovable.app/" },
+      { property: "og:url", content: "https://nas-irbid.com/" },
       { name: "twitter:card", content: "summary" },
     ],
-    links: [{ rel: "canonical", href: "https://nas-irbid.lovable.app/" }],
+    links: [{ rel: "canonical", href: "https://nas-irbid.com/" }],
   }),
 });
 

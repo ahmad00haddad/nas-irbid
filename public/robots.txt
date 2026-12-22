@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin
 Disallow: /auth
 
-Sitemap: https://nas-irbid.lovable.app/sitemap.xml
+Sitemap: https://nas-irbid.com/sitemap.xml
