@@ -21,7 +21,7 @@ export function NextEpisodeCard({ next, layout = "wide" }: { next: NextEpisode; 
             alt={`صورة الحلقة القادمة ${next.title}`}
             width={480}
             height={wide ? 270 : 360}
-            className="h-full w-full object-cover brightness-[0.65]"
+            className={`h-full w-full object-cover brightness-[0.65] ${wide ? "object-[50%_18%]" : ""}`}
           />
         ) : (
           <div className="flex h-full items-center justify-center pattern-geo" aria-hidden="true">
@@ -34,7 +34,8 @@ export function NextEpisodeCard({ next, layout = "wide" }: { next: NextEpisode; 
           </span>
         </span>
       </div>
-      <div className={wide ? "flex flex-col justify-center p-5 md:p-8" : "p-5"}>
+      <div className={wide ? "relative flex flex-col justify-center overflow-hidden p-5 md:p-8 lg:pl-32" : "p-5"}>
+        {wide && <div className="pattern-noon absolute inset-y-0 left-0 hidden w-24 lg:block" aria-hidden="true" />}
         <span className="text-xs font-bold tracking-widest text-gold">
           الحلقة القادمة{next.when && ` · ${next.when}`}
         </span>

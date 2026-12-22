@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { ArrowLeft, Users, HelpCircle, Share2, Play, MapPin } from "lucide-react";
 import { PublicEpisodeCard, type PublicEpisode } from "@/components/site/PublicEpisodeCard";
+import { LivingNoon } from "@/components/site/Brand";
 import { NextEpisodeCard } from "@/components/site/NextEpisodeCard";
 import { useNextEpisode } from "@/lib/next-episode";
 import { Skeleton, EpisodeCardSkeleton } from "@/components/ui/skeleton";
@@ -166,16 +167,10 @@ function Index() {
 
   return (
     <>
-      {/* GIF INTRO BAND */}
-      <section className="relative w-full pt-8 pb-4 md:pt-12 md:pb-6">
+      {/* الاسم مكتوب في الهيدر فقط. هنا النون، وضيوف البرنامج مكان نقطتها */}
+      <section className="relative w-full pt-8 md:pt-12">
         <div className="container mx-auto flex items-center justify-center px-6">
-          <img
-            src="/intro-logo.gif"
-            alt="ناس إربد"
-            style={{ mixBlendMode: "screen" }}
-            className="h-28 md:h-40 w-auto max-w-full object-contain"
-            fetchPriority="high"
-          />
+          <LivingNoon className="w-44 md:w-64" />
         </div>
       </section>
 

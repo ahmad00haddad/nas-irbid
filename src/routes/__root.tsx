@@ -93,7 +93,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:image", content: "https://nas-irbid.com/og-image.jpg" },
       { name: "twitter:image", content: "https://nas-irbid.com/og-image.jpg" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "theme-color", content: "#c98a2b" },
+      { name: "theme-color", content: "#90101a" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-status-bar-style", content: "black-translucent" },
       { name: "apple-mobile-web-app-title", content: "ناس إربد" },

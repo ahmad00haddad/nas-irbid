@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Instagram, Youtube, Mail } from "lucide-react";
+import { Wordmark } from "@/components/site/Brand";
 import { MobileFold } from "@/components/ui/mobile-fold";
 import { useSiteSettings, DEFAULT_SETTINGS } from "@/lib/site-settings";
 
@@ -10,9 +11,10 @@ export function Footer() {
 
   return (
     <footer className="border-t border-border/60 bg-card/30 mt-14 pb-[var(--bottom-nav-h)] md:mt-24">
+      <div className="pattern-noon h-[61px] bg-primary" aria-hidden="true" />
       <div className="container mx-auto px-6 py-10 md:py-14 grid md:grid-cols-3 gap-7 md:gap-10">
         <div>
-          <div className="font-display text-2xl font-bold text-gradient-gold mb-3">ناس إربد</div>
+          <Wordmark className="mb-4 h-12 w-auto text-primary" />
           <p className="text-sm text-muted-foreground leading-relaxed max-w-sm">
             برنامج وثائقي إنساني يحكي قصص أهل إربد، يحفظ ذاكرتهم الشفوية، ويوثّق المهن والحارات
             قبل أن يطويها الزمن. (ناس اربد · Nas Irbid)

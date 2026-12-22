@@ -4,6 +4,7 @@ import { Heart, LayoutDashboard } from "lucide-react";
 import { motion, useScroll, useMotionValueEvent } from "framer-motion";
 import { elastic } from "@/lib/motion";
 import { useAuth } from "@/lib/auth";
+import { Wordmark } from "@/components/site/Brand";
 import { trackSiteEvent } from "@/components/site/AnalyticsTracker";
 
 const navItems = [
@@ -37,20 +38,11 @@ export function Header() {
       transition={{ duration: 0.35, ease: "easeInOut" }}
       className="sticky top-0 z-50 pt-[var(--safe-top)] backdrop-blur-md bg-background/80 border-b border-border/60"
     >
-      <div className="container mx-auto px-6 h-20 flex items-center justify-between">
-        <Link to="/" className="flex items-center gap-3 group">
-          <motion.div
-            whileHover={{ scale: 1.12, rotate: -6 }}
-            whileTap={{ scale: 0.9 }}
-            transition={elastic}
-            className="w-11 h-11 rounded-full bg-gradient-warm flex items-center justify-center shadow-glow"
-          >
-            <span className="font-display text-xl font-bold text-primary-foreground">ن</span>
+      <div className="container mx-auto px-6 h-20 flex items-center justify-between gap-3">
+        <Link to="/" aria-label="ناس إربد، الصفحة الرئيسية">
+          <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.94 }} transition={elastic}>
+            <Wordmark className="h-10 w-auto text-primary md:h-8 lg:h-9 xl:h-11" />
           </motion.div>
-          <div className="leading-tight">
-            <div className="font-display text-xl font-bold text-foreground">ناس إربد</div>
-            <div className="text-[11px] text-muted-foreground tracking-wider">برنامج وثائقي</div>
-          </div>
         </Link>
 
         <nav className="hidden md:flex items-center gap-1">

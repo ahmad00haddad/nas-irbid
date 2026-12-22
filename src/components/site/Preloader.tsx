@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { toArabicNumerals } from "@/lib/utils";
+import { StampReveal } from "@/components/site/Brand";
 
 const KEY = "nas-irbid-intro-seen";
 let started = false; // guards React StrictMode double-mount
@@ -76,19 +77,7 @@ export function Preloader() {
           />
 
           <div className="relative flex flex-col items-center gap-6">
-            <motion.div
-              className="w-[min(20rem,62vw)] rounded-3xl bg-foreground px-4 py-4 shadow-deep"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, ease: "easeOut" }}
-            >
-              <img
-                src={"/intro-logo.gif"}
-                alt=""
-                style={{ mixBlendMode: "screen" }}
-                className="h-24 w-full object-cover md:h-32"
-              />
-            </motion.div>
+            <StampReveal className="h-44 w-auto text-primary md:h-56" />
 
             <div className="flex flex-col items-center gap-3">
               <span className="font-display text-4xl text-primary tabular-nums">
@@ -100,7 +89,6 @@ export function Preloader() {
                   style={{ width: `${count}%` }}
                 />
               </div>
-              <span className="text-xs tracking-[0.3em] text-muted-foreground">ناس إربد</span>
             </div>
           </div>
         </motion.div>
