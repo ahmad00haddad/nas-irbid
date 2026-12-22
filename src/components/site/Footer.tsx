@@ -58,7 +58,7 @@ export function Footer() {
           </div>
           <div className="mt-6 md:mt-8 md:pt-6 md:border-t border-border/50 text-xs text-muted-foreground leading-relaxed flex flex-col gap-1">
             <div className="flex gap-2">
-              <span>فيلم لـ أحمد حداد</span>
+              <span>فيلم لـ <a href="https://instagram.com/ahmad00haddad" target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-primary">أحمد حداد</a></span>
               <span>·</span>
               <span>تقديم بسمة الذينات</span>
             </div>
