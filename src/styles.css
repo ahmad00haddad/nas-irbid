@@ -168,6 +168,15 @@
   .lift { transition: transform .55s cubic-bezier(.34,1.56,.64,1), box-shadow .45s, border-color .3s; }
   .lift:hover { transform: translateY(-6px); box-shadow: var(--shadow-deep); }
 
+  .divider-forest::after {
+    content: "";
+    display: block;
+    width: 56px;
+    height: 2px;
+    margin-top: 0.6rem;
+    background: linear-gradient(90deg, var(--forest), transparent);
+    border-radius: 2px;
+  }
 }
 
 /* ── Arch backdrop (Islamic architecture motif) ───────────────────────── */

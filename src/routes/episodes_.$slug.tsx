@@ -1,4 +1,3 @@
-import { PageBand } from "@/components/site/PageBand";
 import { GuestNoon } from "@/components/site/Brand";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
@@ -11,6 +10,8 @@ import { PublicEpisodeCard, type PublicEpisode } from "@/components/site/PublicE
 import { NextEpisodeCard } from "@/components/site/NextEpisodeCard";
 import { useNextEpisode } from "@/lib/next-episode";
 import { ReadingProgressBar } from "@/components/ui/reading-progress";
+import { TextReveal } from "@/components/ui/text-reveal";
+import { FadeIn } from "@/components/ui/fade-in";
 import { ErrorState } from "@/components/ui/error-state";
 import { InstallCard } from "@/components/site/Install";
 import { findTopic } from "@/lib/seo-topics";
@@ -141,26 +142,32 @@ function EpisodeDetail() {
     <article>
       <ReadingProgressBar />
       {/* Hero */}
-      <PageBand
-        figure={<GuestNoon guest={ep} name={ep.character_name ?? ep.title} className="text-card" />}
-        eyebrow={
-          <>
-            <Link to="/episodes" className="mb-4 flex w-fit items-center gap-1 font-normal tracking-normal text-card/75 hover:text-card">
-              <ArrowRight size={12} /> كل الحلقات
-            </Link>
-            {ep.episode_number && <span>حلقة {ep.episode_number} · الموسم {ep.season ?? 1}</span>}
-          </>
-        }
-        title={ep.title}
-        lead={ep.short_description}
-      >
-        <div className="mt-5 flex flex-wrap gap-4 text-sm text-card/85">
-          {ep.character_name && <span className="inline-flex items-center gap-1.5"><User size={14} /> {ep.character_name}</span>}
-          {ep.neighborhood && <span className="inline-flex items-center gap-1.5"><MapPin size={14} /> {ep.neighborhood}</span>}
-          {ep.decade && <span className="inline-flex items-center gap-1.5"><Calendar size={14} /> {ep.decade}</span>}
+      <div className="container mx-auto px-6 pt-10 pb-6">
+        <Link to="/episodes" className="text-xs text-muted-foreground hover:text-primary inline-flex items-center gap-1 mb-6">
+          <ArrowRight size={12} /> كل الحلقات
+        </Link>
+        <div className="max-w-4xl md:flex md:items-start md:gap-7">
+          <GuestNoon guest={ep} name={ep.character_name ?? ep.title} className="mb-5 w-16 shrink-0 md:mb-0 md:mt-2 md:w-24" />
+          <div>
+          {ep.episode_number && <span className="text-xs font-bold text-primary tracking-widest">حلقة {ep.episode_number} · الموسم {ep.season ?? 1}</span>}
+          <TextReveal
+            as="h1"
+            by="word"
+            delay={0.1}
+            className="font-display text-4xl md:text-6xl mt-3 mb-5 text-foreground leading-tight"
+          >
+            {ep.title}
+          </TextReveal>
+          {ep.short_description && <FadeIn delay={0.4}><p className="text-lg text-muted-foreground leading-relaxed">{ep.short_description}</p></FadeIn>}
+          <div className="flex flex-wrap gap-4 mt-6 text-sm text-muted-foreground">
+            {ep.character_name && <span className="inline-flex items-center gap-1.5"><User size={14} /> {ep.character_name}</span>}
+            {ep.neighborhood && <span className="inline-flex items-center gap-1.5"><MapPin size={14} /> {ep.neighborhood}</span>}
+            {ep.decade && <span className="inline-flex items-center gap-1.5"><Calendar size={14} /> {ep.decade}</span>}
+          </div>
+          <ShareActions title={ep.title} slug={ep.slug} />
+          </div>
         </div>
-        <ShareActions title={ep.title} slug={ep.slug} />
-      </PageBand>
+      </div>
 
       {/* Video — main content, right after hero */}
       {ep.youtube_id && (
@@ -374,16 +381,16 @@ function ShareActions({ title, slug }: { title: string; slug: string }) {
 
   return (
     <div className="mt-7 flex flex-wrap gap-2" aria-label="مشاركة الحلقة">
-      <Button variant="outline" className="rounded-full border-card/40 bg-transparent text-card shadow-none hover:bg-card/10 hover:text-card" onClick={share}><Share2 size={15} /> مشاركة</Button>
+      <Button variant="outline" className="rounded-full" onClick={share}><Share2 size={15} /> مشاركة</Button>
       <Button 
         variant="outline" 
-        className={`rounded-full transition-all duration-300 border-card/40 bg-transparent text-card shadow-none hover:bg-card/10 hover:text-card ${copied ? "border-gold text-gold" : ""}`} 
+        className={`rounded-full transition-all duration-300 ${copied ? "border-green-500/50 bg-green-500/10 text-green-600" : ""}`} 
         onClick={copy}
       >
         {copied ? <Check size={15} className="animate-in zoom-in duration-300" /> : <Link2 size={15} className="animate-in zoom-in duration-300" />} 
         {copied ? "تم النسخ" : "نسخ الرابط"}
       </Button>
-      <Button asChild variant="outline" className="rounded-full border-card/40 bg-transparent text-card shadow-none hover:bg-card/10 hover:text-card"><a href={`https://wa.me/?text=${encodeURIComponent(`${title} — ${url}`)}`} target="_blank" rel="noreferrer"><MessageCircle size={15} /> واتساب</a></Button>
+      <Button asChild variant="outline" className="rounded-full"><a href={`https://wa.me/?text=${encodeURIComponent(`${title} — ${url}`)}`} target="_blank" rel="noreferrer"><MessageCircle size={15} /> واتساب</a></Button>
     </div>
   );
 }

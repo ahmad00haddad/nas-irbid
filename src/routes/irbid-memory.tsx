@@ -1,5 +1,3 @@
-import { PageBand } from "@/components/site/PageBand";
-import { LivingNoon } from "@/components/site/Brand";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import { MobileFold, useFoldGroup } from "@/components/ui/mobile-fold";
@@ -69,22 +67,25 @@ function IrbidMemoryPage() {
   const { ids } = Route.useLoaderData();
 
   return (
-    <>
-      <PageBand
-        figure={<LivingNoon className="text-card" />}
-        title="ذاكرة إربد: مهن وأماكن وحكايات أهلها"
-        lead="ناس إربد برنامج وثائقي يوثّق المدينة بصوت أهلها: من مخبز في حارة البارحة، إلى عطّار في شارع الهاشمي، ومقهى الكمال، وسينما الزهراء، وديوان عشائري، ومحل تراث. هنا خلاصة ما قيل في حلقاتنا."
-      >
-        <div className="mt-6 flex flex-wrap gap-3">
-          <Link to="/episodes" className="rounded-full bg-card px-7 py-3 font-bold text-primary hover:bg-card/90">
+    <div className="container mx-auto max-w-4xl px-6 py-14 md:py-20">
+      <header className="mb-10 md:mb-14 text-center">
+        <h1 className="font-display text-4xl leading-[1.6] text-foreground md:text-5xl">
+          ذاكرة إربد: مهن وأماكن وحكايات أهلها
+        </h1>
+        <p className="mx-auto mt-5 max-w-2xl leading-loose text-muted-foreground">
+          ناس إربد برنامج وثائقي يوثّق المدينة بصوت أهلها: من مخبز في حارة البارحة، إلى عطّار في شارع الهاشمي،
+          ومقهى الكمال، وسينما الزهراء، وديوان عشائري، ومحل تراث. هنا خلاصة ما قيل في حلقاتنا.
+        </p>
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
+          <Link to="/episodes" className="rounded-full bg-gradient-warm px-7 py-3 font-bold text-primary-foreground shadow-glow">
             أرشيف الحلقات
           </Link>
-          <Link to="/map" className="rounded-full border-2 border-card/50 px-7 py-3 font-bold text-card hover:bg-card/10">
+          <Link to="/map" className="rounded-full border-2 border-primary/40 px-7 py-3 font-bold text-foreground hover:bg-primary/10">
             خريطة الحكايات
           </Link>
         </div>
-      </PageBand>
-    <div className="container mx-auto max-w-4xl px-6 py-10 md:py-14">
+      </header>
+
       {themes.map((theme) => {
         const items = topicEpisodes.filter((e) => e.theme === theme && ids.includes(e.youtubeId));
         if (!items.length) return null;
@@ -158,6 +159,5 @@ function IrbidMemoryPage() {
         .
       </p>
     </div>
-    </>
   );
 }

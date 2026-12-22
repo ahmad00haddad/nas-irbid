@@ -1,4 +1,3 @@
-import { PageBand } from "@/components/site/PageBand";
 import { Noon, NoonDot } from "@/components/site/Brand";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
@@ -100,14 +99,19 @@ function SuggestPage() {
   };
 
   return (
-    <>
-      <PageBand
-        figure={<Noon className="text-card"><NoonDot><span className="font-display text-3xl font-bold leading-none md:text-6xl">؟</span></NoonDot></Noon>}
-        title={<>اقترح <span className="text-gold">حكاية</span></>}
-        lead="تعرف حدا من أهل إربد يستاهل حلقة؟ صاحب محل قديم، حكواتي، حرفي، أو ست بيت بحكاية ما حدا سمعها؟ احكيلنا عنه، ورح نتواصل معه."
-      />
-    <div className="container mx-auto px-6 py-10 md:py-14">
+    <div className="container mx-auto px-6 py-20">
       <div className="max-w-3xl mx-auto">
+        <header className="text-center mb-12">
+          <Noon className="mx-auto mb-6 w-16 md:w-20"><NoonDot><span className="font-display text-xl font-bold leading-none md:text-2xl">؟</span></NoonDot></Noon>
+          <h1 className="font-display text-5xl md:text-6xl mb-5 text-foreground">
+            اقترح <span className="text-gradient-gold">حكاية</span>
+          </h1>
+          <p className="text-lg text-muted-foreground leading-relaxed">
+            تعرف حدا من أهل إربد يستاهل حلقة؟ صاحب محل قديم، حكواتي، حرفي،
+            أو ست بيت بحكاية ما حدا سمعها؟ احكيلنا عنه، ورح نتواصل معه.
+          </p>
+        </header>
+
         <AnimatePresence mode="wait">
           {submitted ? (
             <motion.div
@@ -197,7 +201,6 @@ function SuggestPage() {
         </p>
       </div>
     </div>
-    </>
   );
 }
 

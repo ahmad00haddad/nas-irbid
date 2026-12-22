@@ -1,4 +1,3 @@
-import { PageBand } from "@/components/site/PageBand";
 import { GuestNoon, LivingNoon } from "@/components/site/Brand";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
@@ -101,20 +100,23 @@ function AskPage() {
   };
 
   return (
-    <>
-      <PageBand
-        figure={
-          selected ? (
-            <GuestNoon key={selected.id} guest={selected} name={selected.character_name ?? selected.title} className="text-card animate-in fade-in zoom-in-95 duration-300" />
-          ) : (
-            <LivingNoon className="text-card" />
-          )
-        }
-        title={<>اسأل <span className="text-gold">الضيف</span></>}
-        lead="في بالك سؤال لأحد ضيوف «ناس إربد»؟ اختر الشخصية من الأسفل، واكتب سؤالك — وممكن نطرحه عليه في حلقة لاحقة."
-      />
-    <div className="container mx-auto px-6 py-10 md:py-14">
+    <div className="container mx-auto px-6 py-20">
       <div className="max-w-3xl mx-auto">
+        <header className="text-center mb-12">
+          {selected ? (
+            <GuestNoon key={selected.id} guest={selected} name={selected.character_name ?? selected.title} className="mx-auto mb-6 w-16 animate-in fade-in zoom-in-95 duration-300 md:w-20" />
+          ) : (
+            <LivingNoon className="mx-auto mb-6 w-16 md:w-20" />
+          )}
+          <h1 className="font-display text-5xl md:text-6xl mb-5 text-foreground">
+            اسأل <span className="text-gradient-gold">الضيف</span>
+          </h1>
+          <p className="text-lg text-muted-foreground leading-relaxed">
+            في بالك سؤال لأحد ضيوف «ناس إربد»؟ اختر الشخصية من الأسفل،
+            واكتب سؤالك — وممكن نطرحه عليه في حلقة لاحقة.
+          </p>
+        </header>
+
         <AnimatePresence mode="wait">
           {submitted ? (
             <motion.div
@@ -261,7 +263,6 @@ function AskPage() {
         </AnimatePresence>
       </div>
     </div>
-    </>
   );
 }
 

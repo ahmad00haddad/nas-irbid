@@ -1,4 +1,3 @@
-import { PageBand } from "@/components/site/PageBand";
 import { Noon, NoonDot } from "@/components/site/Brand";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
@@ -8,6 +7,7 @@ import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
 import { useSiteSettings } from "@/lib/site-settings";
 import { motion, AnimatePresence } from "framer-motion";
+import { FadeIn } from "@/components/ui/fade-in";
 import { useSpamGuard, HONEYPOT_INPUT_PROPS } from "@/lib/spam-guard";
 import { trackSiteEvent } from "@/components/site/AnalyticsTracker";
 
@@ -100,19 +100,26 @@ function ContactPage() {
   };
 
   return (
-    <>
-      <PageBand
-        figure={<Noon className="text-card"><NoonDot><Mail className="h-1/2 w-1/2" /></NoonDot></Noon>}
-        title={<>تواصل <span className="text-gold">معنا</span></>}
-        lead="سواء كان عندك سؤال، فكرة تعاون، أو بس بدك تقول «شكراً» — رسالتك توصل مباشرة للفريق."
-      >
-        <a href={`mailto:${email}`} className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-gold hover:underline">
-          <Mail size={14} />
-          {email}
-        </a>
-      </PageBand>
-    <div className="container mx-auto px-6 py-10 md:py-14">
+    <div className="container mx-auto px-6 py-20">
       <div className="max-w-3xl mx-auto">
+        <FadeIn className="text-center mb-12">
+          <Noon className="mx-auto mb-6 w-16 md:w-20"><NoonDot><Mail className="h-1/2 w-1/2" /></NoonDot></Noon>
+          <h1 className="font-display text-5xl md:text-6xl mb-5 text-foreground">
+            تواصل <span className="text-gradient-gold">معنا</span>
+          </h1>
+          <p className="text-lg text-muted-foreground leading-relaxed">
+            سواء كان عندك سؤال، فكرة تعاون، أو بس بدك تقول «شكراً» —
+            رسالتك توصل مباشرة للفريق.
+          </p>
+          <a
+            href={`mailto:${email}`}
+            className="inline-flex items-center gap-2 mt-4 text-sm text-primary hover:underline font-semibold"
+          >
+            <Mail size={14} />
+            {email}
+          </a>
+        </FadeIn>
+
         <AnimatePresence mode="wait">
           {submitted ? (
             <motion.div
@@ -205,7 +212,6 @@ function ContactPage() {
         </AnimatePresence>
       </div>
     </div>
-    </>
   );
 }
 

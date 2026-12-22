@@ -1,5 +1,3 @@
-import { PageBand } from "@/components/site/PageBand";
-import { LivingNoon } from "@/components/site/Brand";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { Fragment, useDeferredValue, useEffect, useMemo, useState } from "react";
@@ -193,24 +191,23 @@ function EpisodesPage() {
   const hasMore = visibleEpisodes.length < filtered.length;
 
   return (
-    <>
-      <PageBand
-        figure={<LivingNoon className="text-card" />}
-        eyebrow="الأرشيف"
-        title={<>أرشيف <span className="text-gold">الحلقات</span></>}
-        lead="كل حلقات «ناس إربد» في مكان واحد. شاهدها بجودة عالية، اقرأ ملخصها التاريخي، واكتشف ما لم يظهر في المونتاج."
-      >
+    <div className="container mx-auto px-6 py-20">
+      <FadeIn className="max-w-3xl mb-14">
+        <span className="text-xs font-bold text-forest tracking-widest divider-forest">الأرشيف</span>
+        <h1 className="font-display text-5xl md:text-6xl mt-3 mb-5 text-foreground">
+          أرشيف <span className="text-gradient-gold">الحلقات</span>
+        </h1>
         {(totalViews > 0 || totalLikes > 0) && (
-          <div className="flex items-center gap-4 mt-5">
+          <div className="flex items-center gap-4 mb-6">
             {totalViews > 0 && (
-              <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-card/10 text-card border border-card/25">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary/10 text-primary border border-primary/20">
                 <Play size={13} className="fill-current" />
                 <span className="text-sm font-bold tracking-wide" dir="ltr">{formatCount(totalViews)}</span>
                 <span className="text-xs font-semibold ms-1">مشاهدة</span>
               </div>
             )}
             {totalLikes > 0 && (
-              <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-card/10 text-card border border-card/25">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-destructive/10 text-destructive border border-destructive/20">
                 <Heart size={13} className="fill-current" />
                 <span className="text-sm font-bold tracking-wide" dir="ltr">{formatCount(totalLikes)}</span>
                 <span className="text-xs font-semibold ms-1">إعجاب</span>
@@ -218,8 +215,12 @@ function EpisodesPage() {
             )}
           </div>
         )}
-      </PageBand>
-    <div className="container mx-auto px-6 py-8 md:py-12">
+        <p className="text-lg text-muted-foreground leading-relaxed">
+          كل حلقات «ناس إربد» في مكان واحد. شاهدها بجودة عالية، اقرأ ملخصها التاريخي،
+          واكتشف ما لم يظهر في المونتاج.
+        </p>
+      </FadeIn>
+
       <FadeIn delay={0.1} className="mb-6">
         <div>
         <div className="flex flex-col sm:flex-row gap-3">
@@ -367,7 +368,6 @@ function EpisodesPage() {
         </>
       )}
     </div>
-    </>
   );
 }
 

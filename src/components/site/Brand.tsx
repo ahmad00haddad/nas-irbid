@@ -87,12 +87,12 @@ const DEFAULT_FOCUS: [number, number, number] = [0.49, 0.38, 0.56];
 
 type Guest = { slug: string; cover_image_url?: string | null; youtube_id?: string | null };
 
-export function guestCover(g: Guest, width: number) {
+function guestCover(g: Guest, width: number) {
   return coverThumb(g.cover_image_url, width) ?? (g.youtube_id ? `https://img.youtube.com/vi/${g.youtube_id}/hqdefault.jpg` : null);
 }
 
 /** وجه الضيف، مقصوصاً من غلاف حلقته بدائرة */
-export function faceStyle(slug: string) {
+function faceStyle(slug: string) {
   const [x, y, d] = FACE_FOCUS[slug] ?? DEFAULT_FOCUS;
   return { position: "absolute", left: "50%", top: "50%", width: `${100 / d}%`, maxWidth: "none", height: "auto", transform: `translate(${-x * 100}%, ${-y * 100}%)` } as const;
 }
