@@ -137,7 +137,8 @@ export function MobileReadMore({ text, more, className }: { text: string; more: 
         id={id}
         ref={ref}
         data-open={open}
-        className={cn("read-more", className)}
+        // بدون cn: tailwind-merge يحذف leading-* إذا جاء بعده text-*
+        className={`read-more ${className ?? ""}`}
         onTransitionEnd={(e) => {
           // بعد الفتح نترك الارتفاع حراً (تكبير الخط، تدوير الشاشة)
           if (e.propertyName === "max-height" && open && ref.current) ref.current.style.maxHeight = "none";
