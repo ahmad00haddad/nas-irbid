@@ -48,6 +48,10 @@ export function BlurImage({ src, alt, className = "", width, height, youtubeId, 
         loading={priority ? "eager" : "lazy"}
         decoding="async"
         fetchPriority={priority ? "high" : "auto"}
+        // The server-rendered image can finish before React attaches onLoad
+        ref={(img) => {
+          if (img?.complete && img.naturalWidth > 0) setLoaded(true);
+        }}
         onLoad={() => setLoaded(true)}
         className={`${className} transition-opacity duration-700 ${loaded ? "opacity-100" : "opacity-0"}`}
       />
