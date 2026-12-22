@@ -104,7 +104,7 @@ function HandDrawnOrnament() {
 
 function AboutPage() {
   const { data: settings } = useSiteSettings();
-  const contactEmail = settings?.contact_email ?? "ahmad000haddad@gmail.com";
+  const contactEmail = settings?.contact_email ?? "hello@nas-irbid.com";
   const [emailCopied, setEmailCopied] = useState(false);
   const { fold } = useFoldGroup();
   
@@ -244,7 +244,7 @@ function AboutPage() {
             { icon: Mic2, name: "حكاية كاملة", amount: "٥٠ JOD", note: "تساهم في تفريغ وتوثيق مقابلة كاملة مع شخصية." },
             { icon: Sparkles, name: "حدّد المبلغ", amount: "أنت تختار", note: "أي مبلغ، بأيّ تكرار — مرّة واحدة أو متى ما أردت.", custom: true },
           ].map((t) => {
-            const mailto = `mailto:ahmad000haddad@gmail.com?subject=${encodeURIComponent(
+            const mailto = `mailto:hello@nas-irbid.com?subject=${encodeURIComponent(
               t.custom ? "أرغب بالمساهمة في ناس إربد" : `مساهمة ${t.amount} · ناس إربد`,
             )}`;
             return (
@@ -350,7 +350,7 @@ function AboutPage() {
 
         <div className="flex justify-center mt-7 md:mt-10">
           <a
-            href="mailto:ahmad000haddad@gmail.com?subject=طلب رعاية - ناس إربد"
+            href="mailto:hello@nas-irbid.com?subject=طلب رعاية - ناس إربد"
             className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-gradient-warm text-primary-foreground text-sm font-bold shadow-glow hover:opacity-90 transition hover:scale-105"
           >
             تواصل معنا لحجز رعايتك
@@ -419,7 +419,7 @@ function AboutPage() {
                   head={<h3 className="font-display text-lg md:text-xl text-foreground md:mb-2">{p.title}</h3>}
                 >
                   <p className="text-sm text-muted-foreground leading-relaxed mb-3 pt-2 md:mb-4 md:pt-0">{p.desc}</p>
-                  <a href="mailto:ahmad000haddad@gmail.com" className="text-sm font-bold text-primary hover:underline inline-flex items-center gap-1">
+                  <a href="mailto:hello@nas-irbid.com" className="text-sm font-bold text-primary hover:underline inline-flex items-center gap-1">
                     تواصل معنا <ArrowLeft size={14} />
                   </a>
                 </MobileFold>

@@ -44,7 +44,7 @@ function ContactPage() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [messageType, setMessageType] = useState<string>("general");
   const { data: settings } = useSiteSettings();
-  const email = settings?.contact_email ?? "ahmad000haddad@gmail.com";
+  const email = settings?.contact_email ?? "hello@nas-irbid.com";
   const spam = useSpamGuard();
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {

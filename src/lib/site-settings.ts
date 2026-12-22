@@ -4,7 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 export type SettingsMap = Record<string, string>;
 
 export const DEFAULT_SETTINGS: SettingsMap = {
-  contact_email: "ahmad000haddad@gmail.com",
+  contact_email: "hello@nas-irbid.com",
   instagram_handle: "ahmad00haddad",
   youtube_url:
     "https://www.youtube.com/watch?v=jBTSEPj5GyI&list=PL2kh_LOeNn-cakuboTWXV3kxhrqTsYRLS",
