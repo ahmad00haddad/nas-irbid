@@ -190,7 +190,7 @@
   top: 2rem;
   transform: translateX(-50%);
   width: min(40rem, 88vw);
-  height: min(40rem, 88vw);
+  bottom: 2rem;
 
   pointer-events: none;
   border-radius: 9999px 9999px 2rem 2rem;
@@ -315,6 +315,7 @@ html[data-intro] body::before {
 }
 
 /* ── Mobile folds (components/ui/mobile-fold.tsx): closed below md, fully open from md up ── */
+.bg-forest .fold-chevron { color: var(--gold); }
 .fold-chevron { transition: rotate 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
 .fold-chevron[data-open="true"] { rotate: 180deg; }
 .elastic-tap { transition: scale 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }

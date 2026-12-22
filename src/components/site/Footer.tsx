@@ -25,7 +25,7 @@ export function Footer() {
 
         <MobileFold
           label="روابط سريعة"
-          className="border-y border-card/15 py-4 [&_.fold-chevron]:text-gold md:border-0 md:py-0"
+          className="border-y border-card/15 py-4 md:border-0 md:py-0"
           head={<h4 className="font-display text-lg text-gold md:mb-4 ">روابط سريعة</h4>}
         >
           <ul className="space-y-3 pt-4 text-sm text-card/75 md:space-y-2 md:pt-0">
