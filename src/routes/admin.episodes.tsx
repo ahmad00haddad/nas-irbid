@@ -3,8 +3,11 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
 import { useState } from "react";
+import { createPortal } from "react-dom";
 import { toast } from "sonner";
-import { Plus, Trash2, Pencil, X, Eye, EyeOff, AlertTriangle, Link, MapPin } from "lucide-react";
+import { NextEpisodeCard } from "@/components/site/NextEpisodeCard";
+import { saveNextEpisode, useNextEpisode, type NextEpisode } from "@/lib/next-episode";
+import { Plus, Trash2, Pencil, X, Eye, EyeOff, AlertTriangle, Link, MapPin, CalendarClock } from "lucide-react";
 
 
 export const Route = createFileRoute("/admin/episodes")({
@@ -113,6 +116,28 @@ function AdminEpisodes() {
   const { isAdmin } = useAuth();
   const [editing, setEditing] = useState<Partial<Episode> | null>(null);
   const [confirmDelete, setConfirmDelete] = useState<Episode | null>(null);
+  const [teasing, setTeasing] = useState<NextEpisode | null>(null);
+  const next = useNextEpisode();
+
+  const setNext = useMutation({
+    mutationFn: saveNextEpisode,
+    onSuccess: (_, value) => {
+      qc.invalidateQueries({ queryKey: ["site-settings"] });
+      setTeasing(null);
+      toast.success(value ? "ظهرت التشويقة في الموقع" : "أُلغيت التشويقة");
+    },
+    onError: (e: any) => toast.error(e.message),
+  });
+
+  /** يحدّث التشويقة بعد تعديل حلقتها، أو يلغيها (null) بعد نشرها أو حذفها */
+  const syncNext = async (value: NextEpisode | null) => {
+    try {
+      await saveNextEpisode(value);
+    } catch {
+      toast.error("تعذّر تحديث تشويقة الحلقة القادمة. عدّلها يدوياً.");
+    }
+    qc.invalidateQueries({ queryKey: ["site-settings"] });
+  };
 
   const { data: episodes = [], isLoading } = useQuery({
     queryKey: ["admin-episodes"],
@@ -131,6 +156,13 @@ function AdminEpisodes() {
       if (payload.id) {
         const { error } = await supabase.from("episodes").update(payload).eq("id", payload.id);
         if (error) throw error;
+        if (next && payload.id === next.id) {
+          await syncNext(
+            payload.published
+              ? null
+              : { ...next, cover: payload.cover_image_url || null },
+          );
+        }
       } else {
         const { error } = await supabase.from("episodes").insert(payload as any);
         if (error) throw error;
@@ -149,6 +181,7 @@ function AdminEpisodes() {
     mutationFn: async (id: string) => {
       const { error } = await supabase.from("episodes").delete().eq("id", id);
       if (error) throw error;
+      if (next?.id === id) await syncNext(null);
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["admin-episodes"] });
@@ -164,6 +197,7 @@ function AdminEpisodes() {
         .update({ published: !ep.published, published_at: !ep.published ? new Date().toISOString() : null })
         .eq("id", ep.id);
       if (error) throw error;
+      if (!ep.published && next?.id === ep.id) await syncNext(null);
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["admin-episodes"] });
@@ -210,11 +244,37 @@ function AdminEpisodes() {
                   ) : (
                     <span className="text-[10px] font-bold text-muted-foreground tracking-widest">مسوّدة</span>
                   )}
+                  {next?.id === ep.id && (
+                    <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-bold text-primary">الحلقة القادمة</span>
+                  )}
                 </div>
                 <div className="font-display text-base text-foreground truncate">{ep.title}</div>
                 <div className="text-xs text-muted-foreground truncate">{ep.character_name}</div>
               </div>
               <div className="flex items-center gap-1">
+                {!ep.published && (
+                  <button
+                    onClick={() =>
+                      setTeasing(
+                        next?.id === ep.id
+                          ? next
+                          : {
+                              id: ep.id,
+                              // تلميح بدل العنوان الحقيقي، حتى لا تُحرق الحلقة
+                              title: [ep.profession, ep.neighborhood].filter(Boolean).join(" · ") || "حكاية جديدة",
+                              cover: ep.cover_image_url || null,
+                              teaser: "",
+                              when: "",
+                            },
+                      )
+                    }
+                    className={`inline-flex items-center gap-1.5 rounded-lg p-2 text-xs font-bold hover:bg-background/60 ${next?.id === ep.id ? "text-primary" : "text-muted-foreground"}`}
+                    title="الحلقة القادمة"
+                    aria-label="الحلقة القادمة"
+                  >
+                    <CalendarClock size={16} /> <span className="hidden md:inline">الحلقة القادمة</span>
+                  </button>
+                )}
                 {/* Publish toggle — admin only */}
                 {isAdmin && (
                   <button
@@ -253,6 +313,17 @@ function AdminEpisodes() {
         />
       )}
 
+      {teasing && (
+        <NextEpisodeDialog
+          value={teasing}
+          active={next?.id === teasing.id}
+          replaces={next && next.id !== teasing.id ? next.title : null}
+          saving={setNext.isPending}
+          onClose={() => setTeasing(null)}
+          onSave={(v) => setNext.mutate(v)}
+        />
+      )}
+
       {confirmDelete && (
         <ConfirmDialog
           title="حذف الحلقة نهائياً"
@@ -262,6 +333,64 @@ function AdminEpisodes() {
         />
       )}
     </div>
+  );
+}
+
+function NextEpisodeDialog({
+  value, active, replaces, saving, onClose, onSave,
+}: {
+  value: NextEpisode;
+  active: boolean;
+  replaces: string | null;
+  saving: boolean;
+  onClose: () => void;
+  onSave: (v: NextEpisode | null) => void;
+}) {
+  const [v, setV] = useState(value);
+
+  // Portal: the page wrapper has a filter, which would keep the dialog under the site header
+  return createPortal(
+    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-background/80 p-4 backdrop-blur-sm">
+      <form
+        role="dialog"
+        aria-modal="true"
+        aria-label="الحلقة القادمة"
+        onSubmit={(e) => {
+          e.preventDefault();
+          onSave({ ...v, title: v.title.trim(), teaser: v.teaser.trim(), when: v.when.trim() });
+        }}
+        className="max-h-[90vh] w-full max-w-2xl space-y-4 overflow-y-auto rounded-2xl border border-border bg-card p-6 shadow-deep"
+      >
+        <div className="flex items-center justify-between">
+          <h2 className="font-display text-xl text-foreground">الحلقة القادمة</h2>
+          <button type="button" onClick={onClose} className="p-2 text-muted-foreground" aria-label="إغلاق">
+            <X size={18} />
+          </button>
+        </div>
+        {replaces && <p className="text-sm text-muted-foreground">ستحل محل: {replaces}</p>}
+        <p className="text-sm text-muted-foreground">يظهر للزوار ما تكتبه هنا والصورة فقط. اسم الشخصية وعنوان الحلقة وقصتها تبقى مخفية.</p>
+        <Input label="عنوان التشويقة *" required pattern=".*\S.*" value={v.title} onChange={(e) => setV((p) => ({ ...p, title: e.target.value }))} />
+        <Textarea label="سطر تشويقي (اختياري)" rows={2} value={v.teaser} onChange={(e) => setV((p) => ({ ...p, teaser: e.target.value }))} />
+        <Input label="الموعد (اختياري)" placeholder="الخميس" value={v.when} onChange={(e) => setV((p) => ({ ...p, when: e.target.value }))} />
+        {!v.cover && <p className="text-sm text-destructive">لا توجد صورة غلاف لهذه الحلقة. أضفها من «تعديل».</p>}
+        <div>
+          <span className="mb-1.5 block text-xs font-semibold text-foreground">هكذا ستظهر للزوار</span>
+          <NextEpisodeCard next={v} />
+        </div>
+        <div className="flex justify-end gap-2">
+          {active && (
+            <button type="button" disabled={saving} onClick={() => onSave(null)} className="me-auto rounded-full px-4 py-2 text-sm text-destructive disabled:opacity-50">
+              إلغاء التشويقة
+            </button>
+          )}
+          <button type="button" onClick={onClose} className="rounded-full border border-border px-4 py-2 text-sm">إغلاق</button>
+          <button type="submit" disabled={saving} className="rounded-full bg-primary px-5 py-2 text-sm font-bold text-primary-foreground disabled:opacity-50">
+            {active ? "حفظ" : "إظهار في الموقع"}
+          </button>
+        </div>
+      </form>
+    </div>,
+    document.body,
   );
 }
 

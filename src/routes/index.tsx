@@ -3,6 +3,8 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { ArrowLeft, Users, HelpCircle, Share2, Play, MapPin } from "lucide-react";
 import { PublicEpisodeCard, type PublicEpisode } from "@/components/site/PublicEpisodeCard";
+import { NextEpisodeCard } from "@/components/site/NextEpisodeCard";
+import { useNextEpisode } from "@/lib/next-episode";
 import { Skeleton, EpisodeCardSkeleton } from "@/components/ui/skeleton";
 import { ErrorState } from "@/components/ui/error-state";
 import { useSiteSettings } from "@/lib/site-settings";
@@ -137,6 +139,7 @@ function Index() {
   const { latest } = Route.useLoaderData();
   const reduceMotion = useReducedMotion();
   const { data: settings } = useSiteSettings();
+  const next = useNextEpisode();
   const { data: episodes = [], isLoading, isError, refetch } = useQuery({
     queryKey: ["home-episodes"],
     queryFn: fetchHomeEpisodes,
@@ -352,6 +355,12 @@ function Index() {
                 </div>
               </MotionLink>
             </FadeIn>
+            {/* Second place: right after the current episode, which keeps the priority */}
+            {next && !episodes.some((ep) => ep.id === next.id) && (
+              <FadeIn className="mb-7">
+                <NextEpisodeCard next={next} />
+              </FadeIn>
+            )}
             <StaggerContainer className="hidden md:grid grid-cols-2 lg:grid-cols-12 gap-5 pb-2">
               {episodes.slice(1).map((ep, i) => (
                 <StaggerItem key={ep.id} className={i === 2 ? "lg:col-span-12" : "lg:col-span-6"}>

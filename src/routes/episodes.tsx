@@ -1,11 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { useDeferredValue, useEffect, useMemo, useState } from "react";
+import { Fragment, useDeferredValue, useEffect, useMemo, useState } from "react";
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "framer-motion";
 
 import { supabase } from "@/integrations/supabase/client";
 import { Search, RotateCcw, X, Play, Heart, Eye, Clock } from "lucide-react";
 import { PublicEpisodeCard, type PublicEpisode } from "@/components/site/PublicEpisodeCard";
+import { NextEpisodeCard } from "@/components/site/NextEpisodeCard";
+import { useNextEpisode } from "@/lib/next-episode";
 import { Skeleton, EpisodeGridSkeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import { FadeIn } from "@/components/ui/fade-in";
@@ -178,8 +180,15 @@ function EpisodesPage() {
     setVisibleCount(6);
   }, [deferredQuery, sort]);
 
-  const visibleEpisodes = filtered.slice(0, visibleCount);
-  const hasMore = visibleCount < filtered.length;
+  // The upcoming episode takes the second place, only in the default (latest, no search) view
+  const nextEpisode = useNextEpisode();
+  const next =
+    nextEpisode && sort === "latest" && !deferredQuery.trim() && !episodes.some((ep) => ep.id === nextEpisode.id)
+      ? nextEpisode
+      : null;
+
+  const visibleEpisodes = filtered.slice(0, next ? visibleCount - 1 : visibleCount);
+  const hasMore = visibleEpisodes.length < filtered.length;
 
   return (
     <div className="container mx-auto px-6 py-20">
@@ -318,9 +327,9 @@ function EpisodesPage() {
           <motion.div layout className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             <AnimatePresence mode="popLayout" initial={false}>
               {visibleEpisodes.map((ep, index) => (
+                <Fragment key={ep.id}>
                 <motion.div
                   layout
-                  key={ep.id}
                   initial={reduceMotion ? { opacity: 1 } : { opacity: 0, y: 28, scale: 0.97 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.96 }}
@@ -328,6 +337,12 @@ function EpisodesPage() {
                 >
                   <PublicEpisodeCard episode={ep as PublicEpisode} />
                 </motion.div>
+                {index === 0 && next && (
+                  <motion.div layout>
+                    <NextEpisodeCard next={next} layout="tile" />
+                  </motion.div>
+                )}
+                </Fragment>
               ))}
             </AnimatePresence>
           </motion.div>
@@ -336,7 +351,7 @@ function EpisodesPage() {
               <Button
                 variant="outline"
                 className="h-12 rounded-full border-2 border-gold bg-card px-7 font-bold shadow-deep"
-                onClick={() => setVisibleCount((count) => Math.min(count + 6, filtered.length))}
+                onClick={() => setVisibleCount((count) => count + 6)}
                 asChild
               >
                 <motion.button

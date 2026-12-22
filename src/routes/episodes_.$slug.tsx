@@ -6,6 +6,8 @@ import { toast } from "sonner";
 import { ArrowRight, MapPin, Calendar, User, HelpCircle, Send, Share2, Link2, MessageCircle, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PublicEpisodeCard, type PublicEpisode } from "@/components/site/PublicEpisodeCard";
+import { NextEpisodeCard } from "@/components/site/NextEpisodeCard";
+import { useNextEpisode } from "@/lib/next-episode";
 import { ReadingProgressBar } from "@/components/ui/reading-progress";
 import { TextReveal } from "@/components/ui/text-reveal";
 import { FadeIn } from "@/components/ui/fade-in";
@@ -120,6 +122,7 @@ export const Route = createFileRoute("/episodes_/$slug")({
 function EpisodeDetail() {
   const ep = Route.useLoaderData() as unknown as PublicEpisode & Record<string, any>;
   const topic = findTopic(ep.youtube_id);
+  const next = useNextEpisode();
   const { data: related = [] } = useQuery({
     queryKey: ["related-episodes", ep.id, ep.neighborhood],
     queryFn: async () => {
@@ -219,6 +222,15 @@ function EpisodeDetail() {
           )}
         </div>
       </div>
+
+      {/* Next episode — right after the one just watched */}
+      {next && next.id !== ep.id && (
+        <section className="container mx-auto px-6 pb-12">
+          <div className="mx-auto max-w-3xl">
+            <NextEpisodeCard next={next} />
+          </div>
+        </section>
+      )}
 
       <InstallCard />
 
