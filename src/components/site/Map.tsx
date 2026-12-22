@@ -10,6 +10,7 @@ import {
   useMapEvents,
 } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
+import { faceStyle } from "@/components/site/Brand";
 import { coverThumb } from "@/lib/covers";
 import L from "leaflet";
 import { Play, Navigation, MapPin, LocateFixed, Maximize, Minimize, Hand, X, Route, ChevronRight, ChevronLeft } from "lucide-react";
@@ -61,7 +62,7 @@ const iconCache = new globalThis.Map<string, L.DivIcon>();
 
 function getThumbnailPin(ep: Episode, isPulse: boolean, isNewest: boolean = false): L.DivIcon {
   const img =
-    coverThumb(ep.cover_image_url, 160) ??
+    coverThumb(ep.cover_image_url, 200) ??
     (ep.youtube_id ? `https://img.youtube.com/vi/${ep.youtube_id}/hqdefault.jpg` : null);
   const cacheKey = `thumb-${ep.id}-${isPulse}`;
   if (iconCache.has(cacheKey)) return iconCache.get(cacheKey)!;
@@ -70,14 +71,16 @@ function getThumbnailPin(ep: Episode, isPulse: boolean, isNewest: boolean = fals
     ? `<div class="nas-pin-pulse"></div>`
     : "";
 
+  const face = faceStyle(ep.slug);
   const inner = img
-    ? `<img src="${img}" alt="${ep.title}" class="nas-thumb-img" />`
+    ? `<img src="${img}" alt="${ep.title}" class="nas-thumb-img" style="width:${face.width};transform:${face.transform}" />`
     : `<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>`;
 
   const html = `
-    <div class="nas-thumb-pin" style="border-color:${PIN_COLOR}">
+    <div class="nas-noon-pin" style="--pin:${PIN_COLOR}">
+      <div class="nas-noon-cup"></div>
       ${pulseRing}
-      <div class="nas-thumb-inner">${inner}</div>
+      <div class="nas-noon-dot">${inner}</div>
       <div class="nas-thumb-tail" style="background:${PIN_COLOR}"></div>
     </div>
   `;
@@ -85,10 +88,10 @@ function getThumbnailPin(ep: Episode, isPulse: boolean, isNewest: boolean = fals
   const icon = new L.DivIcon({
     className: "custom-map-pin bg-transparent border-0",
     html,
-    iconSize: [52, 62],
-    iconAnchor: [26, 62],
-    popupAnchor: [0, -64],
-    tooltipAnchor: [0, -66],
+    iconSize: [60, 70],
+    iconAnchor: [30, 70],
+    popupAnchor: [0, -72],
+    tooltipAnchor: [0, -74],
   });
 
   iconCache.set(cacheKey, icon);
@@ -102,9 +105,10 @@ function getClusterIcon(count: number, isPulse: boolean = false): L.DivIcon {
   const pulseRing = isPulse ? `<div class="nas-pin-pulse"></div>` : "";
 
   const html = `
-    <div class="nas-cluster-pin" style="background:${PIN_COLOR_MULTI}">
+    <div class="nas-noon-pin" style="--pin:${PIN_COLOR_MULTI}">
+      <div class="nas-noon-cup"></div>
       ${pulseRing}
-      <span class="nas-cluster-count">${count}</span>
+      <div class="nas-noon-dot nas-cluster-count">${count}</div>
       <div class="nas-thumb-tail" style="background:${PIN_COLOR_MULTI}"></div>
     </div>
   `;
@@ -112,10 +116,10 @@ function getClusterIcon(count: number, isPulse: boolean = false): L.DivIcon {
   const icon = new L.DivIcon({
     className: "custom-map-pin bg-transparent border-0",
     html,
-    iconSize: [52, 62],
-    iconAnchor: [26, 62],
-    popupAnchor: [0, -64],
-    tooltipAnchor: [0, -66],
+    iconSize: [60, 70],
+    iconAnchor: [30, 70],
+    popupAnchor: [0, -72],
+    tooltipAnchor: [0, -74],
   });
 
   iconCache.set(cacheKey, icon);
@@ -495,55 +499,53 @@ export default function Map({ episodes }: { episodes: Episode[] }) {
           filter: grayscale(0.15) sepia(0.28) contrast(1.08) brightness(1.06) hue-rotate(-8deg);
         }
 
-        /* ── Thumbnail pin ── */
-        .nas-thumb-pin {
+        /* ── دبوس على شكل النون، ووجه الضيف نقطتها ── */
+        .nas-noon-pin {
           position: relative;
-          width: 52px;
-          height: 52px;
-          border-radius: 50% 50% 50% 4px;
-          border: 3px solid ${PIN_COLOR};
-          overflow: hidden;
-          background: #fdf6e8;
-          box-shadow: 0 6px 20px rgba(0,0,0,0.32);
+          width: 60px;
+          height: 70px;
           cursor: pointer;
+          filter: drop-shadow(0 5px 7px rgba(0,0,0,0.3));
           transform-origin: bottom center;
           transition: transform .25s cubic-bezier(.34,1.56,.64,1);
-          will-change: transform;
         }
-        .custom-map-pin:hover .nas-thumb-pin { transform: scale(1.18) translateY(-3px); }
-        .nas-thumb-inner { width: 100%; height: 100%; }
-        .nas-thumb-img { width: 100% !important; height: 100%; object-fit: cover; object-position: center 20%; }
-        .nas-thumb-tail {
+        .custom-map-pin:hover .nas-noon-pin { transform: scale(1.18) translateY(-3px); }
+        .nas-noon-cup {
           position: absolute;
-          bottom: -10px;
-          left: 50%;
-          transform: translateX(-50%);
-          width: 10px;
-          height: 10px;
-          clip-path: polygon(50% 100%, 0 0, 100% 0);
+          inset: 18px 0 8px;
+          box-sizing: border-box;
+          border: 8px solid var(--pin);
+          border-top: 0;
+          border-radius: 3px;
+          background: linear-gradient(#faeed1, #faeed1) padding-box;
         }
-
-        /* ── Cluster pin ── */
-        .nas-cluster-pin {
-          position: relative;
-          width: 52px;
-          height: 52px;
-          border-radius: 50% 50% 50% 4px;
+        .nas-noon-dot {
+          position: absolute;
+          left: 11px;
+          top: 0;
+          width: 38px;
+          height: 38px;
+          border-radius: 50%;
+          overflow: hidden;
           display: flex;
           align-items: center;
           justify-content: center;
-          box-shadow: 0 6px 20px rgba(0,0,0,0.32);
-          cursor: pointer;
-          transform-origin: bottom center;
-          transition: transform .25s cubic-bezier(.34,1.56,.64,1);
+          background: var(--pin);
         }
-        .custom-map-pin:hover .nas-cluster-pin { transform: scale(1.18) translateY(-3px); }
+        .nas-thumb-img { position: absolute; left: 50%; top: 50%; height: auto !important; max-width: none !important; }
+        .nas-thumb-tail {
+          position: absolute;
+          bottom: 0;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 14px;
+          height: 9px;
+          clip-path: polygon(50% 100%, 0 0, 100% 0);
+        }
         .nas-cluster-count {
-          font-family: system-ui, sans-serif;
-          font-size: 18px;
-          font-weight: 900;
-          color: white;
-          line-height: 1;
+          background: #d7b16a;
+          color: #6a0b13;
+          font: 900 18px/1 system-ui, sans-serif;
         }
 
         /* ── Pulse ring on newest pin ── */
@@ -554,12 +556,15 @@ export default function Map({ episodes }: { episodes: Episode[] }) {
         }
         .nas-pin-pulse {
           position: absolute;
-          inset: -6px;
+          left: 8px;
+          top: -3px;
+          width: 44px;
+          height: 44px;
+          box-sizing: border-box;
           border-radius: 50%;
           border: 3px solid ${PIN_COLOR};
           animation: nas-pulse 2.4s ease-out infinite;
           pointer-events: none;
-          z-index: -1;
         }
 
         /* ── Tooltip ── */

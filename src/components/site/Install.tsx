@@ -116,7 +116,7 @@ export function InstallCard() {
         <div className="fold-clip">
           <div className="fold-inner px-6 pb-10">
             <div className="relative flex items-center gap-4 rounded-2xl border border-primary/30 bg-card p-4">
-              <img src="/icon-192.png?v=2" alt="" width={52} height={52} loading="lazy" className="h-13 w-13 rounded-xl" />
+              <img src="/icon-192.png?v=3" alt="" width={52} height={52} loading="lazy" className="h-13 w-13 rounded-xl" />
               <div className="min-w-0 flex-1">
                 <p className="pe-6 font-display text-lg leading-snug text-foreground">خلّي ناس إربد على شاشتك</p>
                 <button

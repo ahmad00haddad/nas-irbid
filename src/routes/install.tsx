@@ -1,4 +1,6 @@
 import { useEffect } from "react";
+import { PageBand } from "@/components/site/PageBand";
+import { Noon, NoonDot } from "@/components/site/Brand";
 import { createFileRoute } from "@tanstack/react-router";
 import { detectDevice, requestInstall, useInstallMode } from "@/lib/pwa-install";
 import { MobileFold, useFoldGroup } from "@/components/ui/mobile-fold";
@@ -53,29 +55,24 @@ function InstallPage() {
   useEffect(() => setOpenId(detectDevice()), [setOpenId]);
 
   return (
-    <div className="container mx-auto px-6 py-14 max-w-4xl">
-      <div className="text-center mb-8 md:mb-12">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/30 bg-primary/5 text-primary text-xs font-bold mb-4">
-          <Download size={14} /> تطبيق ويب قابل للتثبيت
-        </div>
-        <h1 className="font-display text-4xl md:text-5xl font-bold text-gradient-gold mb-4">
-          ثبّت ناس إربد على جهازك
-        </h1>
-        <p className="text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-          يمكنك إضافة الموقع كتطبيق على شاشتك الرئيسية لتفتحه بضغطة واحدة، بدون تحميل من متجر التطبيقات.
-          يعمل على iPhone وAndroid وأجهزة الحاسوب.
-        </p>
+    <>
+      <PageBand
+        figure={<Noon className="text-card"><NoonDot><Download className="h-1/2 w-1/2" /></NoonDot></Noon>}
+        eyebrow="تطبيق ويب قابل للتثبيت"
+        title={<>ثبّت <span className="text-gold">ناس إربد</span> على جهازك</>}
+        lead="يمكنك إضافة الموقع كتطبيق على شاشتك الرئيسية لتفتحه بضغطة واحدة، بدون تحميل من متجر التطبيقات. يعمل على iPhone وAndroid وأجهزة الحاسوب."
+      >
         {installMode === "prompt" && (
           <button
             type="button"
             onClick={() => void requestInstall("page")}
-            className="elastic-tap mt-7 inline-flex items-center gap-2 rounded-full bg-primary px-8 py-3.5 font-bold text-primary-foreground"
+            className="elastic-tap mt-7 inline-flex items-center gap-2 rounded-full bg-card px-8 py-3.5 font-bold text-primary"
           >
             <Download size={18} /> ثبّت الآن
           </button>
         )}
-      </div>
-
+      </PageBand>
+    <div className="container mx-auto px-6 py-10 md:py-14 max-w-4xl">
       <div className="grid md:grid-cols-2 gap-3 md:gap-6">
         <Card icon={<Apple size={22} />} title="على iPhone / iPad (Safari)" fold={fold("ios")}>
           <Step n={1}>
@@ -140,5 +137,6 @@ function InstallPage() {
         لا يظهر خيار التثبيت؟ تأكّد أنك تستخدم متصفحًا حديثًا وأنك تفتح الموقع مباشرة وليس من داخل تطبيق آخر.
       </p>
     </div>
+    </>
   );
 }

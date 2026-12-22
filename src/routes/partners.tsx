@@ -1,7 +1,8 @@
+import { PageBand } from "@/components/site/PageBand";
+import { LivingNoon } from "@/components/site/Brand";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, Check, Handshake, Mail } from "lucide-react";
+import { ArrowLeft, Check, Mail } from "lucide-react";
 import { useSiteSettings, DEFAULT_SETTINGS } from "@/lib/site-settings";
-import { FadeIn } from "@/components/ui/fade-in";
 
 const PAGE_URL = "https://nas-irbid.com/partners";
 const TITLE = "شركاء ناس إربد · رعاية برنامج وثائقي عن المدينة";
@@ -71,21 +72,14 @@ function PartnersPage() {
   const mailto = `mailto:${email}?subject=${encodeURIComponent("شراكة مع ناس إربد")}`;
 
   return (
-    <div className="container mx-auto px-6 py-20">
-      <FadeIn className="mx-auto max-w-3xl text-center">
-        <div className="mb-6 inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-warm shadow-glow">
-          <Handshake size={28} className="text-primary-foreground" aria-hidden="true" />
-        </div>
-        <h1 className="mb-5 font-display text-4xl leading-[1.5] text-foreground md:text-6xl md:leading-[1.4]">
-          كونوا شركاء في <span className="text-gradient-gold">ذاكرة إربد</span>
-        </h1>
-        <p className="text-lg leading-loose text-muted-foreground">
-          «ناس إربد» برنامج وثائقي مستقل يوثّق حرف المدينة ومقاهيها وعائلاتها بصوت أهلها. رعايتكم
-          تعني حلقة جديدة تُصوَّر وتُحفظ، واسمكم مرتبط بها على الموقع والمنصات.
-        </p>
-      </FadeIn>
-
-      <section aria-labelledby="reach" className="mx-auto mt-16 max-w-4xl">
+    <>
+      <PageBand
+        figure={<LivingNoon className="text-card" />}
+        title={<>كونوا شركاء في <span className="text-gold">ذاكرة إربد</span></>}
+        lead="«ناس إربد» برنامج وثائقي مستقل يوثّق حرف المدينة ومقاهيها وعائلاتها بصوت أهلها. رعايتكم تعني حلقة جديدة تُصوَّر وتُحفظ، واسمكم مرتبط بها على الموقع والمنصات."
+      />
+    <div className="container mx-auto px-6 py-10 md:py-14">
+      <section aria-labelledby="reach" className="mx-auto max-w-4xl">
         <h2 id="reach" className="sr-only">
           أرقام البرنامج
         </h2>
@@ -178,5 +172,6 @@ function PartnersPage() {
         </div>
       </section>
     </div>
+    </>
   );
 }

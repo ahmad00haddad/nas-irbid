@@ -1,8 +1,10 @@
+import { PageBand } from "@/components/site/PageBand";
+import { GuestNoon, LivingNoon } from "@/components/site/Brand";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { Send, HelpCircle, CheckCircle2, Loader2, User } from "lucide-react";
+import { Send, CheckCircle2, Loader2, User } from "lucide-react";
 import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
 import { motion, AnimatePresence } from "framer-motion";
@@ -99,21 +101,20 @@ function AskPage() {
   };
 
   return (
-    <div className="container mx-auto px-6 py-20">
+    <>
+      <PageBand
+        figure={
+          selected ? (
+            <GuestNoon key={selected.id} guest={selected} name={selected.character_name ?? selected.title} className="text-card animate-in fade-in zoom-in-95 duration-300" />
+          ) : (
+            <LivingNoon className="text-card" />
+          )
+        }
+        title={<>اسأل <span className="text-gold">الضيف</span></>}
+        lead="في بالك سؤال لأحد ضيوف «ناس إربد»؟ اختر الشخصية من الأسفل، واكتب سؤالك — وممكن نطرحه عليه في حلقة لاحقة."
+      />
+    <div className="container mx-auto px-6 py-10 md:py-14">
       <div className="max-w-3xl mx-auto">
-        <header className="text-center mb-12">
-          <div className="inline-flex w-16 h-16 rounded-2xl bg-gradient-warm items-center justify-center shadow-glow mb-6">
-            <HelpCircle size={28} className="text-primary-foreground" />
-          </div>
-          <h1 className="font-display text-5xl md:text-6xl mb-5 text-foreground">
-            اسأل <span className="text-gradient-gold">الضيف</span>
-          </h1>
-          <p className="text-lg text-muted-foreground leading-relaxed">
-            في بالك سؤال لأحد ضيوف «ناس إربد»؟ اختر الشخصية من الأسفل،
-            واكتب سؤالك — وممكن نطرحه عليه في حلقة لاحقة.
-          </p>
-        </header>
-
         <AnimatePresence mode="wait">
           {submitted ? (
             <motion.div
@@ -260,6 +261,7 @@ function AskPage() {
         </AnimatePresence>
       </div>
     </div>
+    </>
   );
 }
 

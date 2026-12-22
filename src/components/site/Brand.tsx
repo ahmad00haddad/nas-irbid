@@ -1,5 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { cn } from "@/lib/utils";
+import { coverThumb } from "@/lib/covers";
 import { HERO_NOON, STAMP, WORDMARK } from "@/lib/brand-paths";
 import kiosk from "@/assets/faces/kiosk.webp";
 import shabbar from "@/assets/faces/shabbar.webp";
@@ -49,6 +51,63 @@ export function StampReveal({ className }: { className?: string }) {
   );
 }
 
+/** نون فارغة. ما يوضع داخلها يحلّ محل نقطتها. */
+export function Noon({ className, label, children }: { className?: string; label?: string; children: ReactNode }) {
+  return (
+    <div className={cn("relative aspect-[180/184] text-primary", className)} {...(label ? { role: "img", "aria-label": label } : { "aria-hidden": true })}>
+      <svg viewBox={HERO_NOON.viewBox} className="absolute inset-0 h-full w-full" fill="currentColor" aria-hidden="true">
+        <path transform={HERO_NOON.shift} d={HERO_NOON.d} />
+      </svg>
+      <div className="absolute aspect-square" style={HERO_NOON.dot}>{children}</div>
+    </div>
+  );
+}
+
+/** نقطة ذهبية فيها أيقونة أو رمز */
+export function NoonDot({ children }: { children: ReactNode }) {
+  return <div className="flex h-full w-full items-center justify-center rounded-full bg-gold text-primary">{children}</div>;
+}
+
+/** مكان الوجه في غلاف كل حلقة: [س، ص، قطر الدائرة]، نسبةً لعرض الصورة وارتفاعها وعرضها. */
+const FACE_FOCUS: Record<string, [number, number, number]> = {
+  "saroukis-baker": [0.28, 0.27, 0.42],
+  "om-mohammad-masreyya": [0.51, 0.41, 0.27],
+  qadri: [0.44, 0.4, 0.56],
+  dalqamouni: [0.51, 0.37, 0.24],
+  darkal: [0.49, 0.3, 0.4],
+  "cinema-street-hawazen": [0.49, 0.41, 0.62],
+  "zaraini-kiosk": [0.43, 0.4, 0.46],
+  shabbar: [0.48, 0.34, 0.56],
+  kamal: [0.45, 0.42, 0.64],
+  abushtaya: [0.47, 0.44, 0.52],
+  altal: [0.47, 0.41, 0.54],
+  "irbid-cultural-kiosk": [0.53, 0.3, 0.44],
+};
+const DEFAULT_FOCUS: [number, number, number] = [0.49, 0.38, 0.56];
+
+type Guest = { slug: string; cover_image_url?: string | null; youtube_id?: string | null };
+
+export function guestCover(g: Guest, width: number) {
+  return coverThumb(g.cover_image_url, width) ?? (g.youtube_id ? `https://img.youtube.com/vi/${g.youtube_id}/hqdefault.jpg` : null);
+}
+
+/** وجه الضيف، مقصوصاً من غلاف حلقته بدائرة */
+export function faceStyle(slug: string) {
+  const [x, y, d] = FACE_FOCUS[slug] ?? DEFAULT_FOCUS;
+  return { position: "absolute", left: "50%", top: "50%", width: `${100 / d}%`, maxWidth: "none", height: "auto", transform: `translate(${-x * 100}%, ${-y * 100}%)` } as const;
+}
+
+export function GuestNoon({ guest, name, className }: { guest: Guest; name: string; className?: string }) {
+  const src = guestCover(guest, 800);
+  return (
+    <Noon className={className} label={`صورة ${name}`}>
+      <div className="relative h-full w-full overflow-hidden rounded-full bg-gold">
+        {src && <img src={src} alt="" style={faceStyle(guest.slug)} />}
+      </div>
+    </Noon>
+  );
+}
+
 /** النقطة إنسان: نون ثابتة، وضيوف البرنامج يتبدّلون مكان نقطتها. */
 export function LivingNoon({ className }: { className?: string }) {
   const reduceMotion = useReducedMotion();
@@ -68,11 +127,7 @@ export function LivingNoon({ className }: { className?: string }) {
   }, [index]);
 
   return (
-    <div className={`relative aspect-[180/184] ${className ?? ""}`} role="img" aria-label="وجوه من ضيوف ناس إربد">
-      <svg viewBox={HERO_NOON.viewBox} className="absolute inset-0 h-full w-full text-primary" fill="currentColor" aria-hidden="true">
-        <path transform={HERO_NOON.shift} d={HERO_NOON.d} />
-      </svg>
-      <div className="absolute aspect-square" style={HERO_NOON.dot}>
+    <Noon className={className} label="وجوه من ضيوف ناس إربد">
         <AnimatePresence initial={false}>
           <motion.img
             key={index}
@@ -88,7 +143,6 @@ export function LivingNoon({ className }: { className?: string }) {
             transition={{ type: "spring", stiffness: 170, damping: 19, opacity: { duration: 0.25 } }}
           />
         </AnimatePresence>
-      </div>
-    </div>
+    </Noon>
   );
 }

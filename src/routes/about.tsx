@@ -1,3 +1,5 @@
+import { PageBand } from "@/components/site/PageBand";
+import { LivingNoon } from "@/components/site/Brand";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   Heart, Coffee, Megaphone, Building2, Users, Camera, Mic2, Palette,
@@ -8,7 +10,6 @@ import { useSiteSettings } from "@/lib/site-settings";
 import { motion, animate, useScroll, useSpring, useTransform, AnimatePresence } from "framer-motion";
 import { useEffect, useState, useRef } from "react";
 import { toast } from "sonner";
-import { TextReveal } from "@/components/ui/text-reveal";
 import { FadeIn } from "@/components/ui/fade-in";
 import { MobileFold, MobileMore, useFoldGroup } from "@/components/ui/mobile-fold";
 
@@ -119,37 +120,21 @@ function AboutPage() {
       <VerticalReadingProgress />
       
       {/* ============ Vision ============ */}
-      <section className="container mx-auto px-6 pt-20 pb-16">
-        <div className="max-w-3xl mx-auto text-center">
-          <div className="flex flex-col items-center gap-3 mb-3">
-            <span className="text-xs font-bold text-primary tracking-widest">عن البرنامج</span>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary/50 text-xs text-muted-foreground border border-border/50">
-              <Clock size={12} />
-              يستغرق القراءة: ٤ دقائق
-            </span>
-          </div>
-          <TextReveal
-            as="h1"
-            by="word"
-            delay={0.1}
-            className="font-display text-5xl md:text-6xl mt-3 mb-6 text-foreground"
-          >
-            نوثّقُ إربد بصوت أهلها
-          </TextReveal>
-          <FadeIn delay={0.3}>
-            <p className="text-lg text-muted-foreground leading-relaxed">
-              «ناس إربد» مشروع وثائقي مستقل، يولد من إيمانٍ بأن المدن تحيا بذاكرة ناسها.
-              نسجّل القصص قبل أن تضيع، نوثّق المهن قبل أن تنقرض، ونحفظ لهجة المدينة وأسماء حاراتها
-              من النسيان. كل حلقة هي رسالة حب من جيلٍ لجيل.
-            </p>
-          </FadeIn>
-        </div>
-
-      </section>
+      <PageBand
+        figure={<LivingNoon className="text-card" />}
+        eyebrow="عن البرنامج"
+        title={<>نوثّقُ إربد <span className="text-gold">بصوت أهلها</span></>}
+        lead="«ناس إربد» مشروع وثائقي مستقل، يولد من إيمانٍ بأن المدن تحيا بذاكرة ناسها. نسجّل القصص قبل أن تضيع، نوثّق المهن قبل أن تنقرض، ونحفظ لهجة المدينة وأسماء حاراتها من النسيان. كل حلقة هي رسالة حب من جيلٍ لجيل."
+      >
+        <span className="mt-5 inline-flex items-center gap-1.5 rounded-full border border-card/25 bg-card/10 px-3 py-1 text-xs text-card/85">
+          <Clock size={12} />
+          يستغرق القراءة: ٤ دقائق
+        </span>
+      </PageBand>
 
 
       {/* ============ Support Hero ============ */}
-      <section id="support" className="relative scroll-mt-24 border-y border-border/60 bg-card/30 py-20">
+      <section id="support" className="relative scroll-mt-24 border-b border-border/60 bg-card/30 py-14 md:py-20">
         <div className="container mx-auto px-6">
           <div className="max-w-3xl mx-auto text-center">
             <div className="mx-auto inline-flex w-16 h-16 rounded-2xl bg-gradient-warm items-center justify-center shadow-glow mb-8">
