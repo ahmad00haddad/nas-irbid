@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 
 export function Cursor() {
+  // Off until mounted, so the server HTML matches the client on touch devices
+  const [enabled, setEnabled] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const [hoverText, setHoverText] = useState("");
   const cursorX = useMotionValue(-100);
@@ -15,6 +17,7 @@ export function Cursor() {
   useEffect(() => {
     // Only run on desktop
     if (window.matchMedia("(pointer: coarse)").matches) return;
+    setEnabled(true);
 
     const moveCursor = (e: MouseEvent) => {
       cursorX.set(e.clientX);
@@ -43,8 +46,7 @@ export function Cursor() {
     };
   }, [cursorX, cursorY]);
 
-  // Don't render on mobile
-  if (typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches) return null;
+  if (!enabled) return null;
 
   return (
     <>
