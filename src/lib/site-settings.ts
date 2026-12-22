@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { useHydrated } from "@/hooks/use-hydrated";
 
 export type SettingsMap = Record<string, string>;
 
@@ -28,7 +29,8 @@ export const SETTINGS_SCHEMA: { key: string; label: string; type: "text" | "text
 ];
 
 export function useSiteSettings() {
-  return useQuery({
+  const hydrated = useHydrated();
+  const query = useQuery({
     queryKey: ["site-settings"],
     queryFn: async (): Promise<SettingsMap> => {
       const { data, error } = await supabase.from("site_settings").select("key, value");
@@ -41,4 +43,6 @@ export function useSiteSettings() {
     },
     staleTime: 60_000,
   });
+  // الفوتر يطلب الإعدادات قبل أن يكتمل تركيب الصفحة، فلو ظهرت فوراً اختلفت عن نسخة السيرفر (React #418)
+  return { ...query, data: hydrated ? query.data : undefined };
 }

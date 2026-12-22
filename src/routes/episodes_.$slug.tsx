@@ -152,6 +152,7 @@ function EpisodeDetail() {
           <div>
           {ep.episode_number && <span className="text-xs font-bold text-primary tracking-widest">حلقة {ep.episode_number} · الموسم {ep.season ?? 1}</span>}
           <TextReveal
+            lead
             as="h1"
             by="word"
             delay={0.1}
@@ -159,7 +160,7 @@ function EpisodeDetail() {
           >
             {ep.title}
           </TextReveal>
-          {ep.short_description && <FadeIn delay={0.4}><p className="text-lg text-muted-foreground leading-relaxed">{ep.short_description}</p></FadeIn>}
+          {ep.short_description && <FadeIn lead delay={0.4}><p className="text-lg text-muted-foreground leading-relaxed">{ep.short_description}</p></FadeIn>}
           <div className="flex flex-wrap gap-4 mt-6 text-sm text-muted-foreground">
             {ep.character_name && <span className="inline-flex items-center gap-1.5"><GuestIcon size={16} /> {ep.character_name}</span>}
             {ep.neighborhood && <span className="inline-flex items-center gap-1.5"><PlaceIcon size={16} /> {ep.neighborhood}</span>}
@@ -420,13 +421,13 @@ function QuestionForm({ episodeId, target }: { episodeId: string; target: string
   return (
     <form onSubmit={submit} className="bg-card border border-border/60 rounded-2xl p-6 space-y-4">
       <textarea
-        name="q" required minLength={3} rows={3}
+        name="q" aria-label={`سؤالك لـ ${target}`} required minLength={3} rows={3}
         placeholder={`سؤالك لـ ${target}…`}
         className="w-full px-4 py-3 rounded-lg bg-input border border-border text-foreground focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none resize-none"
       />
       <div className="flex gap-3">
         <input
-          name="name" placeholder="اسمك (اختياري)"
+          name="name" aria-label="اسمك (اختياري)" placeholder="اسمك (اختياري)"
           className="min-w-0 flex-1 px-4 py-3 rounded-lg bg-input border border-border text-foreground focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none"
         />
         <Button type="submit" disabled={busy} className="rounded-full px-6 py-3 shadow-glow">

@@ -1,6 +1,7 @@
 import { motion, useInView } from "framer-motion";
 import { useRef, ReactNode } from "react";
 import { elasticSoft } from "@/lib/motion";
+import { useHydrated } from "@/hooks/use-hydrated";
 
 interface FadeInProps {
   children: ReactNode;
@@ -8,9 +9,12 @@ interface FadeInProps {
   className?: string;
   direction?: "up" | "down" | "left" | "right" | "none";
   duration?: number;
+  /** رأس الصفحة: يصل ظاهراً من السيرفر، ويتحرك فقط عند التنقل بين الصفحات */
+  lead?: boolean;
 }
 
-export function FadeIn({ children, delay = 0, className = "", direction = "up", duration = 0.6 }: FadeInProps) {
+export function FadeIn({ children, delay = 0, className = "", direction = "up", duration = 0.6, lead = false }: FadeInProps) {
+  const hydrated = useHydrated();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-10% 0px" });
 
@@ -25,8 +29,8 @@ export function FadeIn({ children, delay = 0, className = "", direction = "up", 
   return (
     <motion.div
       ref={ref}
-      initial={{ opacity: 0, ...directionOffset[direction] }}
-      animate={isInView ? { opacity: 1, x: 0, y: 0 } : { opacity: 0, ...directionOffset[direction] }}
+      initial={lead && !hydrated ? false : { opacity: 0, ...directionOffset[direction] }}
+      animate={lead || isInView ? { opacity: 1, x: 0, y: 0 } : { opacity: 0, ...directionOffset[direction] }}
       transition={{ ...elasticSoft, delay }}
       className={className}
     >

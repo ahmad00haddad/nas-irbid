@@ -74,7 +74,7 @@ function PartnersPage() {
 
   return (
     <div className="container mx-auto px-6 py-20">
-      <FadeIn className="mx-auto max-w-3xl text-center">
+      <FadeIn lead className="mx-auto max-w-3xl text-center">
         <LivingNoon className="mx-auto mb-6 w-16 md:w-20" />
         <h1 className="mb-5 font-display text-4xl leading-[1.5] text-foreground md:text-6xl md:leading-[1.4]">
           كونوا شركاء في <span className="text-gradient-gold">ذاكرة إربد</span>

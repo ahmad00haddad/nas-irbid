@@ -193,7 +193,7 @@ function EpisodesPage() {
 
   return (
     <div className="container mx-auto px-6 py-20">
-      <FadeIn className="max-w-3xl mb-14">
+      <FadeIn lead className="max-w-3xl mb-14">
         <span className="text-xs font-bold text-forest tracking-widest divider-forest">الأرشيف</span>
         <h1 className="font-display text-5xl md:text-6xl mt-3 mb-5 text-foreground">
           أرشيف <span className="text-gradient-gold">الحلقات</span>
@@ -222,7 +222,7 @@ function EpisodesPage() {
         </p>
       </FadeIn>
 
-      <FadeIn delay={0.1} className="mb-6">
+      <FadeIn lead delay={0.1} className="mb-6">
         <div>
         <div className="flex flex-col sm:flex-row gap-3">
           <label className="relative block flex-1">

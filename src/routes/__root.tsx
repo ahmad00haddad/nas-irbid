@@ -16,6 +16,7 @@ import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { Toaster } from "@/components/ui/sonner";
 import { AuthProvider } from "@/lib/auth";
+import { useHydrated } from "@/hooks/use-hydrated";
 import { Cursor } from "@/components/ui/cursor";
 import { RippleEffect } from "@/components/ui/ripple-effect";
 import { ScrollToTop } from "@/components/ui/scroll-to-top";
@@ -196,6 +197,7 @@ function SmartTitle() {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const location = useLocation();
+  const hydrated = useHydrated();
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -206,7 +208,8 @@ function RootComponent() {
           <AnimatePresence mode="wait">
             <motion.main
               key={location.pathname}
-              initial={{ opacity: 0, y: 15, filter: "blur(8px)" }}
+              // أول صفحة تصل ظاهرة من السيرفر؛ الحركة للتنقل بين الصفحات فقط
+              initial={hydrated && { opacity: 0, y: 15, filter: "blur(8px)" }}
               animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
               exit={{ opacity: 0, y: -15, filter: "blur(8px)" }}
               transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}

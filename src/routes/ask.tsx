@@ -187,6 +187,7 @@ function AskPage() {
                   <div className="space-y-5">
                     <div className="relative">
                       <select
+                        aria-label="اختر الضيف"
                         value={episodeId ?? ""}
                         onChange={(e) => setEpisodeId(e.target.value)}
                         className="w-full appearance-none px-4 py-3.5 rounded-xl bg-input border border-border/80 focus:border-primary focus:ring-primary/20 text-foreground font-semibold focus:outline-none focus:ring-2 transition text-base cursor-pointer shadow-sm"

@@ -126,6 +126,7 @@ function AboutPage() {
             </span>
           </div>
           <TextReveal
+            lead
             as="h1"
             by="word"
             delay={0.1}
@@ -133,7 +134,7 @@ function AboutPage() {
           >
             نوثّقُ إربد بصوت أهلها
           </TextReveal>
-          <FadeIn delay={0.3}>
+          <FadeIn lead delay={0.3}>
             <p className="text-lg text-muted-foreground leading-relaxed">
               «ناس إربد» مشروع وثائقي مستقل، يولد من إيمانٍ بأن المدن تحيا بذاكرة ناسها.
               نسجّل القصص قبل أن تضيع، نوثّق المهن قبل أن تنقرض، ونحفظ لهجة المدينة وأسماء حاراتها
@@ -480,10 +481,8 @@ function AboutPage() {
             description={
               <>
                 لأنّ الثقة أساس أيّ علاقة، ننشر تقريراً دورياً عن أوجه صرف الدعم الذي يصلنا.{" "}
-                <span className="group/fact relative inline-block align-middle outline-none" tabIndex={0}>
-                  <button className="text-primary hover:text-primary/80 transition-colors pointer-events-none translate-y-[2px]">
-                    <AboutIcon size={17} />
-                  </button>
+                <span className="group/fact relative inline-block align-middle outline-none" tabIndex={0} role="note">
+                  <AboutIcon size={17} className="text-primary translate-y-[2px]" />
                   <span className="absolute bottom-full left-0 sm:left-auto sm:right-0 mb-2 w-[260px] p-3 bg-card border border-border/50 text-foreground text-xs rounded-xl opacity-0 group-hover/fact:opacity-100 group-focus/fact:opacity-100 transition-all pointer-events-none z-50 text-right shadow-lg">
                     <strong className="font-bold text-primary block mb-1">هل تعلم؟ 💡</strong>
                     يستغرق إنتاج حلقة وثائقية واحدة أكثر من ٤٠ ساعة عمل متواصلة تتوزع بين البحث الميداني، التصوير، والمونتاج لضمان خروجها بجودة تليق بذاكرة إربد.

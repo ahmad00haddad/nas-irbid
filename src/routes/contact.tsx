@@ -103,7 +103,7 @@ function ContactPage() {
   return (
     <div className="container mx-auto px-6 py-20">
       <div className="max-w-3xl mx-auto">
-        <FadeIn className="text-center mb-12">
+        <FadeIn lead className="text-center mb-12">
           <Noon className="mx-auto mb-6 w-16 md:w-20"><NoonDot><Mail className="h-1/2 w-1/2" /></NoonDot></Noon>
           <h1 className="font-display text-5xl md:text-6xl mb-5 text-foreground">
             تواصل <span className="text-gradient-gold">معنا</span>

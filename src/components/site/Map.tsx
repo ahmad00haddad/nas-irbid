@@ -902,6 +902,7 @@ export default function Map({ episodes }: { episodes: Episode[] }) {
         <div className="fixed bottom-6 left-4 z-[100000] flex flex-col gap-2">
           {/* Reset / recenter */}
           <button
+            aria-label="العودة للمركز"
             onClick={() => {
               setActiveGroup(null);
               if (groupedEpisodes.length === 0) {
