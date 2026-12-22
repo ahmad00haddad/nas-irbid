@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Instagram, Youtube, Mail } from "lucide-react";
+import { MobileFold } from "@/components/ui/mobile-fold";
 import { useSiteSettings, DEFAULT_SETTINGS } from "@/lib/site-settings";
 
 export function Footer() {
@@ -8,8 +9,8 @@ export function Footer() {
   const igUrl = `https://instagram.com/${settings.instagram_handle.replace(/^@/, "")}`;
 
   return (
-    <footer className="border-t border-border/60 bg-card/30 mt-24">
-      <div className="container mx-auto px-6 py-14 grid md:grid-cols-3 gap-10">
+    <footer className="border-t border-border/60 bg-card/30 mt-14 md:mt-24">
+      <div className="container mx-auto px-6 py-10 md:py-14 grid md:grid-cols-3 gap-7 md:gap-10">
         <div>
           <div className="font-display text-2xl font-bold text-gradient-gold mb-3">ناس إربد</div>
           <p className="text-sm text-muted-foreground leading-relaxed max-w-sm">
@@ -18,9 +19,12 @@ export function Footer() {
           </p>
         </div>
 
-        <div>
-          <h4 className="font-display text-lg text-foreground mb-4 divider-emerald">روابط سريعة</h4>
-          <ul className="space-y-2 text-sm text-muted-foreground">
+        <MobileFold
+          label="روابط سريعة"
+          className="border-y border-border/50 py-4 md:border-0 md:py-0"
+          head={<h4 className="font-display text-lg text-foreground md:mb-4 divider-emerald">روابط سريعة</h4>}
+        >
+          <ul className="space-y-3 pt-4 text-sm text-muted-foreground md:space-y-2 md:pt-0">
             <li><Link to="/episodes" className="hover:text-primary">أرشيف الحلقات</Link></li>
             <li><Link to="/irbid-memory" className="hover:text-primary">ذاكرة إربد: مهن وأماكن</Link></li>
             <li><Link to="/map" className="hover:text-primary">خريطة الحكايات</Link></li>
@@ -34,7 +38,7 @@ export function Footer() {
               </Link>
             </li>
           </ul>
-        </div>
+        </MobileFold>
 
         <div>
           <h4 className="font-display text-lg text-foreground mb-4">تابعنا</h4>
@@ -52,7 +56,7 @@ export function Footer() {
               <Mail size={18} />
             </a>
           </div>
-          <div className="mt-8 pt-6 border-t border-border/50 text-xs text-muted-foreground leading-relaxed flex flex-col gap-1">
+          <div className="mt-6 md:mt-8 md:pt-6 md:border-t border-border/50 text-xs text-muted-foreground leading-relaxed flex flex-col gap-1">
             <div className="flex gap-2">
               <span>فيلم لـ أحمد حداد</span>
               <span>·</span>

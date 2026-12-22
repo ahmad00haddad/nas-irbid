@@ -1,4 +1,6 @@
+import { useEffect } from "react";
 import { createFileRoute } from "@tanstack/react-router";
+import { MobileFold, useFoldGroup } from "@/components/ui/mobile-fold";
 import { Apple, Smartphone, Share, MoreVertical, PlusSquare, Monitor, Download } from "lucide-react";
 
 export const Route = createFileRoute("/install")({
@@ -26,24 +28,38 @@ function Step({ n, children }: { n: number; children: React.ReactNode }) {
   );
 }
 
-function Card({ icon, title, children }: { icon: React.ReactNode; title: string; children: React.ReactNode }) {
+type FoldState = { open: boolean; onToggle: () => void };
+
+function detectDevice(): "ios" | "android" | "desktop" {
+  const ua = navigator.userAgent;
+  // iPadOS يعرّف نفسه كـ Mac لكن بشاشة لمس
+  if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return "ios";
+  return /Android/.test(ua) ? "android" : "desktop";
+}
+
+function Card({ icon, title, fold, children }: { icon: React.ReactNode; title: string; fold: FoldState; children: React.ReactNode }) {
   return (
-    <div className="rounded-2xl border border-border/60 bg-card/40 p-6 md:p-8 backdrop-blur-sm">
-      <div className="flex items-center gap-3 mb-5">
+    <div className="rounded-2xl border border-border/60 bg-card/40 p-5 md:p-8 backdrop-blur-sm">
+      <MobileFold label={title} {...fold} headClassName="flex items-center gap-3 md:mb-5" head={<>
         <div className="w-11 h-11 rounded-full bg-primary/10 text-primary flex items-center justify-center">
           {icon}
         </div>
-        <h2 className="font-display text-xl font-bold text-foreground">{title}</h2>
-      </div>
-      <ol className="space-y-4">{children}</ol>
+        <h2 className="font-display text-lg md:text-xl font-bold text-foreground">{title}</h2>
+      </>}>
+        <ol className="space-y-4 pt-5 md:pt-0">{children}</ol>
+      </MobileFold>
     </div>
   );
 }
 
 function InstallPage() {
+  const { fold, setOpenId } = useFoldGroup();
+  // نفتح تعليمات جهاز الزائر وحدها
+  useEffect(() => setOpenId(detectDevice()), [setOpenId]);
+
   return (
     <div className="container mx-auto px-6 py-14 max-w-4xl">
-      <div className="text-center mb-12">
+      <div className="text-center mb-8 md:mb-12">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/30 bg-primary/5 text-primary text-xs font-bold mb-4">
           <Download size={14} /> تطبيق ويب قابل للتثبيت
         </div>
@@ -56,8 +72,8 @@ function InstallPage() {
         </p>
       </div>
 
-      <div className="grid md:grid-cols-2 gap-6">
-        <Card icon={<Apple size={22} />} title="على iPhone / iPad (Safari)">
+      <div className="grid md:grid-cols-2 gap-3 md:gap-6">
+        <Card icon={<Apple size={22} />} title="على iPhone / iPad (Safari)" fold={fold("ios")}>
           <Step n={1}>
             افتح الموقع من متصفح <strong>Safari</strong> (لن تعمل الخطوة من داخل تطبيق آخر مثل انستغرام).
           </Step>
@@ -73,7 +89,7 @@ function InstallPage() {
           </Step>
         </Card>
 
-        <Card icon={<Smartphone size={22} />} title="على Android (Chrome)">
+        <Card icon={<Smartphone size={22} />} title="على Android (Chrome)" fold={fold("android")}>
           <Step n={1}>
             افتح الموقع من متصفح <strong>Chrome</strong>.
           </Step>
@@ -88,7 +104,7 @@ function InstallPage() {
           </Step>
         </Card>
 
-        <Card icon={<Monitor size={22} />} title="على الحاسوب (Chrome / Edge)">
+        <Card icon={<Monitor size={22} />} title="على الحاسوب (Chrome / Edge)" fold={fold("desktop")}>
           <Step n={1}>
             افتح الموقع من متصفح Chrome أو Edge.
           </Step>
@@ -100,14 +116,19 @@ function InstallPage() {
           </Step>
         </Card>
 
-        <div className="rounded-2xl border border-primary/20 bg-primary/5 p-6 md:p-8">
-          <h2 className="font-display text-xl font-bold text-foreground mb-3">لماذا تثبّته؟</h2>
-          <ul className="space-y-3 text-sm text-foreground/90 leading-relaxed list-disc pr-5">
+        <div className="rounded-2xl border border-primary/20 bg-primary/5 p-5 md:p-8">
+          <MobileFold
+            label="لماذا تثبّته؟"
+            {...fold("why")}
+            head={<h2 className="font-display text-lg md:text-xl font-bold text-foreground md:mb-3">لماذا تثبّته؟</h2>}
+          >
+          <ul className="space-y-3 pt-4 md:pt-0 text-sm text-foreground/90 leading-relaxed list-disc pr-5">
             <li>يفتح مباشرة من شاشتك الرئيسية بدون شريط المتصفح.</li>
             <li>أخف وأسرع من تطبيقات المتجر — لا يشغل مساحة تُذكر.</li>
             <li>يبقى محدَّثًا تلقائيًا؛ لا حاجة لتحديثات يدوية.</li>
             <li>تصلك أحدث الحلقات فور نشرها.</li>
           </ul>
+          </MobileFold>
         </div>
       </div>
 

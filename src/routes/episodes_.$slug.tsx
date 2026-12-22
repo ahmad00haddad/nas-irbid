@@ -14,6 +14,8 @@ import { findTopic } from "@/lib/seo-topics";
 import { videoMeta, isoDuration } from "@/lib/video-meta";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
+import { MobileFold, MobileReadMore, SWIPE_ITEM, SWIPE_ROW } from "@/components/ui/mobile-fold";
+
 export const Route = createFileRoute("/episodes_/$slug")({
   component: EpisodeDetail,
   head: ({ loaderData }) => {
@@ -198,20 +200,16 @@ function EpisodeDetail() {
               </TabsList>
               
               <TabsContent value="story" className="animate-in fade-in slide-in-from-bottom-2 duration-500">
-                <div className="prose text-foreground leading-loose whitespace-pre-wrap text-base md:text-lg">
-                  {ep.story}
-                </div>
+                <MobileReadMore text={ep.story} more="كمّل الحكاية" className="prose text-foreground leading-loose whitespace-pre-wrap text-base md:text-lg" />
               </TabsContent>
               
               {ep.behind_the_scenes && (
                 <TabsContent value="behind" className="animate-in fade-in slide-in-from-bottom-2 duration-500">
-                  <section className="p-8 rounded-2xl bg-card border border-border/60 shadow-deep relative overflow-hidden">
+                  <section className="p-6 md:p-8 rounded-2xl bg-card border border-border/60 shadow-deep relative overflow-hidden">
                     <div className="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-full blur-3xl -mr-10 -mt-10 pointer-events-none" />
                     <span className="text-xs font-bold text-primary tracking-widest">محتوى حصري</span>
                     <h2 className="font-display text-2xl text-foreground mt-2 mb-4">ما لم يظهر في الحلقة</h2>
-                    <div className="text-foreground/90 leading-relaxed whitespace-pre-wrap relative z-10 text-base md:text-lg">
-                      {ep.behind_the_scenes}
-                    </div>
+                    <MobileReadMore text={ep.behind_the_scenes} more="كمّل القراءة" className="text-foreground/90 leading-relaxed whitespace-pre-wrap relative z-10 text-base md:text-lg" />
                   </section>
                 </TabsContent>
               )}
@@ -223,9 +221,12 @@ function EpisodeDetail() {
       {/* Topics covered in this episode (from the episode transcript) */}
       {topic && (
         <section className="container mx-auto px-6 pb-12" aria-labelledby="episode-topics">
-          <div className="max-w-3xl mx-auto rounded-2xl border border-border/60 bg-card p-8">
-            <h2 id="episode-topics" className="font-display text-2xl text-foreground mb-4">مواضيع في هذه الحلقة</h2>
-            <p className="leading-loose text-muted-foreground">{topic.summary}</p>
+          <div className="max-w-3xl mx-auto rounded-2xl border border-border/60 bg-card px-5 py-5 md:p-8">
+            <MobileFold
+              label="مواضيع في هذه الحلقة"
+              head={<h2 id="episode-topics" className="font-display text-xl md:text-2xl text-foreground md:mb-4">مواضيع في هذه الحلقة</h2>}
+            >
+            <p className="pt-3 md:pt-0 leading-loose text-muted-foreground">{topic.summary}</p>
             <ul className="mt-5 flex flex-wrap gap-2">
               {topic.keywords.map((k) => (
                 <li key={k} className="rounded-full bg-primary/10 px-3 py-1 text-sm text-primary">{k}</li>
@@ -234,6 +235,7 @@ function EpisodeDetail() {
             <Link to="/irbid-memory" className="mt-5 inline-block text-sm font-bold text-primary hover:underline">
               المزيد من ذاكرة إربد: مهن وأماكن وحكايات
             </Link>
+            </MobileFold>
           </div>
         </section>
       )}
@@ -243,18 +245,22 @@ function EpisodeDetail() {
 
       {/* Related episodes — moved AFTER the story so the main content leads the page */}
       {related.length > 0 && (
-        <section className="container mx-auto border-t border-border/60 px-6 py-16">
-          <div className="mb-8 flex items-end justify-between gap-4">
+        <section className="container mx-auto border-t border-border/60 px-6 py-12 md:py-16">
+          <div className="mb-5 md:mb-8 flex items-end justify-between gap-4">
             <div><span className="text-xs font-bold tracking-widest text-primary">تابع الحكاية</span><h2 className="mt-2 font-display text-3xl text-foreground">حلقات قد تعجبك</h2></div>
             <Link to="/episodes" className="text-sm font-bold text-primary">كل الأرشيف</Link>
           </div>
-          <div className="grid gap-6 md:grid-cols-3">{related.map((item) => <PublicEpisodeCard key={item.id} episode={item as PublicEpisode} />)}</div>
+          <div className={`${SWIPE_ROW} md:grid-cols-3`}>
+            {related.map((item) => (
+              <div key={item.id} className={SWIPE_ITEM}><PublicEpisodeCard episode={item as PublicEpisode} /></div>
+            ))}
+          </div>
         </section>
       )}
 
 
       {/* Question bank */}
-      <div className="container mx-auto px-6 py-16 border-t border-border/60">
+      <div className="container mx-auto px-6 py-12 md:py-16 border-t border-border/60">
         <div className="max-w-2xl mx-auto">
           <div className="text-center mb-8">
             <div className="inline-flex w-12 h-12 rounded-2xl bg-gradient-warm items-center justify-center shadow-glow mb-4">

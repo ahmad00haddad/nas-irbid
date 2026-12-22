@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { MobileFold, useFoldGroup } from "@/components/ui/mobile-fold";
 import { PLAYLIST_URL, SITE_URL, episodeSlugs, faq, siteKeywords, themes, topicEpisodes } from "@/lib/seo-topics";
 
 const TITLE = "ذاكرة إربد · مهن وأماكن وحكايات أهلها | ناس إربد";
@@ -51,9 +52,11 @@ export const Route = createFileRoute("/irbid-memory")({
 });
 
 function IrbidMemoryPage() {
+  const { fold } = useFoldGroup();
+
   return (
-    <div className="container mx-auto max-w-4xl px-6 py-20">
-      <header className="mb-14 text-center">
+    <div className="container mx-auto max-w-4xl px-6 py-14 md:py-20">
+      <header className="mb-10 md:mb-14 text-center">
         <h1 className="font-display text-4xl leading-[1.6] text-foreground md:text-5xl">
           ذاكرة إربد: مهن وأماكن وحكايات أهلها
         </h1>
@@ -75,12 +78,16 @@ function IrbidMemoryPage() {
         const items = topicEpisodes.filter((e) => e.theme === theme);
         if (!items.length) return null;
         return (
-          <section key={theme} className="mb-14">
-            <h2 className="mb-6 font-display text-3xl leading-[1.6] text-foreground">{theme} في إربد</h2>
-            <div className="space-y-8">
+          <section key={theme} className="mb-9 md:mb-14">
+            <h2 className="mb-4 md:mb-6 font-display text-3xl leading-[1.6] text-foreground">{theme} في إربد</h2>
+            <div className="space-y-3 md:space-y-8">
               {items.map((e) => (
-                <article key={e.youtubeId} className="rounded-2xl border border-border/60 p-6">
-                  <h3 className="font-display text-2xl leading-[1.7] text-foreground">{e.title}</h3>
+                <article key={e.youtubeId} className="rounded-2xl border border-border/60 px-5 py-4 md:p-6">
+                  <MobileFold
+                    label={e.title}
+                    {...fold(e.youtubeId)}
+                    head={<h3 className="font-display text-lg leading-[1.7] text-foreground md:text-2xl">{e.title}</h3>}
+                  >
                   <p className="mt-3 leading-loose text-muted-foreground">{e.summary}</p>
                   <ul className="mt-4 flex flex-wrap gap-2" aria-label="كلمات مفتاحية">
                     {e.keywords.map((k) => (
@@ -107,6 +114,7 @@ function IrbidMemoryPage() {
                       شاهد الحلقة على يوتيوب
                     </a>
                   )}
+                  </MobileFold>
                 </article>
               ))}
             </div>
@@ -114,16 +122,21 @@ function IrbidMemoryPage() {
         );
       })}
 
-      <section className="mb-14">
-        <h2 className="mb-6 font-display text-3xl leading-[1.6] text-foreground">أسئلة شائعة عن ناس إربد</h2>
-        <dl className="space-y-6">
+      <section className="mb-10 md:mb-14">
+        <h2 className="mb-4 md:mb-6 font-display text-3xl leading-[1.6] text-foreground">أسئلة شائعة عن ناس إربد</h2>
+        <div className="divide-y divide-border/50 md:space-y-6 md:divide-y-0">
           {faq.map((f) => (
-            <div key={f.q}>
-              <dt className="font-bold text-foreground">{f.q}</dt>
-              <dd className="mt-2 leading-loose text-muted-foreground">{f.a}</dd>
-            </div>
+            <MobileFold
+              key={f.q}
+              label={f.q}
+              {...fold(f.q)}
+              className="py-4 md:py-0"
+              head={<h3 className="font-bold text-foreground">{f.q}</h3>}
+            >
+              <p className="pt-2 leading-loose text-muted-foreground">{f.a}</p>
+            </MobileFold>
           ))}
-        </dl>
+        </div>
       </section>
 
       <p className="text-center text-muted-foreground">

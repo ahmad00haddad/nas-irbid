@@ -26,6 +26,8 @@ async function fetchHomeEpisodes() {
   return data;
 }
 
+import { SWIPE_ITEM, SWIPE_ROW } from "@/components/ui/mobile-fold";
+
 export const Route = createFileRoute("/")({
   component: Index,
   // Loaded on the server too, so episode links are in the HTML that crawlers read
@@ -375,8 +377,8 @@ function Index() {
       )}
 
       {/* PARTICIPATION GRID */}
-      <section className="container mx-auto px-6 py-24">
-        <FadeIn className="text-center max-w-2xl mx-auto mb-16">
+      <section className="container mx-auto px-6 py-14 md:py-24">
+        <FadeIn className="text-center max-w-2xl mx-auto mb-8 md:mb-16">
           <span className="text-xs font-bold text-primary tracking-widest">شاركنا الحكاية</span>
           <h2 className="font-display text-4xl md:text-5xl mt-3 mb-4 text-foreground">
             البرنامج <span className="text-primary">يصنعه أهله</span>
@@ -386,19 +388,19 @@ function Index() {
           </p>
         </FadeIn>
 
-        <StaggerContainer className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <StaggerContainer className={`${SWIPE_ROW} md:grid-cols-2 lg:grid-cols-3`}>
           {[
             { icon: Users, title: "رشّح شخصية", text: "تعرف حدا يستاهل حلقة؟ صاحب مهنة قديمة، حكواتي، أو ست بيتٍ بحكاية؟", link: "/suggest", cta: "ابعت ترشيحك" },
             { icon: HelpCircle, title: "اسأل الضيف", text: "اختر شخصية من حلقاتنا واسألها سؤالك — ممكن نطرحه عليها في حلقة قادمة.", link: "/ask", cta: "أرسل سؤالك" },
             { icon: Share2, title: "انشر الحلقة", text: "كل مشاركة بتوصل البرنامج لعائلة جديدة، وحكاية إربد لجمهور أوسع.", link: "/episodes", cta: "شاهد الحلقات" },
           ].map(({ icon: Icon, title, text, link, cta }) => (
-            <StaggerItem key={title}>
+            <StaggerItem key={title} className={SWIPE_ITEM}>
               <MotionLink
                 to={link}
                 whileHover={{ y: -7, scale: 1.02 }}
                 whileTap={{ scale: 0.96 }}
                 transition={elastic}
-                className="group block p-7 rounded-2xl bg-card border border-border/60 hover:border-primary/60 transition-colors shadow-deep"
+                className="group block h-full p-6 md:p-7 rounded-2xl bg-card border border-border/60 hover:border-primary/60 transition-colors shadow-deep"
               >
                 <div className="w-12 h-12 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center mb-5 group-hover:bg-primary group-hover:border-primary transition">
                   <Icon size={22} className="text-primary group-hover:text-primary-foreground transition" />
@@ -415,7 +417,7 @@ function Index() {
       </section>
 
       {/* QUOTE */}
-      <section className="container mx-auto px-6 py-24">
+      <section className="container mx-auto px-6 py-14 md:py-24">
         <FadeIn className="max-w-4xl mx-auto text-center">
           <div className="font-display text-6xl text-primary mb-6 leading-none">❬</div>
           <TextReveal

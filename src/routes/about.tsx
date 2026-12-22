@@ -10,6 +10,7 @@ import { useEffect, useState, useRef } from "react";
 import { toast } from "sonner";
 import { TextReveal } from "@/components/ui/text-reveal";
 import { FadeIn } from "@/components/ui/fade-in";
+import { MobileFold, MobileMore, useFoldGroup } from "@/components/ui/mobile-fold";
 
 export const Route = createFileRoute("/about")({
   component: AboutPage,
@@ -105,6 +106,7 @@ function AboutPage() {
   const { data: settings } = useSiteSettings();
   const contactEmail = settings?.contact_email ?? "ahmad000haddad@gmail.com";
   const [emailCopied, setEmailCopied] = useState(false);
+  const { fold } = useFoldGroup();
   
   // Exit intent logic
   const hasTriggeredExit = useRef(false);
@@ -227,7 +229,7 @@ function AboutPage() {
       </section>
 
       {/* ============ 1. Small Donations ============ */}
-      <section id="donate" className="container mx-auto px-6 py-20 scroll-mt-24">
+      <section id="donate" className="container mx-auto px-6 py-14 md:py-20 scroll-mt-24">
         <SectionHeader
           id="donate"
           eyebrow="١ · للأفراد"
@@ -279,7 +281,7 @@ function AboutPage() {
       </section>
 
       {/* ============ 2. Sponsor an Episode ============ */}
-      <section id="sponsor" className="container mx-auto px-6 py-20 scroll-mt-24 border-t border-border/60">
+      <section id="sponsor" className="container mx-auto px-6 py-14 md:py-20 scroll-mt-24 border-t border-border/60">
         <SectionHeader
           id="sponsor"
           eyebrow="٢ · للشركات والمؤسسات"
@@ -295,7 +297,7 @@ function AboutPage() {
           }
         />
 
-        <div className="max-w-5xl mx-auto grid md:grid-cols-3 gap-6 mt-12">
+        <div className="max-w-5xl mx-auto grid md:grid-cols-3 gap-3 md:gap-6 mt-8 md:mt-12">
           {[
             {
               tier: "راعي ريل",
@@ -319,7 +321,7 @@ function AboutPage() {
           ].map((s) => (
             <GlowCard
               key={s.tier}
-              className={`p-8 rounded-2xl bg-card border transition-all duration-300 hover:-translate-y-1 ${
+              className={`p-5 md:p-8 rounded-2xl bg-card border transition-all duration-300 hover:-translate-y-1 ${
                 s.featured ? "border-primary/60 shadow-glow" : "border-border/60 hover:border-primary/40"
               }`}
             >
@@ -329,15 +331,24 @@ function AboutPage() {
                   <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-primary shadow-glow"></span>
                 </div>
               )}
-              <div className="text-xs font-bold text-primary tracking-widest mb-1">{s.tier}</div>
-              <div className="text-[10px] uppercase text-muted-foreground mb-3">{s.name}</div>
-              <div className="font-display text-2xl text-gradient-gold mb-3">{s.amount}</div>
-              <p className="text-sm text-muted-foreground leading-relaxed mb-7">{s.desc}</p>
+              <MobileFold
+                label={s.tier}
+                {...fold(s.tier)}
+                head={
+                  <>
+                    <div className="text-base md:text-xs font-bold text-primary md:tracking-widest mb-1">{s.tier}</div>
+                    <div className="text-[10px] uppercase text-muted-foreground md:mb-3">{s.name}</div>
+                  </>
+                }
+              >
+                <div className="font-display text-2xl text-gradient-gold mb-2 pt-3 md:mb-3 md:pt-0">{s.amount}</div>
+                <p className="text-sm text-muted-foreground leading-relaxed md:mb-7">{s.desc}</p>
+              </MobileFold>
             </GlowCard>
           ))}
         </div>
 
-        <div className="flex justify-center mt-10">
+        <div className="flex justify-center mt-7 md:mt-10">
           <a
             href="mailto:ahmad000haddad@gmail.com?subject=طلب رعاية - ناس إربد"
             className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-gradient-warm text-primary-foreground text-sm font-bold shadow-glow hover:opacity-90 transition hover:scale-105"
@@ -346,20 +357,25 @@ function AboutPage() {
           </a>
         </div>
         
-        <div className="max-w-3xl mx-auto mt-12 p-6 rounded-2xl bg-secondary/30 border border-border/50">
-          <h4 className="font-display text-lg mb-3">قيمة ومحددات الظهور (ضوابط الرعاية):</h4>
-          <ul className="list-disc list-inside text-sm text-muted-foreground leading-relaxed space-y-2">
+        <div className="max-w-3xl mx-auto mt-7 md:mt-12 p-5 md:p-6 rounded-2xl bg-secondary/30 border border-border/50">
+          <MobileFold
+            label="قيمة ومحددات الظهور (ضوابط الرعاية)"
+            {...fold("rules")}
+            head={<h4 className="font-display text-lg md:mb-3">قيمة ومحددات الظهور (ضوابط الرعاية):</h4>}
+          >
+          <ul className="pt-3 md:pt-0 list-disc list-inside text-sm text-muted-foreground leading-relaxed space-y-2">
             <li>شاشة مستقلة من 3 إلى 5 ثوانٍ بعنوان "بدعم من: [شعار الراعي]".</li>
             <li>لا شعار داخل المشاهد أثناء السرد.</li>
             <li>راعٍ كبير واحد لكل حلقة، وشاشة جامعة بعدد محدود من الشعارات.</li>
             <li>للاطلاع على الأسعار والباقات الموسمية، راسلنا وسنرسل لك ملف العرض.</li>
           </ul>
+          </MobileFold>
         </div>
       </section>
 
 
       {/* ============ 3. Institutional Partners ============ */}
-      <section id="partners" className="container mx-auto px-6 py-20 scroll-mt-24 border-t border-border/60">
+      <section id="partners" className="container mx-auto px-6 py-14 md:py-20 scroll-mt-24 border-t border-border/60">
         <SectionHeader
           id="partners"
           eyebrow="٣ · الشركاء المعرفيون"
@@ -367,7 +383,7 @@ function AboutPage() {
           description="ندعو المؤسسات الثقافية والجامعات والمنظمات غير الربحية التي تؤمن بأنّ صون الهويّة الثقافية مسؤوليّةٌ مشتركة، لنتعاون معاً في بناء هذا الأرشيف وإتاحته للجميع."
         />
 
-        <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-6 mt-12">
+        <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-3 md:gap-6 mt-8 md:mt-12">
           {[
             {
               icon: Landmark,
@@ -390,18 +406,23 @@ function AboutPage() {
               desc: "المساحات الثقافية، نوادي القراءة، والفرق التطوعية — لنتعاون في نقل هذه الذاكرة للأجيال الشابة.",
             },
           ].map((p) => (
-            <div key={p.title} className="p-7 rounded-2xl bg-card border border-border/60 hover:border-primary/40 transition">
-              <div className="flex items-start gap-5">
-                <div className="w-14 h-14 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0">
+            <div key={p.title} className="p-4 md:p-7 rounded-2xl bg-card border border-border/60 hover:border-primary/40 transition">
+              <div className="flex items-start gap-4 md:gap-5">
+                <div className="w-11 h-11 md:w-14 md:h-14 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0">
                   <p.icon size={24} className="text-primary" />
                 </div>
-                <div className="flex-1">
-                  <h3 className="font-display text-xl text-foreground mb-2">{p.title}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed mb-4">{p.desc}</p>
+                <MobileFold
+                  className="flex-1 min-w-0"
+                  label={p.title}
+                  {...fold(p.title)}
+                  headClassName="flex min-h-11 items-center md:block md:min-h-0"
+                  head={<h3 className="font-display text-lg md:text-xl text-foreground md:mb-2">{p.title}</h3>}
+                >
+                  <p className="text-sm text-muted-foreground leading-relaxed mb-3 pt-2 md:mb-4 md:pt-0">{p.desc}</p>
                   <a href="mailto:ahmad000haddad@gmail.com" className="text-sm font-bold text-primary hover:underline inline-flex items-center gap-1">
                     تواصل معنا <ArrowLeft size={14} />
                   </a>
-                </div>
+                </MobileFold>
               </div>
             </div>
           ))}
@@ -409,7 +430,7 @@ function AboutPage() {
       </section>
 
       {/* ============ 4. Non-Monetary Support ============ */}
-      <section id="non-monetary" className="container mx-auto px-6 py-20 scroll-mt-24 border-t border-border/60">
+      <section id="non-monetary" className="container mx-auto px-6 py-14 md:py-20 scroll-mt-24 border-t border-border/60">
         <SectionHeader
           id="non-monetary"
           eyebrow="٤ · بدون مال"
@@ -417,8 +438,9 @@ function AboutPage() {
           description="الدعم لا يُقاس بالمال وحده. وقتك، صوتك، ذاكرتك، أرشيفك، ومهارتك — كلّها مساهمات حقيقية."
         />
 
-        <div className="max-w-6xl mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-5 mt-12">
-          {[
+        <div className="max-w-6xl mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-5 mt-8 md:mt-12">
+          {(() => {
+          const cards = [
             { icon: Share2, title: "النشر المستهدف", desc: "انشر روابط حلقاتنا في جروبات الفيسبوك الكبيرة الخاصة بعائلات وقرى إربد." },
             { icon: MessageCircle, title: "المنشن الاستراتيجي", desc: "أشر (منشن) للصحفيين والمؤثرين في تعليقات حلقاتنا ليلتفتوا للمشروع." },
             { icon: Users, title: "رشّح شخصية", desc: "تعرف حدا عنده حكاية تستحقّ التوثيق؟ رشّحه.", to: "/suggest" },
@@ -431,35 +453,46 @@ function AboutPage() {
             { icon: Scale, title: "استشارة قانونية مجانية", desc: "محامٍ؟ ساعدنا بمراجعة عقود وموافقات النشر لحفظ حقوق الجميع." },
             { icon: Sparkles, title: "نظّم عرضاً محلياً", desc: "اعرض حلقاتنا في مدرستك، جامعتك، أو مقهاك لنشر الحكاية." },
             { icon: Quote, title: "ساعدنا في البحث والتدقيق", desc: "شغوف بالتاريخ؟ ساعدنا في توثيق وتدقيق أسماء الأماكن والأحداث." },
-          ].map((item) => {
+          ].map((item: { icon: typeof Heart; title: string; desc: string; to?: string }) => {
             const Inner = (
               <>
-                <div className="w-11 h-11 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center mb-4 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
+                <div className="w-11 h-11 rounded-lg bg-primary/10 border border-primary/20 flex shrink-0 items-center justify-center md:mb-4 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
                   <item.icon size={18} className="text-primary" />
                 </div>
-                <h3 className="font-display text-lg text-foreground mb-1.5">{item.title}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
+                <div>
+                  <h3 className="font-display text-lg text-foreground mb-1 md:mb-1.5">{item.title}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
+                </div>
               </>
             );
             return item.to ? (
               <Link
                 key={item.title}
                 to={item.to}
-                className="group p-6 rounded-xl bg-card border border-border/60 hover:border-primary/40 transition block"
+                className="group flex gap-4 p-4 md:block md:p-6 rounded-xl bg-card border border-border/60 hover:border-primary/40 transition"
               >
                 {Inner}
               </Link>
             ) : (
-              <div key={item.title} className="group p-6 rounded-xl bg-card border border-border/60 hover:border-primary/40 transition">
+              <div key={item.title} className="group flex gap-4 p-4 md:block md:p-6 rounded-xl bg-card border border-border/60 hover:border-primary/40 transition">
                 {Inner}
               </div>
             );
-          })}
+          });
+          return (
+            <>
+              {cards.slice(0, 3)}
+              <MobileMore more="شوف الباقي (٩ طرق)" less="إخفاء الباقي" className="grid gap-3 pb-3">
+                {cards.slice(3)}
+              </MobileMore>
+            </>
+          );
+          })()}
         </div>
       </section>
 
       {/* ============ 5. Transparency ============ */}
-      <section id="transparency" className="container mx-auto px-6 py-20 scroll-mt-24 border-t border-border/60">
+      <section id="transparency" className="container mx-auto px-6 py-14 md:py-20 scroll-mt-24 border-t border-border/60">
         <div className="max-w-4xl mx-auto">
           <SectionHeader
             id="transparency"
