@@ -22,6 +22,7 @@ import { ScrollToTop } from "@/components/ui/scroll-to-top";
 
 import { AnalyticsTracker } from "@/components/site/AnalyticsTracker";
 import { Preloader } from "@/components/site/Preloader";
+import { LivingNoon } from "@/components/site/Brand";
 import { BottomNav } from "@/components/site/BottomNav";
 import { InstallSteps } from "@/components/site/Install";
 import { INSTALL_CAPTURE_SCRIPT } from "@/lib/pwa-install";
@@ -32,8 +33,13 @@ function NotFoundComponent() {
       <div className="arch-backdrop" aria-hidden="true" />
       <div className="pattern-geo pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
       <div className="relative z-[1] max-w-lg text-center">
-        <h1 className="font-display text-[clamp(4rem,16vw,9rem)] leading-[1.2] text-gradient-gold">٤٠٤</h1>
-        <h2 className="mt-2 font-display text-3xl leading-[1.6] text-foreground">
+        {/* الصفر بالعربي نقطة، والنقطة إنسان */}
+        <h1 aria-label="٤٠٤" className="flex items-end justify-center gap-4 font-display text-[clamp(5rem,18vw,9rem)] leading-none text-primary md:gap-6">
+          <span aria-hidden="true">٤</span>
+          <LivingNoon className="w-24 md:w-32" />
+          <span aria-hidden="true">٤</span>
+        </h1>
+        <h2 className="mt-6 font-display text-3xl leading-[1.6] text-foreground">
           ضاع الطريق في حواري إربد
         </h2>
         <p className="mt-4 leading-loose text-muted-foreground">
@@ -90,8 +96,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:locale", content: "ar_JO" },
       { name: "twitter:title", content: "ناس إربد · برنامج وثائقي" },
       { name: "twitter:description", content: "ناس إربد برنامج وثائقي إنساني يوثّق قصص أهل إربد ومهنهم القديمة وذاكرتهم الشفوية." },
-      { property: "og:image", content: "https://nas-irbid.com/og-image.jpg" },
-      { name: "twitter:image", content: "https://nas-irbid.com/og-image.jpg" },
+      { property: "og:image", content: "https://nas-irbid.com/og-image.jpg?v=2" },
+      { name: "twitter:image", content: "https://nas-irbid.com/og-image.jpg?v=2" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "theme-color", content: "#90101a" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
@@ -101,9 +107,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     links: [
       { rel: "stylesheet", href: appCss },
-      { rel: "manifest", href: "/manifest.webmanifest" },
-      { rel: "icon", type: "image/png", href: "/favicon.png" },
-      { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
+      { rel: "manifest", href: "/manifest.webmanifest?v=2" },
+      { rel: "icon", type: "image/png", href: "/favicon.png?v=2" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png?v=2" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" },

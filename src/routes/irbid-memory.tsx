@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { supabase } from "@/integrations/supabase/client";
 import { MobileFold, useFoldGroup } from "@/components/ui/mobile-fold";
 import { PLAYLIST_URL, SITE_URL, episodeSlugs, faq, siteKeywords, themes, topicEpisodes } from "@/lib/seo-topics";
 
@@ -6,9 +7,19 @@ const TITLE = "ذاكرة إربد · مهن وأماكن وحكايات أهل�
 const DESC =
   "دليل لذاكرة إربد القديمة من حلقات ناس إربد: مخبز حارة البارحة، العطارة في شارع الهاشمي، مقهى الكمال، سينما الزهراء، ديوان التل، الدحنون والتمر الهندي وحكايات الناس.";
 
+/** الحلقات التي لها صفحة تظهر هنا فقط بعد نشرها، حتى لا يفتح الرابط على ٤٠٤ */
+async function fetchVisibleTopicIds() {
+  const { data, error } = await supabase.from("episodes").select("slug").eq("published", true);
+  const live = error ? null : new Set(data.map((e) => e.slug));
+  return topicEpisodes
+    .filter((e) => !live || !episodeSlugs[e.youtubeId] || live.has(episodeSlugs[e.youtubeId]))
+    .map((e) => e.youtubeId);
+}
+
 export const Route = createFileRoute("/irbid-memory")({
   component: IrbidMemoryPage,
-  head: () => ({
+  loader: async () => ({ ids: await fetchVisibleTopicIds() }),
+  head: ({ loaderData }) => ({
     meta: [
       { title: TITLE },
       { name: "description", content: DESC },
@@ -37,7 +48,7 @@ export const Route = createFileRoute("/irbid-memory")({
             {
               "@type": "ItemList",
               name: "حلقات ناس إربد",
-              itemListElement: topicEpisodes.map((e, i) => ({
+              itemListElement: topicEpisodes.filter((e) => loaderData?.ids.includes(e.youtubeId)).map((e, i) => ({
                 "@type": "ListItem",
                 position: i + 1,
                 url: episodeSlugs[e.youtubeId] ? `${SITE_URL}/episodes/${episodeSlugs[e.youtubeId]}` : `https://www.youtube.com/watch?v=${e.youtubeId}`,
@@ -53,6 +64,7 @@ export const Route = createFileRoute("/irbid-memory")({
 
 function IrbidMemoryPage() {
   const { fold } = useFoldGroup();
+  const { ids } = Route.useLoaderData();
 
   return (
     <div className="container mx-auto max-w-4xl px-6 py-14 md:py-20">
@@ -75,14 +87,14 @@ function IrbidMemoryPage() {
       </header>
 
       {themes.map((theme) => {
-        const items = topicEpisodes.filter((e) => e.theme === theme);
+        const items = topicEpisodes.filter((e) => e.theme === theme && ids.includes(e.youtubeId));
         if (!items.length) return null;
         return (
           <section key={theme} className="mb-9 md:mb-14">
             <h2 className="mb-4 md:mb-6 font-display text-3xl leading-[1.6] text-foreground">{theme} في إربد</h2>
             <div className="space-y-3 md:space-y-8">
               {items.map((e) => (
-                <article key={e.youtubeId} className="rounded-2xl border border-border/60 px-5 py-4 md:p-6">
+                <article key={e.youtubeId} className="rounded-2xl border border-border/60 bg-card px-5 py-4 md:p-6">
                   <MobileFold
                     label={e.title}
                     {...fold(e.youtubeId)}

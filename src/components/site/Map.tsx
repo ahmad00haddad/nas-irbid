@@ -29,8 +29,11 @@ type Episode = {
   longitude: number;
 };
 
-const PIN_COLOR = "#7c1c22";
-const PIN_COLOR_MULTI = "#5a1018";
+const PIN_COLOR = "#90101a";
+const PIN_COLOR_MULTI = "#6a0b13";
+
+// العنوان يغطي أعلى الخريطة، فنترك له مساحة حتى لا تختفي الدبابيس تحته
+const FIT_PADDING = { paddingTopLeft: [70, 190], paddingBottomRight: [70, 50] } satisfies L.FitBoundsOptions;
 
 // ── Clustering: merge pins within a zoom-dependent radius ──────────────────────
 function clusterEpisodes(
@@ -140,7 +143,7 @@ function FitToMarkers({ episodes }: { episodes: Episode[] }) {
       return;
     }
     const bounds = L.latLngBounds(episodes.map((ep) => [ep.latitude, ep.longitude]));
-    map.fitBounds(bounds, { padding: [90, 90], maxZoom: 16, animate: true });
+    map.fitBounds(bounds, { ...FIT_PADDING, maxZoom: 16, animate: true });
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [map, episodes.length]);
 
@@ -810,7 +813,7 @@ export default function Map({ episodes }: { episodes: Episode[] }) {
                           if (eps.length === 1) mapObj.flyTo([eps[0].latitude, eps[0].longitude], 16, { animate: true, duration: 1.2 });
                           else if (eps.length > 1) {
                             const bounds = L.latLngBounds(eps.map((e) => [e.latitude, e.longitude]));
-                            mapObj.fitBounds(bounds, { padding: [80, 80], maxZoom: 16, animate: true });
+                            mapObj.fitBounds(bounds, { ...FIT_PADDING, maxZoom: 16, animate: true });
                           }
                         }
                       }}
@@ -905,7 +908,7 @@ export default function Map({ episodes }: { episodes: Episode[] }) {
                 mapObj.setView(IRBID_CENTER, 14, { animate: true });
               } else {
                 const bounds = L.latLngBounds(groupedEpisodes.map((g) => [g.lat, g.lng]));
-                mapObj.fitBounds(bounds, { padding: [90, 90], maxZoom: 16, animate: true });
+                mapObj.fitBounds(bounds, { ...FIT_PADDING, maxZoom: 16, animate: true });
               }
             }}
             className="flex items-center gap-2 px-4 py-2.5 bg-white rounded-full shadow-lg border border-slate-200 text-sm font-bold text-slate-700 hover:bg-slate-50 hover:text-black transition-all active:scale-95"

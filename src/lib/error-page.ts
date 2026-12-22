@@ -1,30 +1,36 @@
+import { WORDMARK } from "@/lib/brand-paths";
+
+/** صفحة احتياطية بلا أي ملف خارجي: تظهر إذا تعطّل الخادم نفسه. */
 export function renderErrorPage(): string {
   return `<!doctype html>
-<html lang="en">
+<html lang="ar" dir="rtl">
   <head>
     <meta charset="utf-8" />
-    <title>This page didn't load</title>
+    <title>تعذّر فتح الصفحة · ناس إربد</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
     <style>
-      body { font: 15px/1.5 system-ui, -apple-system, sans-serif; background: #fafafa; color: #111; display: grid; place-items: center; min-height: 100vh; margin: 0; padding: 1.5rem; }
-      .card { max-width: 28rem; width: 100%; text-align: center; padding: 2rem; }
-      h1 { font-size: 1.25rem; margin: 0 0 0.5rem; }
-      p { color: #4b5563; margin: 0 0 1.5rem; }
-      .actions { display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; }
-      a, button { padding: 0.5rem 1rem; border-radius: 0.375rem; font: inherit; cursor: pointer; text-decoration: none; border: 1px solid transparent; }
-      .primary { background: #111; color: #fff; }
-      .secondary { background: #fff; color: #111; border-color: #d1d5db; }
+      body { font: 17px/1.8 system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; background: #f1e0b8; color: #2a0e10; display: grid; place-items: center; min-height: 100vh; margin: 0; padding: 1.5rem; box-sizing: border-box; }
+      main { max-width: 28rem; text-align: center; }
+      svg { height: 4.5rem; color: #90101a; }
+      h1 { font-size: 1.6rem; margin: 1.5rem 0 0.25rem; }
+      p { margin: 0 0 1.75rem; }
+      .actions { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; }
+      a, button { padding: 0.7rem 1.75rem; border-radius: 99px; font: inherit; font-weight: 700; cursor: pointer; text-decoration: none; border: 2px solid #90101a; }
+      button { background: #90101a; color: #faeed1; }
+      a { color: #2a0e10; }
     </style>
   </head>
   <body>
-    <div class="card">
-      <h1>This page didn't load</h1>
-      <p>Something went wrong on our end. You can try refreshing or head back home.</p>
+    <main>
+      <svg viewBox="${WORDMARK.viewBox}" fill="currentColor" role="img" aria-label="ناس إربد"><path transform="${WORDMARK.shift}" d="${WORDMARK.d}"/></svg>
+      <h1>تعذّر فتح الصفحة</h1>
+      <p>في خلل مؤقت من عندنا. جرّب مرة ثانية، أو ارجع للرئيسية.</p>
       <div class="actions">
-        <button class="primary" onclick="location.reload()">Try again</button>
-        <a class="secondary" href="/">Go home</a>
+        <button onclick="location.reload()">إعادة المحاولة</button>
+        <a href="/">الرئيسية</a>
       </div>
-    </div>
+    </main>
   </body>
 </html>`;
 }

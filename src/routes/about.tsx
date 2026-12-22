@@ -5,7 +5,7 @@ import {
   Landmark, Sparkles, ArrowLeft, Quote, Check, Scale, Clock, Info
 } from "lucide-react";
 import { useSiteSettings } from "@/lib/site-settings";
-import { motion, animate, useScroll, useSpring, useTransform, useReducedMotion, AnimatePresence } from "framer-motion";
+import { motion, animate, useScroll, useSpring, useTransform, AnimatePresence } from "framer-motion";
 import { useEffect, useState, useRef } from "react";
 import { toast } from "sonner";
 import { TextReveal } from "@/components/ui/text-reveal";
@@ -79,27 +79,9 @@ function VerticalReadingProgress() {
   );
 }
 
-function HandDrawnOrnament() {
-  const reduceMotion = useReducedMotion();
-  const lineMotion = reduceMotion
-    ? { initial: { pathLength: 1, opacity: 1 }, whileInView: { pathLength: 1, opacity: 1 } }
-    : { initial: { pathLength: 0, opacity: 0 }, whileInView: { pathLength: 1, opacity: 1 } };
-
-  return (
-    <motion.svg
-      viewBox="0 0 360 74"
-      className="mx-auto mt-8 h-16 w-full max-w-sm text-primary/55"
-      fill="none"
-      aria-hidden="true"
-      initial="initial"
-      whileInView="whileInView"
-      viewport={{ once: true, amount: 0.8 }}
-    >
-      <motion.path d="M22 58C68 58 70 18 111 18C145 18 147 51 180 51C213 51 215 18 249 18C290 18 292 58 338 58" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" variants={lineMotion} transition={{ duration: 1.8, ease: [0.22, 1, 0.36, 1] }} />
-      <motion.path d="M56 57C85 49 85 31 111 26M304 57C275 49 275 31 249 26" stroke="currentColor" strokeWidth="1" strokeLinecap="round" variants={lineMotion} transition={{ duration: 1.35, delay: reduceMotion ? 0 : 0.45 }} />
-      <motion.path d="M170 51C174 43 176 37 180 29C184 37 186 43 190 51" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" variants={lineMotion} transition={{ duration: 0.9, delay: reduceMotion ? 0 : 0.9 }} />
-    </motion.svg>
-  );
+/** صف واحد من نقشة النون */
+function NoonOrnament() {
+  return <div className="pattern-noon-row mx-auto mt-8 h-[54px] w-[273px]" aria-hidden="true" />;
 }
 
 function AboutPage() {
@@ -179,7 +161,7 @@ function AboutPage() {
             <h2 className="font-display text-4xl md:text-6xl mt-4 mb-6 text-foreground">
               ذاكرة إربد <span className="text-gradient-gold">أمانة بإيدينا</span>
             </h2>
-            <HandDrawnOrnament />
+            <NoonOrnament />
           </div>
 
           {/* Philosophy statement */}
@@ -290,7 +272,7 @@ function AboutPage() {
             <>
               استثمار مجتمعي يربط علامتك التجارية بذاكرة وهوية المدينة. نقبل عدداً محدوداً من الرعاة لضمان أناقة الظهور، مع أكثر من{" "}
               <span className="font-bold text-primary inline-block" dir="ltr">
-                +<AnimatedCounter from={0} to={2000000} formatter={(v) => (v / 1000000).toFixed(1) + "M"} />
+                +<AnimatedCounter from={0} to={2500000} formatter={(v) => (v / 1000000).toFixed(1) + "M"} />
               </span>{" "}
               مشاهدة مجتمعة لأعمالنا التجريبية.
             </>
