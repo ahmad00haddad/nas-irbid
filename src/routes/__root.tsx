@@ -123,6 +123,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
             "@type": "TVSeries",
             "@id": "https://nas-irbid.com/#series",
             name: "ناس إربد",
+            alternateName: ["Nas Irbid", "ناس اربد"],
             inLanguage: "ar",
             genre: "Documentary",
             url: "https://nas-irbid.com/episodes",

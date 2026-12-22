@@ -11,6 +11,7 @@ import { TextReveal } from "@/components/ui/text-reveal";
 import { FadeIn } from "@/components/ui/fade-in";
 import { ErrorState } from "@/components/ui/error-state";
 import { findTopic } from "@/lib/seo-topics";
+import { videoMeta, isoDuration } from "@/lib/video-meta";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 export const Route = createFileRoute("/episodes_/$slug")({
@@ -22,6 +23,7 @@ export const Route = createFileRoute("/episodes_/$slug")({
       ep.cover_image_url ??
       (ep.youtube_id ? `https://img.youtube.com/vi/${ep.youtube_id}/maxresdefault.jpg` : null);
     const topic = findTopic(ep.youtube_id);
+    const video = ep.youtube_id ? videoMeta[ep.youtube_id] : undefined;
     const pageTitle = topic ? topic.title : ep.title;
     const pageDesc = topic?.summary ?? ep.short_description ?? ep.title;
     const meta: Array<{ title?: string; name?: string; property?: string; content?: string }> = [
@@ -41,16 +43,39 @@ export const Route = createFileRoute("/episodes_/$slug")({
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
-          "@type": "VideoObject",
-          name: pageTitle,
-          description: pageDesc,
-          inLanguage: "ar",
-          keywords: topic?.keywords.join(", "),
-          about: topic?.keywords.map((k) => ({ "@type": "Thing", name: k })),
-          contentLocation: { "@type": "City", name: "إربد" },
-          thumbnailUrl: ogImage ? [ogImage] : undefined,
-          uploadDate: ep.published_at ?? ep.created_at,
-          embedUrl: ep.youtube_id ? `https://www.youtube.com/embed/${ep.youtube_id}` : undefined,
+          "@graph": [
+            {
+              "@type": "VideoObject",
+              "@id": `https://nas-irbid.com/episodes/${ep.slug}#video`,
+              name: pageTitle,
+              description: pageDesc,
+              inLanguage: "ar",
+              keywords: topic?.keywords.join(", "),
+              about: topic?.keywords.map((k) => ({ "@type": "Thing", name: k })),
+              contentLocation: { "@type": "City", name: "إربد" },
+              thumbnailUrl: ogImage ? [ogImage] : undefined,
+              uploadDate: video?.uploaded ?? ep.published_at ?? ep.created_at,
+              duration: video ? isoDuration(video.seconds) : undefined,
+              embedUrl: ep.youtube_id ? `https://www.youtube.com/embed/${ep.youtube_id}` : undefined,
+              sameAs: ep.youtube_id ? `https://www.youtube.com/watch?v=${ep.youtube_id}` : undefined,
+            },
+            {
+              "@type": "TVEpisode",
+              name: pageTitle,
+              url: `https://nas-irbid.com/episodes/${ep.slug}`,
+              inLanguage: "ar",
+              partOfSeries: { "@id": "https://nas-irbid.com/#series" },
+              video: { "@id": `https://nas-irbid.com/episodes/${ep.slug}#video` },
+            },
+            {
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                { "@type": "ListItem", position: 1, name: "ناس إربد", item: "https://nas-irbid.com/" },
+                { "@type": "ListItem", position: 2, name: "الحلقات", item: "https://nas-irbid.com/episodes" },
+                { "@type": "ListItem", position: 3, name: pageTitle },
+              ],
+            },
+          ],
         }),
       }],
     };

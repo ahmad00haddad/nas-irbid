@@ -68,6 +68,15 @@ async function normalizeCatastrophicSsrResponse(response: Response): Promise<Res
 
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+    // نسخة lovable.app تحوّل صفحاتها للدومين الرسمي حتى لا تظهر مكررة في البحث.
+    const url = new URL(request.url);
+    if (
+      url.hostname === "nas-irbid.lovable.app" &&
+      (request.method === "GET" || request.method === "HEAD") &&
+      !/^\/(_|~|admin|auth|assets|google)/.test(url.pathname)
+    ) {
+      return Response.redirect(`https://nas-irbid.com${url.pathname}${url.search}`, 301);
+    }
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);

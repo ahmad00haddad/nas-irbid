@@ -14,7 +14,7 @@ export function Footer() {
           <div className="font-display text-2xl font-bold text-gradient-gold mb-3">ناس إربد</div>
           <p className="text-sm text-muted-foreground leading-relaxed max-w-sm">
             برنامج وثائقي إنساني يحكي قصص أهل إربد، يحفظ ذاكرتهم الشفوية، ويوثّق المهن والحارات
-            قبل أن يطويها الزمن.
+            قبل أن يطويها الزمن. (ناس اربد · Nas Irbid)
           </p>
         </div>
 
