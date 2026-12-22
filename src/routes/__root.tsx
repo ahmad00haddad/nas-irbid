@@ -12,6 +12,8 @@ import {
 import { AnimatePresence, motion } from "framer-motion";
 
 import appCss from "../styles.css?url";
+import headingFont from "../assets/fonts/amiri-700-arabic.woff2?url";
+import bodyFont from "../assets/fonts/plex-arabic-400-arabic.woff2?url";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { Toaster } from "@/components/ui/sonner";
@@ -107,13 +109,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "mobile-web-app-capable", content: "yes" },
     ],
     links: [
+      { rel: "preload", as: "font", type: "font/woff2", href: headingFont, crossOrigin: "anonymous" },
+      { rel: "preload", as: "font", type: "font/woff2", href: bodyFont, crossOrigin: "anonymous" },
       { rel: "stylesheet", href: appCss },
       { rel: "manifest", href: "/manifest.webmanifest?v=3" },
       { rel: "icon", type: "image/png", href: "/favicon.png?v=3" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png?v=3" },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" },
     ],
     scripts: [{
       type: "application/ld+json",
