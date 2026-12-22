@@ -27,6 +27,7 @@ export function Footer() {
             <li><Link to="/suggest" className="hover:text-primary">اقترح شخصية أو حكاية</Link></li>
             <li><Link to="/about" className="hover:text-primary">عن البرنامج وفريقه</Link></li>
             <li><Link to="/about" hash="support" className="hover:text-primary">ادعم البرنامج</Link></li>
+            <li><Link to="/partners" className="hover:text-primary">للشركات والرعاة</Link></li>
             <li className="pt-2">
               <Link to="/install" className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-primary/10 text-primary font-bold hover:bg-primary/20 transition">
                 ثبّت التطبيق <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />

@@ -17,10 +17,11 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as EpisodesRouteImport } from './routes/episodes'
 import { Route as InstallRouteImport } from './routes/install'
+import { Route as IrbidMemoryRouteImport } from './routes/irbid-memory'
 import { Route as MapRouteImport } from './routes/map'
+import { Route as PartnersRouteImport } from './routes/partners'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SuggestRouteImport } from './routes/suggest'
-import { Route as IrbidMemoryRouteImport } from './routes/irbid-memory'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminAnalyticsRouteImport } from './routes/admin.analytics'
 import { Route as AdminEpisodesRouteImport } from './routes/admin.episodes'
@@ -70,9 +71,19 @@ const InstallRoute = InstallRouteImport.update({
   path: '/install',
   getParentRoute: () => rootRouteImport,
 } as any)
+const IrbidMemoryRoute = IrbidMemoryRouteImport.update({
+  id: '/irbid-memory',
+  path: '/irbid-memory',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MapRoute = MapRouteImport.update({
   id: '/map',
   path: '/map',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PartnersRoute = PartnersRouteImport.update({
+  id: '/partners',
+  path: '/partners',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -83,11 +94,6 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
 const SuggestRoute = SuggestRouteImport.update({
   id: '/suggest',
   path: '/suggest',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const IrbidMemoryRoute = IrbidMemoryRouteImport.update({
-  id: '/irbid-memory',
-  path: '/irbid-memory',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminIndexRoute = AdminIndexRouteImport.update({
@@ -140,10 +146,11 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/episodes': typeof EpisodesRoute
   '/install': typeof InstallRoute
+  '/irbid-memory': typeof IrbidMemoryRoute
   '/map': typeof MapRoute
+  '/partners': typeof PartnersRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/suggest': typeof SuggestRoute
-  '/irbid-memory': typeof IrbidMemoryRoute
   '/admin/analytics': typeof AdminAnalyticsRoute
   '/admin/episodes': typeof AdminEpisodesRoute
   '/admin/messages': typeof AdminMessagesRoute
@@ -161,10 +168,11 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/episodes': typeof EpisodesRoute
   '/install': typeof InstallRoute
+  '/irbid-memory': typeof IrbidMemoryRoute
   '/map': typeof MapRoute
+  '/partners': typeof PartnersRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/suggest': typeof SuggestRoute
-  '/irbid-memory': typeof IrbidMemoryRoute
   '/admin/analytics': typeof AdminAnalyticsRoute
   '/admin/episodes': typeof AdminEpisodesRoute
   '/admin/messages': typeof AdminMessagesRoute
@@ -184,10 +192,11 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/episodes': typeof EpisodesRoute
   '/install': typeof InstallRoute
+  '/irbid-memory': typeof IrbidMemoryRoute
   '/map': typeof MapRoute
+  '/partners': typeof PartnersRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/suggest': typeof SuggestRoute
-  '/irbid-memory': typeof IrbidMemoryRoute
   '/admin/analytics': typeof AdminAnalyticsRoute
   '/admin/episodes': typeof AdminEpisodesRoute
   '/admin/messages': typeof AdminMessagesRoute
@@ -208,10 +217,11 @@ export interface FileRouteTypes {
     | '/contact'
     | '/episodes'
     | '/install'
+    | '/irbid-memory'
     | '/map'
+    | '/partners'
     | '/sitemap.xml'
     | '/suggest'
-    | '/irbid-memory'
     | '/admin/analytics'
     | '/admin/episodes'
     | '/admin/messages'
@@ -229,10 +239,11 @@ export interface FileRouteTypes {
     | '/contact'
     | '/episodes'
     | '/install'
+    | '/irbid-memory'
     | '/map'
+    | '/partners'
     | '/sitemap.xml'
     | '/suggest'
-    | '/irbid-memory'
     | '/admin/analytics'
     | '/admin/episodes'
     | '/admin/messages'
@@ -251,10 +262,11 @@ export interface FileRouteTypes {
     | '/contact'
     | '/episodes'
     | '/install'
+    | '/irbid-memory'
     | '/map'
+    | '/partners'
     | '/sitemap.xml'
     | '/suggest'
-    | '/irbid-memory'
     | '/admin/analytics'
     | '/admin/episodes'
     | '/admin/messages'
@@ -274,10 +286,11 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   EpisodesRoute: typeof EpisodesRoute
   InstallRoute: typeof InstallRoute
+  IrbidMemoryRoute: typeof IrbidMemoryRoute
   MapRoute: typeof MapRoute
+  PartnersRoute: typeof PartnersRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SuggestRoute: typeof SuggestRoute
-  IrbidMemoryRoute: typeof IrbidMemoryRoute
   EpisodesSlugRoute: typeof EpisodesSlugRoute
 }
 
@@ -339,11 +352,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof InstallRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/irbid-memory': {
+      id: '/irbid-memory'
+      path: '/irbid-memory'
+      fullPath: '/irbid-memory'
+      preLoaderRoute: typeof IrbidMemoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/map': {
       id: '/map'
       path: '/map'
       fullPath: '/map'
       preLoaderRoute: typeof MapRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/partners': {
+      id: '/partners'
+      path: '/partners'
+      fullPath: '/partners'
+      preLoaderRoute: typeof PartnersRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap.xml': {
@@ -358,13 +385,6 @@ declare module '@tanstack/react-router' {
       path: '/suggest'
       fullPath: '/suggest'
       preLoaderRoute: typeof SuggestRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/irbid-memory': {
-      id: '/irbid-memory'
-      path: '/irbid-memory'
-      fullPath: '/irbid-memory'
-      preLoaderRoute: typeof IrbidMemoryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/': {
@@ -457,10 +477,11 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   EpisodesRoute: EpisodesRoute,
   InstallRoute: InstallRoute,
+  IrbidMemoryRoute: IrbidMemoryRoute,
   MapRoute: MapRoute,
+  PartnersRoute: PartnersRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SuggestRoute: SuggestRoute,
-  IrbidMemoryRoute: IrbidMemoryRoute,
   EpisodesSlugRoute: EpisodesSlugRoute,
 }
 export const routeTree = rootRouteImport

@@ -42,6 +42,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/irbid-memory", changefreq: "monthly", priority: "0.9" },
           { path: "/map", changefreq: "monthly", priority: "0.7" },
           { path: "/about", changefreq: "monthly", priority: "0.8" },
+          { path: "/partners", changefreq: "monthly", priority: "0.7" },
           { path: "/suggest", changefreq: "monthly", priority: "0.6" },
           { path: "/ask", changefreq: "monthly", priority: "0.6" },
         ];
