@@ -5,7 +5,8 @@ const HOST = "nas-irbid.com";
 export default {
   async fetch(request) {
     const url = new URL(request.url);
-    if (url.hostname === "www." + HOST) {
+    if (url.hostname === "www." + HOST || (url.hostname === HOST && url.protocol === "http:")) {
+      url.protocol = "https:";
       url.hostname = HOST;
       return Response.redirect(url.toString(), 301);
     }
