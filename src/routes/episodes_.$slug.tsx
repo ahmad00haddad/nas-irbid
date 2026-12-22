@@ -11,6 +11,7 @@ import { TextReveal } from "@/components/ui/text-reveal";
 import { FadeIn } from "@/components/ui/fade-in";
 import { ErrorState } from "@/components/ui/error-state";
 import { findTopic } from "@/lib/seo-topics";
+import { guestQuotes } from "@/lib/guest-quotes";
 import { videoMeta, isoDuration } from "@/lib/video-meta";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
@@ -235,6 +236,25 @@ function EpisodeDetail() {
             <Link to="/irbid-memory" className="mt-5 inline-block text-sm font-bold text-primary hover:underline">
               المزيد من ذاكرة إربد: مهن وأماكن وحكايات
             </Link>
+            </MobileFold>
+          </div>
+        </section>
+      )}
+
+      {guestQuotes[ep.slug] && (
+        <section className="container mx-auto px-6 pb-12" aria-labelledby="guest-quotes">
+          <div className="max-w-3xl mx-auto rounded-2xl border border-border/60 bg-card px-5 py-5 md:p-8">
+            <MobileFold
+              label="من كلام الضيف"
+              head={<h2 id="guest-quotes" className="font-display text-xl md:text-2xl text-foreground md:mb-4">من كلام الضيف</h2>}
+            >
+              <div className="pt-3 md:pt-0 space-y-4">
+                {guestQuotes[ep.slug].map((q) => (
+                  <blockquote key={q} className="border-r-2 border-primary/50 pr-4 leading-loose text-muted-foreground">
+                    «{q}»
+                  </blockquote>
+                ))}
+              </div>
             </MobileFold>
           </div>
         </section>

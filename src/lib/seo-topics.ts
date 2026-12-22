@@ -14,6 +14,14 @@ export type TopicEpisode = {
 
 export const topicEpisodes: TopicEpisode[] = [
   {
+    youtubeId: "DoFWU_wXoQs",
+    title: "كشك الزرعيني في إربد · كتب وذاكرة من أيام سهل القمح",
+    theme: "أماكن وذاكرة",
+    summary:
+      "كشك كتب ورثه صاحبه عن والده الذي بدأ المهنة في أواخر الخمسينيات. يحكي عن مثقفي إربد، وعن أيام كانت المدينة كلها قمح، وعن الصبر الذي تحتاجه هذه الشغلة.",
+    keywords: ["كشك الزرعيني", "أكشاك الكتب في إربد", "ثقافة إربد", "إربد القديمة", "سهل إربد"],
+  },
+  {
     youtubeId: "jBTSEPj5GyI",
     title: "مخبز سركيس في إربد · خبز الكماج الماوي على الإيدين",
     theme: "مهن وحرف",
@@ -168,6 +176,7 @@ export const faq = [
 // slug صفحة الحلقة في الموقع (للحلقات المنشورة فقط)
 export const episodeSlugs: Record<string, string> = {
   jBTSEPj5GyI: "saroukis-baker",
+  DoFWU_wXoQs: "zaraini-kiosk",
   zgpJlRXTZ4o: "om-mohammad-masreyya",
   rmWhFLqr6t8: "qadri",
   m9JwqHfYGmw: "dalqamouni",
