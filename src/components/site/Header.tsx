@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { Heart, LayoutDashboard } from "lucide-react";
+import { LayoutDashboard } from "lucide-react";
+import { SupportIcon } from "@/components/site/icons";
 import { motion, useScroll, useMotionValueEvent } from "framer-motion";
 import { elastic } from "@/lib/motion";
 import { useAuth } from "@/lib/auth";
@@ -89,7 +90,7 @@ export function Header() {
           onClick={() => trackSiteEvent("cta_click", "/about#support", { button: "mobile_header_support" })}
           className="elastic-tap inline-flex items-center gap-1.5 rounded-full border border-primary/40 px-4 py-2 text-sm font-bold text-primary md:hidden"
         >
-          <Heart size={14} fill="currentColor" aria-hidden="true" /> ادعمنا
+          <SupportIcon size={17} /> ادعمنا
         </Link>
       </div>
     </motion.header>

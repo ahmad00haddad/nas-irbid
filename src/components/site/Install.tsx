@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Compass, Download, MoreVertical, PlusSquare, Share, X } from "lucide-react";
+import { InstallIcon } from "@/components/site/icons";
 import { BottomSheet } from "@/components/ui/bottom-sheet";
 import { detectDevice, isInAppBrowser, onInstallSteps, requestInstall, useInstallMode, type Device } from "@/lib/pwa-install";
 
@@ -124,7 +125,7 @@ export function InstallCard() {
                   onClick={() => void requestInstall("card")}
                   className="elastic-tap mt-2 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground"
                 >
-                  <Download size={15} /> ثبّت التطبيق
+                  <InstallIcon size={17} /> ثبّت التطبيق
                 </button>
               </div>
               <button

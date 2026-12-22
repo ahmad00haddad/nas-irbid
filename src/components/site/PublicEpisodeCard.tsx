@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { BriefcaseBusiness, CalendarDays, MapPin, Play } from "lucide-react";
+import { BriefcaseBusiness, Play } from "lucide-react";
+import { DateIcon, PlaceIcon } from "@/components/site/icons";
 import { motion } from "framer-motion";
 import { elastic } from "@/lib/motion";
 import { coverSrcSet } from "@/lib/covers";
@@ -107,12 +108,12 @@ export function PublicEpisodeCard({ episode, asPreview = false }: { episode: Pub
           )}
           {episode.neighborhood && (
             <span className="inline-flex items-center gap-1.5">
-              <MapPin size={12} className="opacity-60" /> {episode.neighborhood}
+              <PlaceIcon size={14} className="opacity-70" /> {episode.neighborhood}
             </span>
           )}
           {episode.published_at && (
             <span className="ms-auto inline-flex items-center gap-1.5 opacity-80">
-              <CalendarDays size={12} className="opacity-60" />
+              <DateIcon size={14} className="opacity-70" />
               {new Date(episode.published_at).toLocaleDateString("ar-JO", { year: "numeric", month: "short" })}
             </span>
           )}

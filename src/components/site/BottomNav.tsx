@@ -1,10 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
 import { motion, useReducedMotion } from "framer-motion";
-import {
-  BookOpenText, Clapperboard, Download, Handshake, Heart, HelpCircle, House, Info,
-  LayoutDashboard, Mail, MapPinned, Menu, MessageSquarePlus,
-} from "lucide-react";
+import { LayoutDashboard } from "lucide-react";
+import { AboutIcon, AskIcon, ContactIcon, EpisodesIcon, HomeIcon, InstallIcon, MapIcon, MemoryIcon, MoreIcon, PartnersIcon, SuggestIcon, SupportIcon } from "@/components/site/icons";
 import { BottomSheet, preloadBottomSheet } from "@/components/ui/bottom-sheet";
 import { trackSiteEvent } from "@/components/site/AnalyticsTracker";
 import { useAuth } from "@/lib/auth";
@@ -12,18 +10,18 @@ import { requestInstall, useInstallMode } from "@/lib/pwa-install";
 import { cn } from "@/lib/utils";
 
 const tabs = [
-  { to: "/", label: "الرئيسية", icon: House },
-  { to: "/episodes", label: "الحلقات", icon: Clapperboard },
-  { to: "/map", label: "الخريطة", icon: MapPinned },
-  { to: "/suggest", label: "اقترح", icon: MessageSquarePlus },
+  { to: "/", label: "الرئيسية", icon: HomeIcon },
+  { to: "/episodes", label: "الحلقات", icon: EpisodesIcon },
+  { to: "/map", label: "الخريطة", icon: MapIcon },
+  { to: "/suggest", label: "اقترح", icon: SuggestIcon },
 ] as const;
 
 const more = [
-  { to: "/ask", label: "اسأل الضيف", icon: HelpCircle },
-  { to: "/irbid-memory", label: "ذاكرة إربد", icon: BookOpenText },
-  { to: "/about", label: "عن البرنامج", icon: Info },
-  { to: "/partners", label: "للشركات والرعاة", icon: Handshake },
-  { to: "/contact", label: "تواصل معنا", icon: Mail },
+  { to: "/ask", label: "اسأل الضيف", icon: AskIcon },
+  { to: "/irbid-memory", label: "ذاكرة إربد", icon: MemoryIcon },
+  { to: "/about", label: "عن البرنامج", icon: AboutIcon },
+  { to: "/partners", label: "للشركات والرعاة", icon: PartnersIcon },
+  { to: "/contact", label: "تواصل معنا", icon: ContactIcon },
 ] as const;
 
 const ROW = "elastic-tap flex min-h-14 items-center gap-3 rounded-2xl border border-border/60 bg-card px-4 text-start text-sm font-bold text-foreground";
@@ -69,13 +67,13 @@ export function BottomNav() {
         {tabs.map(({ to, label, icon: Icon }) => (
           <Link key={to} to={to} aria-current={active === to ? "page" : undefined} className={item(active === to)}>
             {active === to && pill}
-            <Icon size={21} className="relative" aria-hidden="true" />
+            <Icon size={23} className="relative" />
             <span className="relative">{label}</span>
           </Link>
         ))}
-        <button type="button" aria-haspopup="dialog" aria-expanded={open} onPointerDown={preloadBottomSheet} onClick={() => setOpen(true)} className={item(active === "more")}>
+        <button type="button" aria-haspopup="dialog" aria-expanded={open} onPointerDown={preloadBottomSheet} onClick={() => setOpen(true)} data-active={active === "more" || undefined} className={item(active === "more")}>
           {active === "more" && pill}
-          <Menu size={21} className="relative" aria-hidden="true" />
+          <MoreIcon size={23} className="relative" />
           <span className="relative">المزيد</span>
         </button>
       </nav>
@@ -84,7 +82,7 @@ export function BottomNav() {
         <div className="grid grid-cols-2 gap-3">
           {more.map(({ to, label, icon: Icon }) => (
             <Link key={to} to={to} onClick={() => setOpen(false)} className={cn(ROW, pathname === to && "border-primary/50 text-primary")}>
-              <Icon size={19} className="shrink-0 text-primary" aria-hidden="true" /> {label}
+              <Icon size={22} className="text-primary" /> {label}
             </Link>
           ))}
           {installMode !== "installed" && (
@@ -96,7 +94,7 @@ export function BottomNav() {
                 void requestInstall("menu");
               }}
             >
-              <Download size={19} className="shrink-0 text-primary" aria-hidden="true" /> ثبّت التطبيق
+              <InstallIcon size={22} className="text-primary" /> ثبّت التطبيق
             </button>
           )}
           {isEditor && (
@@ -114,7 +112,7 @@ export function BottomNav() {
           }}
           className="elastic-tap mt-4 flex min-h-13 items-center justify-center gap-2 rounded-full bg-primary px-5 py-3.5 text-sm font-bold text-primary-foreground"
         >
-          <Heart size={17} fill="currentColor" aria-hidden="true" /> ادعم البرنامج
+          <SupportIcon size={19} /> ادعم البرنامج
         </Link>
       </BottomSheet>
     </>

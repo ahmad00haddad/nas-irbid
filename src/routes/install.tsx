@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { detectDevice, requestInstall, useInstallMode } from "@/lib/pwa-install";
 import { MobileFold, useFoldGroup } from "@/components/ui/mobile-fold";
 import { Apple, Smartphone, Share, MoreVertical, PlusSquare, Monitor, Download } from "lucide-react";
+import { InstallIcon } from "@/components/site/icons";
 
 export const Route = createFileRoute("/install")({
   head: () => ({
@@ -56,7 +57,7 @@ function InstallPage() {
     <div className="container mx-auto px-6 py-14 max-w-4xl">
       <div className="text-center mb-8 md:mb-12">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/30 bg-primary/5 text-primary text-xs font-bold mb-4">
-          <Download size={14} /> تطبيق ويب قابل للتثبيت
+          <InstallIcon size={16} /> تطبيق ويب قابل للتثبيت
         </div>
         <h1 className="font-display text-4xl md:text-5xl font-bold text-gradient-gold mb-4">
           ثبّت ناس إربد على جهازك
@@ -71,7 +72,7 @@ function InstallPage() {
             onClick={() => void requestInstall("page")}
             className="elastic-tap mt-7 inline-flex items-center gap-2 rounded-full bg-primary px-8 py-3.5 font-bold text-primary-foreground"
           >
-            <Download size={18} /> ثبّت الآن
+            <InstallIcon size={20} /> ثبّت الآن
           </button>
         )}
       </div>

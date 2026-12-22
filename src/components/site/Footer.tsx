@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { Instagram, Youtube, Mail } from "lucide-react";
+import { Instagram, Youtube } from "lucide-react";
+import { ContactIcon } from "@/components/site/icons";
 import { Wordmark } from "@/components/site/Brand";
 import { MobileFold } from "@/components/ui/mobile-fold";
 import { useSiteSettings, DEFAULT_SETTINGS } from "@/lib/site-settings";
@@ -57,7 +58,7 @@ export function Footer() {
             </a>
             <a href={`mailto:${settings.contact_email}`} aria-label="بريد"
                className="w-10 h-10 rounded-full border border-card/30 flex items-center justify-center text-card/75 hover:border-gold hover:text-gold transition">
-              <Mail size={18} />
+              <ContactIcon size={19} />
             </a>
           </div>
           <div className="mt-6 md:mt-8 md:pt-6 md:border-t border-card/15 text-xs text-card/75 leading-relaxed flex flex-col gap-1">

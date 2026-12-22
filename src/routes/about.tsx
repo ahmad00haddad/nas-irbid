@@ -1,9 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  Heart, Coffee, Megaphone, Building2, Users, Camera, Mic2, Palette,
-  Share2, MessageCircle, MapPin, Lightbulb, Handshake, GraduationCap,
-  Landmark, Sparkles, ArrowLeft, Quote, Check, Scale, Clock, Info
-} from "lucide-react";
+import { Heart, Coffee, Megaphone, Users, Camera, Mic2, Palette, Share2, MessageCircle, MapPin, Lightbulb, Handshake, GraduationCap, Landmark, Sparkles, ArrowLeft, Quote, Check, Scale, Clock } from "lucide-react";
+import { AboutIcon, ShareIcon, SupportIcon } from "@/components/site/icons";
 import { useSiteSettings } from "@/lib/site-settings";
 import { motion, animate, useScroll, useSpring, useTransform, AnimatePresence } from "framer-motion";
 import { useEffect, useState, useRef } from "react";
@@ -153,7 +150,7 @@ function AboutPage() {
         <div className="container mx-auto px-6">
           <div className="max-w-3xl mx-auto text-center">
             <div className="mx-auto inline-flex w-16 h-16 rounded-2xl bg-gradient-warm items-center justify-center shadow-glow mb-8">
-              <Heart size={28} className="text-primary-foreground" fill="currentColor" />
+              <SupportIcon size={32} className="text-primary-foreground" />
             </div>
             <div className="block">
               <span className="inline-block text-xs font-bold text-primary tracking-widest">مسؤوليّتنا الجماعية</span>
@@ -485,7 +482,7 @@ function AboutPage() {
                 لأنّ الثقة أساس أيّ علاقة، ننشر تقريراً دورياً عن أوجه صرف الدعم الذي يصلنا.{" "}
                 <span className="group/fact relative inline-block align-middle outline-none" tabIndex={0}>
                   <button className="text-primary hover:text-primary/80 transition-colors pointer-events-none translate-y-[2px]">
-                    <Info size={15} />
+                    <AboutIcon size={17} />
                   </button>
                   <span className="absolute bottom-full left-0 sm:left-auto sm:right-0 mb-2 w-[260px] p-3 bg-card border border-border/50 text-foreground text-xs rounded-xl opacity-0 group-hover/fact:opacity-100 group-focus/fact:opacity-100 transition-all pointer-events-none z-50 text-right shadow-lg">
                     <strong className="font-bold text-primary block mb-1">هل تعلم؟ 💡</strong>
@@ -570,7 +567,7 @@ function AboutPage() {
                 onClick={copyEmail}
                 className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full border border-primary-foreground/30 text-primary-foreground text-sm font-bold hover:bg-primary-foreground/10 transition"
               >
-                {emailCopied ? <Check size={16} /> : <Share2 size={16} />}
+                {emailCopied ? <Check size={16} /> : <ShareIcon size={18} />}
                 {emailCopied ? "تم النسخ" : "انسخ البريد"}
               </button>
               <AnimatePresence>
@@ -616,7 +613,7 @@ function SectionHeader({ eyebrow, title, description, id }: { eyebrow: string; t
             className="opacity-0 group-hover:opacity-100 transition-opacity p-2 rounded-full hover:bg-secondary/50 text-muted-foreground hover:text-primary"
             title="انسخ رابط هذا القسم"
           >
-            {copied ? <Check size={20} className="text-green-500" /> : <Share2 size={20} />}
+            {copied ? <Check size={20} className="text-green-500" /> : <ShareIcon size={21} />}
           </button>
         )}
       </h2>

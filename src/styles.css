@@ -370,6 +370,9 @@ html[data-intro] body::before {
   box-shadow: 0 14px 34px -14px oklch(0.20 0.04 25 / 0.45);
   transition: translate 0.45s cubic-bezier(0.34, 1.2, 0.64, 1), visibility 0s;
 }
+/* الصفحة المفتوحة: النقطة تصير ذهبية */
+.bottom-nav .brand-dot { transition: fill 0.3s ease; }
+.bottom-nav :is([aria-current="page"], [data-active]) .brand-dot { fill: #b8862f; }
 .bottom-nav[data-typing="true"] {
   translate: 0 160%;
   visibility: hidden;

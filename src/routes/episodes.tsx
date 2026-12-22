@@ -4,7 +4,8 @@ import { Fragment, useDeferredValue, useEffect, useMemo, useState } from "react"
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "framer-motion";
 
 import { supabase } from "@/integrations/supabase/client";
-import { Search, RotateCcw, X, Play, Heart, Eye, Clock } from "lucide-react";
+import { RotateCcw, X, Play, Heart, Eye, Clock } from "lucide-react";
+import { SearchIcon } from "@/components/site/icons";
 import { PublicEpisodeCard, type PublicEpisode } from "@/components/site/PublicEpisodeCard";
 import { NextEpisodeCard } from "@/components/site/NextEpisodeCard";
 import { useNextEpisode } from "@/lib/next-episode";
@@ -225,7 +226,7 @@ function EpisodesPage() {
         <div>
         <div className="flex flex-col sm:flex-row gap-3">
           <label className="relative block flex-1">
-            <Search className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none" size={17} />
+            <SearchIcon className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none" size={19} />
             <span className="sr-only">ابحث في الحلقات</span>
             <input
               type="search"

@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { ArrowLeft, Users, HelpCircle, Share2, Play, MapPin } from "lucide-react";
+import { ArrowLeft, Users, HelpCircle, Share2, Play } from "lucide-react";
+import { PlaceIcon } from "@/components/site/icons";
 import { PublicEpisodeCard, type PublicEpisode } from "@/components/site/PublicEpisodeCard";
 import { LivingNoon } from "@/components/site/Brand";
 import { NextEpisodeCard } from "@/components/site/NextEpisodeCard";
@@ -338,7 +339,7 @@ function Index() {
                     {episodes[0].short_description && <p className="mt-4 line-clamp-4 leading-relaxed text-muted-foreground">{episodes[0].short_description}</p>}
                     <div className="mt-6 flex flex-wrap gap-4 text-sm text-muted-foreground">
                       {episodes[0].character_name && <strong className="text-foreground">{episodes[0].character_name}</strong>}
-                      {episodes[0].neighborhood && <span className="inline-flex items-center gap-1"><MapPin size={14} />{episodes[0].neighborhood}</span>}
+                      {episodes[0].neighborhood && <span className="inline-flex items-center gap-1"><PlaceIcon size={16} />{episodes[0].neighborhood}</span>}
                     </div>
                     <span className="mt-8 inline-flex items-center gap-2 font-bold text-primary">شاهد الحكاية <ArrowLeft size={16} /></span>
                   </div>

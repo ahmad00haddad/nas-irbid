@@ -4,7 +4,8 @@ import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
-import { ArrowRight, MapPin, Calendar, User, HelpCircle, Send, Share2, Link2, MessageCircle, Check } from "lucide-react";
+import { ArrowRight, Send, Link2, MessageCircle, Check } from "lucide-react";
+import { AskIcon, DateIcon, GuestIcon, PlaceIcon, ShareIcon } from "@/components/site/icons";
 import { Button } from "@/components/ui/button";
 import { PublicEpisodeCard, type PublicEpisode } from "@/components/site/PublicEpisodeCard";
 import { NextEpisodeCard } from "@/components/site/NextEpisodeCard";
@@ -160,9 +161,9 @@ function EpisodeDetail() {
           </TextReveal>
           {ep.short_description && <FadeIn delay={0.4}><p className="text-lg text-muted-foreground leading-relaxed">{ep.short_description}</p></FadeIn>}
           <div className="flex flex-wrap gap-4 mt-6 text-sm text-muted-foreground">
-            {ep.character_name && <span className="inline-flex items-center gap-1.5"><User size={14} /> {ep.character_name}</span>}
-            {ep.neighborhood && <span className="inline-flex items-center gap-1.5"><MapPin size={14} /> {ep.neighborhood}</span>}
-            {ep.decade && <span className="inline-flex items-center gap-1.5"><Calendar size={14} /> {ep.decade}</span>}
+            {ep.character_name && <span className="inline-flex items-center gap-1.5"><GuestIcon size={16} /> {ep.character_name}</span>}
+            {ep.neighborhood && <span className="inline-flex items-center gap-1.5"><PlaceIcon size={16} /> {ep.neighborhood}</span>}
+            {ep.decade && <span className="inline-flex items-center gap-1.5"><DateIcon size={16} /> {ep.decade}</span>}
           </div>
           <ShareActions title={ep.title} slug={ep.slug} />
           </div>
@@ -303,7 +304,7 @@ function EpisodeDetail() {
         <div className="max-w-2xl mx-auto">
           <div className="text-center mb-8">
             <div className="inline-flex w-12 h-12 rounded-2xl bg-gradient-warm items-center justify-center shadow-glow mb-4">
-              <HelpCircle size={20} className="text-primary-foreground" />
+              <AskIcon size={22} className="text-primary-foreground" />
             </div>
             <h2 className="font-display text-3xl text-foreground mb-2">عندك سؤال للضيف؟</h2>
             <p className="text-sm text-muted-foreground">
@@ -381,7 +382,7 @@ function ShareActions({ title, slug }: { title: string; slug: string }) {
 
   return (
     <div className="mt-7 flex flex-wrap gap-2" aria-label="مشاركة الحلقة">
-      <Button variant="outline" className="rounded-full" onClick={share}><Share2 size={15} /> مشاركة</Button>
+      <Button variant="outline" className="rounded-full" onClick={share}><ShareIcon size={17} /> مشاركة</Button>
       <Button 
         variant="outline" 
         className={`rounded-full transition-all duration-300 ${copied ? "border-green-500/50 bg-green-500/10 text-green-600" : ""}`} 

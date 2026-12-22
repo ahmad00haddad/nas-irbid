@@ -2,7 +2,8 @@ import { Noon, NoonDot } from "@/components/site/Brand";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { toast } from "sonner";
-import { Send, Mail, MessageCircle, CheckCircle2, Loader2, Phone } from "lucide-react";
+import { Send, Mail, CheckCircle2, Loader2 } from "lucide-react";
+import { ContactIcon } from "@/components/site/icons";
 import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
 import { useSiteSettings } from "@/lib/site-settings";
@@ -115,7 +116,7 @@ function ContactPage() {
             href={`mailto:${email}`}
             className="inline-flex items-center gap-2 mt-4 text-sm text-primary hover:underline font-semibold"
           >
-            <Mail size={14} />
+            <ContactIcon size={17} />
             {email}
           </a>
         </FadeIn>

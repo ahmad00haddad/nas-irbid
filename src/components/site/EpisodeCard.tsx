@@ -1,5 +1,6 @@
 import type { Episode } from "@/lib/episodes";
-import { Clock, MapPin } from "lucide-react";
+import { Clock } from "lucide-react";
+import { PlaceIcon } from "@/components/site/icons";
 
 export function EpisodeCard({ ep }: { ep: Episode }) {
   return (
@@ -27,7 +28,7 @@ export function EpisodeCard({ ep }: { ep: Episode }) {
         </p>
         <div className="flex items-center gap-4 text-xs text-muted-foreground">
           <span className="inline-flex items-center gap-1.5">
-            <MapPin size={13} className="text-primary/70" />
+            <PlaceIcon size={15} className="text-primary/70" />
             {ep.neighborhood}
           </span>
           <span className="inline-flex items-center gap-1.5">

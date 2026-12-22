@@ -1,6 +1,7 @@
 import { LivingNoon } from "@/components/site/Brand";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, Check, Mail } from "lucide-react";
+import { ArrowLeft, Check } from "lucide-react";
+import { ContactIcon } from "@/components/site/icons";
 import { useSiteSettings, DEFAULT_SETTINGS } from "@/lib/site-settings";
 import { FadeIn } from "@/components/ui/fade-in";
 
@@ -164,7 +165,7 @@ function PartnersPage() {
             href={mailto}
             className="inline-flex items-center gap-2 rounded-full bg-gradient-warm px-8 py-3.5 font-bold text-primary-foreground shadow-glow transition hover:opacity-90"
           >
-            <Mail size={18} aria-hidden="true" />
+            <ContactIcon size={20} />
             راسلونا
           </a>
           <Link
