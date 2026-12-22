@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { createFileRoute } from "@tanstack/react-router";
+import { detectDevice, requestInstall, useInstallMode } from "@/lib/pwa-install";
 import { MobileFold, useFoldGroup } from "@/components/ui/mobile-fold";
 import { Apple, Smartphone, Share, MoreVertical, PlusSquare, Monitor, Download } from "lucide-react";
 
@@ -30,13 +31,6 @@ function Step({ n, children }: { n: number; children: React.ReactNode }) {
 
 type FoldState = { open: boolean; onToggle: () => void };
 
-function detectDevice(): "ios" | "android" | "desktop" {
-  const ua = navigator.userAgent;
-  // iPadOS يعرّف نفسه كـ Mac لكن بشاشة لمس
-  if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return "ios";
-  return /Android/.test(ua) ? "android" : "desktop";
-}
-
 function Card({ icon, title, fold, children }: { icon: React.ReactNode; title: string; fold: FoldState; children: React.ReactNode }) {
   return (
     <div className="rounded-2xl border border-border/60 bg-card/40 p-5 md:p-8 backdrop-blur-sm">
@@ -54,6 +48,7 @@ function Card({ icon, title, fold, children }: { icon: React.ReactNode; title: s
 
 function InstallPage() {
   const { fold, setOpenId } = useFoldGroup();
+  const installMode = useInstallMode();
   // نفتح تعليمات جهاز الزائر وحدها
   useEffect(() => setOpenId(detectDevice()), [setOpenId]);
 
@@ -70,6 +65,15 @@ function InstallPage() {
           يمكنك إضافة الموقع كتطبيق على شاشتك الرئيسية لتفتحه بضغطة واحدة، بدون تحميل من متجر التطبيقات.
           يعمل على iPhone وAndroid وأجهزة الحاسوب.
         </p>
+        {installMode === "prompt" && (
+          <button
+            type="button"
+            onClick={() => void requestInstall("page")}
+            className="elastic-tap mt-7 inline-flex items-center gap-2 rounded-full bg-primary px-8 py-3.5 font-bold text-primary-foreground"
+          >
+            <Download size={18} /> ثبّت الآن
+          </button>
+        )}
       </div>
 
       <div className="grid md:grid-cols-2 gap-3 md:gap-6">

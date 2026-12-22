@@ -330,3 +330,23 @@ html[data-intro] body::before {
   .fold, .fold[data-open="true"], .fold-inner, .fold[data-open="true"] .fold-inner,
   .fold-chevron, .fold-head, .elastic-tap, .read-more { transition: none; }
 }
+
+/* ── Mobile bottom nav (components/site/BottomNav.tsx) ── */
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --bottom-nav-h: 0px;
+  --map-h: calc(100dvh - 80px - var(--safe-top) - var(--bottom-nav-h));
+}
+@media (max-width: 767.98px) {
+  :root { --bottom-nav-h: calc(5.5rem + env(safe-area-inset-bottom, 0px) * 0.5); }
+}
+.bottom-nav {
+  bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px) * 0.5);
+  box-shadow: 0 14px 34px -14px oklch(0.20 0.04 25 / 0.45);
+  transition: translate 0.45s cubic-bezier(0.34, 1.2, 0.64, 1), visibility 0s;
+}
+.bottom-nav[data-typing="true"] {
+  translate: 0 160%;
+  visibility: hidden;
+  transition: translate 0.25s ease-in, visibility 0s 0.25s;
+}

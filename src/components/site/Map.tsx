@@ -10,6 +10,7 @@ import {
   useMapEvents,
 } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
+import { coverThumb } from "@/lib/covers";
 import L from "leaflet";
 import { Play, Navigation, MapPin, LocateFixed, Maximize, Minimize, Hand, X, Route, ChevronRight, ChevronLeft } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, useCallback } from "react";
@@ -57,7 +58,7 @@ const iconCache = new globalThis.Map<string, L.DivIcon>();
 
 function getThumbnailPin(ep: Episode, isPulse: boolean, isNewest: boolean = false): L.DivIcon {
   const img =
-    ep.cover_image_url ??
+    coverThumb(ep.cover_image_url, 160) ??
     (ep.youtube_id ? `https://img.youtube.com/vi/${ep.youtube_id}/hqdefault.jpg` : null);
   const cacheKey = `thumb-${ep.id}-${isPulse}`;
   if (iconCache.has(cacheKey)) return iconCache.get(cacheKey)!;
@@ -149,7 +150,7 @@ function FitToMarkers({ episodes }: { episodes: Episode[] }) {
 // ── Episode card inside popup / bottom sheet ──────────────────────────────────
 function EpisodeCard({ ep, lat, lng, userPos }: { ep: Episode; lat: number; lng: number; userPos: [number, number] | null }) {
   const img =
-    ep.cover_image_url ??
+    coverThumb(ep.cover_image_url, 640) ??
     (ep.youtube_id ? `https://img.youtube.com/vi/${ep.youtube_id}/hqdefault.jpg` : null);
 
   const distanceKm = userPos
@@ -462,7 +463,7 @@ export default function Map({ episodes }: { episodes: Episode[] }) {
   return (
     <div
       ref={containerRef}
-      className="flex-1 w-full h-full min-h-[calc(100vh-80px)] relative z-0"
+      className="flex-1 w-full h-full min-h-[var(--map-h)] relative z-0"
     >
       {/* ── preconnect for tile server (perf) ── */}
       <link rel="preconnect" href="https://a.tile.openstreetmap.org" crossOrigin="anonymous" />
@@ -508,7 +509,7 @@ export default function Map({ episodes }: { episodes: Episode[] }) {
         }
         .custom-map-pin:hover .nas-thumb-pin { transform: scale(1.18) translateY(-3px); }
         .nas-thumb-inner { width: 100%; height: 100%; }
-        .nas-thumb-img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+        .nas-thumb-img { width: 100% !important; height: 100%; object-fit: cover; object-position: center 20%; }
         .nas-thumb-tail {
           position: absolute;
           bottom: -10px;
@@ -666,7 +667,7 @@ export default function Map({ episodes }: { episodes: Episode[] }) {
         zoomControl={false}
         scrollWheelZoom
         ref={setMapObj}
-        className="w-full h-full min-h-[calc(100vh-80px)] z-0 absolute inset-0"
+        className="w-full h-full min-h-[var(--map-h)] z-0 absolute inset-0"
       >
         <MapInteractionWatcher onInteract={() => setHasInteracted(true)} />
         <TileLayer

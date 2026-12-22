@@ -26,6 +26,7 @@ async function fetchHomeEpisodes() {
   return data;
 }
 
+import { coverSrcSet } from "@/lib/covers";
 import { SWIPE_ITEM, SWIPE_ROW } from "@/components/ui/mobile-fold";
 
 export const Route = createFileRoute("/")({
@@ -328,7 +329,7 @@ function Index() {
               <MotionLink to="/episodes/$slug" params={{ slug: episodes[0].slug } as never} whileHover={{ y: -8, scale: 1.01 }} whileTap={{ scale: 0.96 }} transition={elastic} data-cursor-text="شاهد" className="group mb-7 block overflow-hidden rounded-3xl border border-primary/30 bg-card shadow-deep transition-colors hover:border-primary/70">
                 <div className="grid md:grid-cols-[1.35fr_1fr]">
                   <div className="relative min-h-72 overflow-hidden bg-secondary md:min-h-[25rem]">
-                    <img src={episodes[0].cover_image_url ?? `https://img.youtube.com/vi/${episodes[0].youtube_id}/hqdefault.jpg`} alt={`صورة الحلقة المميزة ${episodes[0].title}`} className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+                    <img src={episodes[0].cover_image_url ?? `https://img.youtube.com/vi/${episodes[0].youtube_id}/hqdefault.jpg`} srcSet={coverSrcSet(episodes[0].cover_image_url)} sizes="(max-width: 768px) 100vw, 660px" alt={`صورة الحلقة المميزة ${episodes[0].title}`} className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
                     <div className="absolute inset-0 bg-gradient-to-t from-foreground/60 via-transparent to-transparent" />
                     <div className="absolute bottom-6 right-6 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-glow transition group-hover:scale-110"><Play size={20} fill="currentColor" /></div>
                     {episodes[0].instagram_views && episodes[0].instagram_views > 0 ? (

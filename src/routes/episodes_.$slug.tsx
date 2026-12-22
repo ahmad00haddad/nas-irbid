@@ -10,6 +10,7 @@ import { ReadingProgressBar } from "@/components/ui/reading-progress";
 import { TextReveal } from "@/components/ui/text-reveal";
 import { FadeIn } from "@/components/ui/fade-in";
 import { ErrorState } from "@/components/ui/error-state";
+import { InstallCard } from "@/components/site/Install";
 import { findTopic } from "@/lib/seo-topics";
 import { guestQuotes } from "@/lib/guest-quotes";
 import { videoMeta, isoDuration } from "@/lib/video-meta";
@@ -218,6 +219,8 @@ function EpisodeDetail() {
           )}
         </div>
       </div>
+
+      <InstallCard />
 
       {/* Topics covered in this episode (from the episode transcript) */}
       {topic && (

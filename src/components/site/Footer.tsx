@@ -9,7 +9,7 @@ export function Footer() {
   const igUrl = `https://instagram.com/${settings.instagram_handle.replace(/^@/, "")}`;
 
   return (
-    <footer className="border-t border-border/60 bg-card/30 mt-14 md:mt-24">
+    <footer className="border-t border-border/60 bg-card/30 mt-14 pb-[var(--bottom-nav-h)] md:mt-24">
       <div className="container mx-auto px-6 py-10 md:py-14 grid md:grid-cols-3 gap-7 md:gap-10">
         <div>
           <div className="font-display text-2xl font-bold text-gradient-gold mb-3">ناس إربد</div>

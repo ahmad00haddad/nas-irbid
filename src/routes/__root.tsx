@@ -22,6 +22,9 @@ import { ScrollToTop } from "@/components/ui/scroll-to-top";
 
 import { AnalyticsTracker } from "@/components/site/AnalyticsTracker";
 import { Preloader } from "@/components/site/Preloader";
+import { BottomNav } from "@/components/site/BottomNav";
+import { InstallSteps } from "@/components/site/Install";
+import { INSTALL_CAPTURE_SCRIPT } from "@/lib/pwa-install";
 
 function NotFoundComponent() {
   return (
@@ -75,7 +78,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   head: () => ({
     meta: [
       { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
       { title: "ناس إربد · برنامج وثائقي عن تاريخ إربد وحكايات أهلها" },
       { name: "description", content: "ناس إربد برنامج وثائقي يوثّق قصص أهل إربد ومهنهم القديمة وأماكنها العريقة: مخبز حارة البارحة، العطارة في شارع الهاشمي، مقهى الكمال، سينما الزهراء، وديوان التل." },
       { name: "keywords", content: "ناس إربد، تاريخ إربد، إربد القديمة، حكايات إربد، مهن إربد القديمة، شارع الهاشمي، مقهى الكمال، سينما الزهراء إربد، تراث أردني، الذاكرة الشفوية، برنامج وثائقي أردني" },
@@ -151,6 +154,7 @@ function RootShell({ children }: { children: React.ReactNode }) {
     <html lang="ar" dir="rtl" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: INTRO_COVER_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: INSTALL_CAPTURE_SCRIPT }} />
         <HeadContent />
       </head>
       <body>
@@ -212,6 +216,8 @@ function RootComponent() {
         <RippleEffect />
         <ScrollToTop />
         <AnalyticsTracker />
+        <BottomNav />
+        <InstallSteps />
         <Preloader />
         <Toaster position="top-center" richColors />
 

@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { BriefcaseBusiness, CalendarDays, MapPin, Play } from "lucide-react";
 import { motion } from "framer-motion";
 import { elastic } from "@/lib/motion";
+import { coverSrcSet } from "@/lib/covers";
 import { toArabicNumerals } from "@/lib/utils";
 import { BlurImage } from "@/components/ui/blur-image";
 
@@ -56,6 +57,8 @@ export function PublicEpisodeCard({ episode, asPreview = false }: { episode: Pub
           <BlurImage
             src={image}
             youtubeId={episode.cover_image_url ? null : episode.youtube_id}
+            srcSet={coverSrcSet(episode.cover_image_url)}
+            sizes={episode.cover_image_url ? "(max-width: 768px) 80vw, 33vw" : undefined}
             alt={`صورة حلقة ${episode.title}`}
             width={480}
             height={360}

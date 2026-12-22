@@ -7,6 +7,8 @@ type Props = {
   width?: number;
   height?: number;
   youtubeId?: string | null;
+  srcSet?: string;
+  sizes?: string;
   priority?: boolean;
 };
 
@@ -21,7 +23,7 @@ function youtubeSrcSet(id: string) {
   ].join(", ");
 }
 
-export function BlurImage({ src, alt, className = "", width, height, youtubeId, priority }: Props) {
+export function BlurImage({ src, alt, className = "", width, height, youtubeId, srcSet, sizes, priority }: Props) {
   const [loaded, setLoaded] = useState(false);
 
   return (
@@ -38,8 +40,8 @@ export function BlurImage({ src, alt, className = "", width, height, youtubeId, 
       />
       <img
         src={src}
-        srcSet={youtubeId ? youtubeSrcSet(youtubeId) : undefined}
-        sizes={youtubeId ? "(max-width: 768px) 100vw, 33vw" : undefined}
+        srcSet={youtubeId ? youtubeSrcSet(youtubeId) : srcSet}
+        sizes={sizes ?? (youtubeId || srcSet ? "(max-width: 768px) 100vw, 33vw" : undefined)}
         alt={alt}
         width={width}
         height={height}

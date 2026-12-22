@@ -1,0 +1,97 @@
+{
+  "https://mir-s3-cdn-cf.behance.net/project_modules/disp/3f62e2249073285.6a5f62599656e.png": {
+    "name": "abushtaya-1ffd1f5c",
+    "widths": [
+      320,
+      600
+    ]
+  },
+  "https://mir-cdn.behance.net/v1/rendition/project_modules/max_3840_webp/1278d0249073285.6a60b97b6f68a.png": {
+    "name": "altal-2e843ada",
+    "widths": [
+      320,
+      640,
+      960,
+      1440
+    ]
+  },
+  "https://mir-s3-cdn-cf.behance.net/project_modules/max_3840_webp/cea1a9249073285.6a0dbbd8e5969.png": {
+    "name": "cinema-street-hawazen-53a7ba33",
+    "widths": [
+      320,
+      640,
+      960,
+      1440
+    ]
+  },
+  "https://mir-s3-cdn-cf.behance.net/project_modules/max_3840_webp/454aa1249073285.6a0dbbd7952f1.png": {
+    "name": "darkal-683b6038",
+    "widths": [
+      320,
+      640,
+      960,
+      1440
+    ]
+  },
+  "https://raw.githubusercontent.com/ahmad00haddad/nas-irbid/main/public/covers/irbid-cultural-kiosk.jpg": {
+    "name": "irbid-cultural-kiosk-7ef1c1e4",
+    "widths": [
+      320,
+      640,
+      960,
+      1440
+    ]
+  },
+  "https://mir-s3-cdn-cf.behance.net/project_modules/disp/39b74e249073285.6a5f62583e82b.png": {
+    "name": "kamal-050d5c56",
+    "widths": [
+      320,
+      600
+    ]
+  },
+  "https://mir-s3-cdn-cf.behance.net/project_modules/max_3840_webp/22d170249073285.69ffa8e149959.png": {
+    "name": "qadri-f81d60ef",
+    "widths": [
+      320,
+      640,
+      960,
+      1440
+    ]
+  },
+  "https://mir-s3-cdn-cf.behance.net/project_modules/max_3840_webp/ce61d6249073285.69ffa79cc0d9a.png": {
+    "name": "saroukis-baker-5fd6d586",
+    "widths": [
+      320,
+      640,
+      960,
+      1440
+    ]
+  },
+  "https://mir-s3-cdn-cf.behance.net/project_modules/max_3840_webp/33ad90249073285.6a08909a2c9ff.png": {
+    "name": "shabbar-d2e816bc",
+    "widths": [
+      320,
+      640,
+      960,
+      1440
+    ]
+  },
+  "https://raw.githubusercontent.com/ahmad00haddad/nas-irbid/main/public/covers/stereo-hamada.jpg": {
+    "name": "stereo-hamada-186bd0a0",
+    "widths": [
+      320,
+      640,
+      960,
+      1440
+    ]
+  },
+  "https://mir-s3-cdn-cf.behance.net/project_modules/max_3840_webp/592f88249073285.6a05f79652a6b.png": {
+    "name": "zaraini-kiosk-15d53e70",
+    "widths": [
+      320,
+      640,
+      960,
+      1440
+    ]
+  }
+}
