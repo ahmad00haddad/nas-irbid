@@ -234,7 +234,7 @@ function AskPage() {
                   {errors.name && <p className="mt-1.5 text-xs font-bold text-destructive">{errors.name}</p>}
                 </label>
 
-                <div aria-hidden="true" style={{ position: "absolute", left: "-9999px", width: 1, height: 1, overflow: "hidden" }}>
+                <div aria-hidden="true" style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clipPath: "inset(50%)" }}>
                   <label>Website<input {...HONEYPOT_INPUT_PROPS} /></label>
                 </div>
                 <div className="space-y-2">

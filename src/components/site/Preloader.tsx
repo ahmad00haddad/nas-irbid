@@ -24,22 +24,35 @@ export function Preloader() {
     document.body.style.overflow = "hidden";
     sessionStorage.setItem(KEY, "1");
 
+    // The counter waits at 90% until the page and fonts are really loaded (max 5s).
+    let ready = false;
+    const pageLoaded = new Promise<void>((resolve) => {
+      if (document.readyState === "complete") resolve();
+      else window.addEventListener("load", () => resolve(), { once: true });
+    });
+    void Promise.all([pageLoaded, document.fonts?.ready]).then(() => {
+      ready = true;
+    });
+
     const start = performance.now();
     const duration = 2200;
-    let raf = 0;
+    let last = start;
+    let p = 0;
     const tick = (now: number) => {
-      const p = Math.min(1, (now - start) / duration);
+      const cap = ready || now - start > 5000 ? 1 : 0.9;
+      p = Math.max(p, Math.min(cap, p + Math.max(0, now - last) / duration));
+      last = now;
       setCount(Math.round(p * 100));
-      if (p < 1) raf = requestAnimationFrame(tick);
+      if (p < 1) requestAnimationFrame(tick);
       else setTimeout(() => setVisible(false), 320);
     };
-    raf = requestAnimationFrame(tick);
-
-    void raf;
+    requestAnimationFrame(tick);
   }, []);
 
   useEffect(() => {
     if (!visible) document.body.style.overflow = "";
+    // The loader is painted now: drop the cover set by the inline script in __root.
+    else delete document.documentElement.dataset.intro;
   }, [visible]);
 
   return (
@@ -54,7 +67,7 @@ export function Preloader() {
         >
           {/* arch that opens up to reveal the hero */}
           <motion.div
-            className="pointer-events-none absolute top-[6vh] h-[70vh] w-[min(38rem,86vw)] rounded-[9999px_9999px_2rem_2rem] border border-primary/15"
+            className="pointer-events-none absolute h-[70vh] w-[min(38rem,86vw)] rounded-[9999px_9999px_2rem_2rem] border border-primary/15"
             style={{ boxShadow: "inset 0 0 0 10px oklch(0.42 0.16 25 / 0.03)" }}
             initial={{ scale: 0.86, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
@@ -64,7 +77,7 @@ export function Preloader() {
 
           <div className="relative flex flex-col items-center gap-6">
             <motion.div
-              className="rounded-3xl bg-foreground px-8 py-4 shadow-deep"
+              className="w-[min(20rem,62vw)] rounded-3xl bg-foreground px-4 py-4 shadow-deep"
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, ease: "easeOut" }}
@@ -73,7 +86,7 @@ export function Preloader() {
                 src={"/intro-logo.gif"}
                 alt=""
                 style={{ mixBlendMode: "screen" }}
-                className="h-24 w-auto object-contain md:h-32"
+                className="h-24 w-full object-cover md:h-32"
               />
             </motion.div>
 

@@ -381,7 +381,7 @@ function QuestionForm({ episodeId, target }: { episodeId: string; target: string
       <div className="flex gap-3">
         <input
           name="name" placeholder="اسمك (اختياري)"
-          className="flex-1 px-4 py-3 rounded-lg bg-input border border-border text-foreground focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none"
+          className="min-w-0 flex-1 px-4 py-3 rounded-lg bg-input border border-border text-foreground focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none"
         />
         <Button type="submit" disabled={busy} className="rounded-full px-6 py-3 shadow-glow">
           <Send size={14} /> {busy ? "..." : "ابعت"}

@@ -272,3 +272,16 @@
 .animate-marquee {
   animation: marquee var(--duration, 40s) linear infinite;
 }
+
+/* ── Intro cover: hides the page until the Preloader mounts ───────────── */
+html[data-intro] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  background: var(--background);
+  animation: intro-cover-timeout 0s 6s forwards;
+}
+@keyframes intro-cover-timeout {
+  to { visibility: hidden; }
+}

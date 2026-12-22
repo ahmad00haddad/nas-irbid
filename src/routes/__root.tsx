@@ -142,10 +142,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   errorComponent: ErrorComponent,
 });
 
+// Covers the page before first paint so it does not flash before the Preloader mounts.
+// Same conditions as Preloader.tsx; styles.css removes the cover after 6s if JS fails.
+const INTRO_COVER_SCRIPT = `try{if(location.pathname==="/"&&!sessionStorage.getItem("nas-irbid-intro-seen")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.dataset.intro="1"}catch(e){}`;
+
 function RootShell({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ar" dir="rtl">
-      <head><HeadContent /></head>
+    <html lang="ar" dir="rtl" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: INTRO_COVER_SCRIPT }} />
+        <HeadContent />
+      </head>
       <body>
         {children}
         <Scripts />
