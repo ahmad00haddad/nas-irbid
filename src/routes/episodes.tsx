@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useDeferredValue, useEffect, useMemo, useState } from "react";
-import { AnimatePresence, LayoutGroup, motion, useMotionValueEvent, useReducedMotion, useScroll } from "framer-motion";
+import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "framer-motion";
 
 import { supabase } from "@/integrations/supabase/client";
 import { Search, RotateCcw, X, Play, Heart, Eye, Clock } from "lucide-react";
@@ -111,12 +111,8 @@ function EpisodesPage() {
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<SortMode>("latest");
   const [visibleCount, setVisibleCount] = useState(6);
-  const [compactFilters, setCompactFilters] = useState(false);
   const deferredQuery = useDeferredValue(query);
   const reduceMotion = useReducedMotion();
-  const { scrollY } = useScroll();
-
-  useMotionValueEvent(scrollY, "change", (latest) => setCompactFilters(latest > 260));
 
   const { data: episodes = [], isLoading, isError, refetch } = useQuery({
     queryKey: ["public-episodes"],
@@ -216,12 +212,8 @@ function EpisodesPage() {
         </p>
       </FadeIn>
 
-      <FadeIn delay={0.1} className="sticky top-24 z-30 mb-6">
-        <motion.div
-          animate={{ padding: compactFilters ? "0.45rem" : "0rem", borderWidth: compactFilters ? 2 : 0 }}
-          transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-          className={`rounded-2xl border-gold bg-background/90 backdrop-blur-md ${compactFilters ? "shadow-deep" : ""}`}
-        >
+      <FadeIn delay={0.1} className="mb-6">
+        <div>
         <div className="flex flex-col sm:flex-row gap-3">
           <label className="relative block flex-1">
             <Search className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none" size={17} />
@@ -288,7 +280,7 @@ function EpisodesPage() {
               : "لا توجد نتائج"}
           </p>
         )}
-        </motion.div>
+        </div>
       </FadeIn>
 
       {isLoading ? (
