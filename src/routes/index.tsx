@@ -1,8 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { ArrowLeft, Users, HelpCircle, Share2, Play } from "lucide-react";
-import { PlaceIcon } from "@/components/site/icons";
+import { ArrowLeft, Play } from "lucide-react";
+import { AskIcon, PlaceIcon, ShareIcon, SuggestIcon } from "@/components/site/icons";
 import { PublicEpisodeCard, type PublicEpisode } from "@/components/site/PublicEpisodeCard";
 import { LivingNoon } from "@/components/site/Brand";
 import { NextEpisodeCard } from "@/components/site/NextEpisodeCard";
@@ -13,7 +13,6 @@ import { useSiteSettings } from "@/lib/site-settings";
 import { FadeIn, StaggerContainer, StaggerItem } from "@/components/ui/fade-in";
 import { Magnetic } from "@/components/ui/magnetic";
 import { TextReveal } from "@/components/ui/text-reveal";
-import { HorizontalScroll } from "@/components/ui/horizontal-scroll";
 import { Marquee } from "@/components/ui/marquee";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { elastic } from "@/lib/motion";
@@ -179,7 +178,7 @@ function Index() {
             <LivingNoon className="mx-auto mb-6 w-28 md:mb-7 md:w-36" />
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/30 mb-6">
               <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-              <span className="text-xs font-semibold text-primary tracking-wider">برنامج وثائقي · موسم ٢٠٢٦</span>
+              <span className="text-xs font-semibold text-primary tracking-wider">برنامج وثائقي · موسم 2026</span>
             </div>
             <motion.div
               initial={{ fontWeight: 650 }}
@@ -352,22 +351,13 @@ function Index() {
                 <NextEpisodeCard next={next} />
               </FadeIn>
             )}
-            <StaggerContainer className="hidden md:grid grid-cols-2 lg:grid-cols-12 gap-5 pb-2">
-              {episodes.slice(1).map((ep, i) => (
-                <StaggerItem key={ep.id} className={i === 2 ? "lg:col-span-12" : "lg:col-span-6"}>
+            <StaggerContainer className={`${SWIPE_ROW} md:grid-cols-3`}>
+              {episodes.slice(1).map((ep) => (
+                <StaggerItem key={ep.id} className={SWIPE_ITEM}>
                   <PublicEpisodeCard episode={ep as PublicEpisode} />
                 </StaggerItem>
               ))}
             </StaggerContainer>
-            <div className="md:hidden">
-              <HorizontalScroll>
-                {episodes.slice(1).map((ep) => (
-                  <div key={ep.id} className="min-w-[280px]">
-                    <PublicEpisodeCard episode={ep as PublicEpisode} />
-                  </div>
-                ))}
-              </HorizontalScroll>
-            </div>
             <FadeIn direction="up" delay={0.2} className="mt-10 flex justify-center">
               <MotionLink whileHover={{ scale: 1.06 }} whileTap={{ scale: 0.92 }} transition={elastic} to="/episodes" className="inline-flex items-center gap-2 px-7 py-3 rounded-full border-2 border-primary/40 text-foreground font-bold hover:bg-primary/10 transition">
                 كل الحلقات <ArrowLeft size={16} />
@@ -391,9 +381,9 @@ function Index() {
 
         <StaggerContainer className={`${SWIPE_ROW} md:grid-cols-2 lg:grid-cols-3`}>
           {[
-            { icon: Users, title: "رشّح شخصية", text: "تعرف حدا يستاهل حلقة؟ صاحب مهنة قديمة، حكواتي، أو ست بيتٍ بحكاية؟", link: "/suggest", cta: "ابعت ترشيحك" },
-            { icon: HelpCircle, title: "اسأل الضيف", text: "اختر شخصية من حلقاتنا واسألها سؤالك — ممكن نطرحه عليها في حلقة قادمة.", link: "/ask", cta: "أرسل سؤالك" },
-            { icon: Share2, title: "انشر الحلقة", text: "كل مشاركة بتوصل البرنامج لعائلة جديدة، وحكاية إربد لجمهور أوسع.", link: "/episodes", cta: "شاهد الحلقات" },
+            { icon: SuggestIcon, title: "رشّح شخصية", text: "تعرف حدا يستاهل حلقة؟ صاحب مهنة قديمة، حكواتي، أو ست بيتٍ بحكاية؟", link: "/suggest", cta: "ابعت ترشيحك" },
+            { icon: AskIcon, title: "اسأل الضيف", text: "اختر شخصية من حلقاتنا واسألها سؤالك — ممكن نطرحه عليها في حلقة قادمة.", link: "/ask", cta: "أرسل سؤالك" },
+            { icon: ShareIcon, title: "انشر الحلقة", text: "كل مشاركة بتوصل البرنامج لعائلة جديدة، وحكاية إربد لجمهور أوسع.", link: "/episodes", cta: "شاهد الحلقات" },
           ].map(({ icon: Icon, title, text, link, cta }) => (
             <StaggerItem key={title} className={SWIPE_ITEM}>
               <MotionLink
@@ -420,12 +410,12 @@ function Index() {
       {/* QUOTE */}
       <section className="container mx-auto px-6 py-14 md:py-24">
         <FadeIn className="max-w-4xl mx-auto text-center">
-          <div className="font-display text-6xl text-primary mb-6 leading-none">❬</div>
+          <div aria-hidden="true" className="mx-auto mb-8 h-4 w-4 rounded-full bg-primary" />
           <TextReveal
             as="p"
             by="word"
             delay={0.1}
-            className="font-display text-2xl md:text-4xl text-foreground leading-relaxed italic"
+            className="font-display text-2xl md:text-4xl text-foreground leading-relaxed [&>span]:justify-center"
           >
             {"«المدينةُ ليست حجرًا ولا أسفلتًا، المدينةُ ناسُها. وحكاياتُهم هي ما يجعلها تستحقُّ أن تُذكر»."}
           </TextReveal>

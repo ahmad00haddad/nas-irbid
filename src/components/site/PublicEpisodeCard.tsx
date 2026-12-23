@@ -4,7 +4,6 @@ import { DateIcon, PlaceIcon } from "@/components/site/icons";
 import { motion } from "framer-motion";
 import { elastic } from "@/lib/motion";
 import { coverSrcSet } from "@/lib/covers";
-import { toArabicNumerals } from "@/lib/utils";
 import { BlurImage } from "@/components/ui/blur-image";
 
 const MotionLink = motion.create(Link);
@@ -92,7 +91,7 @@ export function PublicEpisodeCard({ episode, asPreview = false }: { episode: Pub
 
         {episode.episode_number && (
           <span className="absolute left-4 top-4 rounded-full border border-primary/20 bg-card/85 px-3 py-1 font-display text-[11px] font-bold text-primary backdrop-blur">
-            الحلقة {toArabicNumerals(episode.episode_number)}
+            الحلقة {episode.episode_number}
           </span>
         )}
       </div>
@@ -114,7 +113,7 @@ export function PublicEpisodeCard({ episode, asPreview = false }: { episode: Pub
           {episode.published_at && (
             <span className="ms-auto inline-flex items-center gap-1.5 opacity-80">
               <DateIcon size={14} className="opacity-70" />
-              {new Date(episode.published_at).toLocaleDateString("ar-JO", { year: "numeric", month: "short" })}
+              {new Date(episode.published_at).toLocaleDateString("ar-JO-u-nu-latn", { year: "numeric", month: "short" })}
             </span>
           )}
         </div>

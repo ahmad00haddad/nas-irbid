@@ -20,7 +20,7 @@ export function Footer() {
           <Wordmark className="mb-4 h-12 w-auto text-card" />
           <p className="text-sm text-card/75 leading-relaxed max-w-sm">
             برنامج وثائقي إنساني يحكي قصص أهل إربد، يحفظ ذاكرتهم الشفوية، ويوثّق المهن والحارات
-            قبل أن يطويها الزمن. (ناس اربد · Nas Irbid)
+            قبل أن يطويها الزمن. <span className="whitespace-nowrap">(ناس اربد · <bdi>Nas Irbid</bdi>)</span>
           </p>
         </div>
 

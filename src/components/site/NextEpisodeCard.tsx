@@ -31,7 +31,7 @@ export function NextEpisodeCard({ next, layout = "wide" }: { next: NextEpisode; 
             <Clapperboard className="text-primary/50" size={36} />
           </div>
         )}
-        <span className={`absolute inset-x-4 bottom-4 flex ${wide ? "justify-end" : "justify-center"}`}>
+        <span className="absolute inset-x-4 bottom-4 flex justify-end">
           <span className="rounded-full bg-card px-6 py-2 font-display text-lg font-bold text-primary shadow-lg">
             قريباً
           </span>

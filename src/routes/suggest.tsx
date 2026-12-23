@@ -151,7 +151,7 @@ function SuggestPage() {
 
           <div className="grid md:grid-cols-2 gap-5">
             <Field label="الحي أو المكان *" name="place" placeholder="حارة البارحة، وسط البلد…" error={errors.place} required />
-            <Field label="العمر التقريبي" name="age" placeholder="٧٠ سنة تقريباً" error={errors.age} />
+            <Field label="العمر التقريبي" name="age" placeholder="70 سنة تقريباً" error={errors.age} />
           </div>
 
           <TextArea

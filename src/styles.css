@@ -76,7 +76,7 @@
   --sepia: oklch(0.55 0.08 50);
 
   /* Gradients kept for backgrounds/buttons (solid-color CTA emphasis, no text gradients) */
-  --gradient-warm: linear-gradient(135deg, oklch(0.42 0.16 25) 0%, oklch(0.50 0.17 25) 100%);
+  --gradient-warm: var(--color-primary); /* لون سادة واحد لكل الأزرار */
   --gradient-gold: linear-gradient(135deg, oklch(0.86 0.08 85) 0%, oklch(0.92 0.06 88) 100%);
   --gradient-dark: linear-gradient(180deg, oklch(0.91 0.055 88 / 0) 0%, oklch(0.88 0.06 88 / 0.85) 75%, oklch(0.86 0.06 88) 100%);
   --shadow-glow: 0 18px 50px -18px oklch(0.42 0.16 25 / 0.45);
@@ -186,7 +186,7 @@
   left: 50%;
   top: 2rem;
   transform: translateX(-50%);
-  width: min(40rem, 88vw);
+  width: min(40rem, 95vw);
   bottom: 2rem;
 
   pointer-events: none;

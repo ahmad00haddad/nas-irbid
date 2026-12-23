@@ -132,10 +132,11 @@ function EpisodeDetail() {
       if (ep.neighborhood) request = request.eq("neighborhood", ep.neighborhood);
       const { data, error } = await request;
       if (error) throw error;
-      if (data.length > 0 || !ep.neighborhood) return data;
-      const fallback = await supabase.from("episodes").select("*").eq("published", true).neq("id", ep.id).limit(3);
-      if (fallback.error) throw fallback.error;
-      return fallback.data;
+      if (data.length >= 3 || !ep.neighborhood) return data;
+      // نفس الحي أولاً، ثم نكمّل الصف إلى ثلاث حلقات
+      const rest = await supabase.from("episodes").select("*").eq("published", true).neq("id", ep.id).order("episode_number", { ascending: false }).limit(6);
+      if (rest.error) throw rest.error;
+      return [...data, ...rest.data.filter((e) => !data.some((d) => d.id === e.id))].slice(0, 3);
     },
   });
 
@@ -191,7 +192,7 @@ function EpisodeDetail() {
                 tabs?.scrollIntoView({ behavior: "smooth", block: "start" });
               }}
             >
-              <span className="text-[10px] font-bold text-muted-foreground transition-colors group-hover:text-primary">اسحب لتقرأ الحكاية الكامـلة</span>
+              <span className="text-xs font-bold text-muted-foreground transition-colors group-hover:text-primary">اسحب لتقرأ الحكاية الكاملة</span>
               <div className="w-6 h-6 rounded-full border border-border/60 flex items-center justify-center bg-card shadow-sm transition-colors group-hover:border-primary/40 group-hover:bg-primary/5">
                 <ArrowRight size={12} className="rotate-90 text-muted-foreground transition-colors group-hover:text-primary" />
               </div>
@@ -204,7 +205,7 @@ function EpisodeDetail() {
       <div id="story-content" className="container mx-auto px-6 py-12">
         <div className="max-w-3xl mx-auto">
           {ep.story && (
-            <Tabs defaultValue="story" className="w-full">
+            <Tabs dir="rtl" defaultValue="story" className="w-full">
               <TabsList className="w-full grid grid-cols-2 mb-8 bg-secondary/50 rounded-xl p-1 border border-border/50">
                 <TabsTrigger value="story" className="rounded-lg font-bold text-sm">القصة الكاملة</TabsTrigger>
                 <TabsTrigger value="behind" disabled={!ep.behind_the_scenes} className="rounded-lg font-bold text-sm">خلف الكواليس</TabsTrigger>
@@ -430,7 +431,7 @@ function QuestionForm({ episodeId, target }: { episodeId: string; target: string
           name="name" aria-label="اسمك (اختياري)" placeholder="اسمك (اختياري)"
           className="min-w-0 flex-1 px-4 py-3 rounded-lg bg-input border border-border text-foreground focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none"
         />
-        <Button type="submit" disabled={busy} className="rounded-full px-6 py-3 shadow-glow">
+        <Button type="submit" disabled={busy} className="h-auto rounded-full px-6 py-3 shadow-glow">
           <Send size={14} /> {busy ? "..." : "ابعت"}
         </Button>
       </div>
