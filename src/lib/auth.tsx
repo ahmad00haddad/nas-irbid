@@ -70,7 +70,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         loading: sessionLoading || rolesLoading,
         isAdmin: roles.includes("admin"),
         isEditor: roles.includes("editor") || roles.includes("admin"),
-        signOut: async () => { await supabase.auth.signOut(); },
+        signOut: async () => {
+          // قبل الخروج: هذا الجهاز لا يستقبل إشعارات الإدارة بعده
+          await import("@/lib/push-client").then((m) => m.disablePush()).catch(console.error);
+          await supabase.auth.signOut();
+        },
       }}
     >
       {children}

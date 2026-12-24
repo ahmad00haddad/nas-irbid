@@ -7,7 +7,7 @@ import { Lock, ArrowLeft } from "lucide-react";
 
 export const Route = createFileRoute("/auth")({
   component: AuthPage,
-  head: () => ({ meta: [{ title: "تسجيل الدخول · ناس إربد" }] }),
+  head: () => ({ meta: [{ title: "تسجيل الدخول · ناس إربد" }, { name: "robots", content: "noindex" }] }),
 });
 
 function AuthPage() {

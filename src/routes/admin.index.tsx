@@ -8,6 +8,7 @@ import {
 import { Skeleton } from "@/components/ui/skeleton";
 import { CountUp } from "@/components/admin/CountUp";
 import { AdminHint } from "@/components/admin/AdminHint";
+import { PushToggle } from "@/components/admin/PushToggle";
 import { relativeTimeAr, fullDateAr } from "@/lib/relative-time";
 
 export const Route = createFileRoute("/admin/")({
@@ -90,6 +91,8 @@ function AdminHome() {
           <Sparkles size={14} /> إضافة حلقة جديدة
         </Link>
       </div>
+
+      <PushToggle />
 
       {/* Stats Grid */}
       <div data-tour="stats" className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">

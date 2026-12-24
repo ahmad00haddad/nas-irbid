@@ -67,7 +67,11 @@ export function Footer() {
               <span>·</span>
               <span>تقديم بسمة الذينات</span>
             </div>
-            <span className="mt-1">جميع الحقوق محفوظة © {new Date().getFullYear()}</span>
+            <span className="mt-1">
+              جميع الحقوق محفوظة ©{" "}
+              {/* مدخل الفريق: التطبيق المثبّت بلا شريط عنوان */}
+              <Link to="/auth" aria-label="دخول الفريق">{new Date().getFullYear()}</Link>
+            </span>
             <span className="mt-2 text-[10px] opacity-80">
               تصميم وتطوير:{" "}
               <a href="https://haddad-dev.lovable.app/" target="_blank" rel="noreferrer" className="hover:text-gold hover:opacity-100 transition-colors underline underline-offset-2">
