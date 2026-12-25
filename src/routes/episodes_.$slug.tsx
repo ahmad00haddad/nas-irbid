@@ -230,6 +230,21 @@ function EpisodeDetail() {
         </div>
       </div>
 
+      {/* Hand-picked audience comments */}
+      {!!ep.audience_comments?.length && (
+        <section className="container mx-auto px-6 pb-12" aria-labelledby="audience-comments">
+          <div className="max-w-3xl mx-auto">
+            <h2 id="audience-comments" className="font-display text-xl md:text-2xl text-foreground">قالوا عن الحلقة</h2>
+            <p className="mt-1 text-xs text-muted-foreground">من تعليقات الناس على إنستغرام</p>
+            <ul className="mt-5 space-y-4">
+              {ep.audience_comments.map((c) => (
+                <li key={c} className="border-r-2 border-primary/50 pr-4 leading-loose text-muted-foreground">{c}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
       {/* Next episode — right after the one just watched */}
       {next && next.id !== ep.id && (
         <section className="container mx-auto px-6 pb-12">

@@ -60,7 +60,10 @@ export type Database = {
           episode_number: number | null
           gallery_urls: string[] | null
           id: string
+          audience_comments: string[] | null
+          instagram_code: string | null
           instagram_likes: number | null
+          instagram_shares: number | null
           instagram_views: number | null
           latitude: number | null
           longitude: number | null
@@ -85,7 +88,10 @@ export type Database = {
           episode_number?: number | null
           gallery_urls?: string[] | null
           id?: string
+          audience_comments?: string[] | null
+          instagram_code?: string | null
           instagram_likes?: number | null
+          instagram_shares?: number | null
           instagram_views?: number | null
           latitude?: number | null
           longitude?: number | null
@@ -110,7 +116,10 @@ export type Database = {
           episode_number?: number | null
           gallery_urls?: string[] | null
           id?: string
+          audience_comments?: string[] | null
+          instagram_code?: string | null
           instagram_likes?: number | null
+          instagram_shares?: number | null
           instagram_views?: number | null
           latitude?: number | null
           longitude?: number | null

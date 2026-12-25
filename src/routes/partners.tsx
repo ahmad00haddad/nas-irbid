@@ -4,13 +4,26 @@ import { ArrowLeft, Check } from "lucide-react";
 import { ContactIcon } from "@/components/site/icons";
 import { useSiteSettings, DEFAULT_SETTINGS } from "@/lib/site-settings";
 import { FadeIn } from "@/components/ui/fade-in";
+import { supabase } from "@/integrations/supabase/client";
+import { formatCount } from "@/lib/format-count";
 
 const PAGE_URL = "https://nas-irbid.com/partners";
 const TITLE = "شركاء ناس إربد · رعاية برنامج وثائقي عن المدينة";
 const DESCRIPTION =
   "للشركات والمؤسسات: كيف ترعى حلقة أو موسماً من ناس إربد، وكيف يظهر اسمك، وما الذي وصل إليه البرنامج حتى الآن.";
 
+async function fetchReach() {
+  const { data, error } = await supabase
+    .from("episodes")
+    .select("slug,instagram_views,instagram_likes,instagram_shares")
+    .eq("published", true);
+  if (error) throw error;
+  return data;
+}
+
 export const Route = createFileRoute("/partners")({
+  // نفس أرقام الحلقات، فتتحدّث معها. لو تعذّرت القراءة تختفي الأرقام وتبقى الصفحة.
+  loader: async () => ({ reach: await fetchReach().catch(() => []) }),
   component: PartnersPage,
   head: () => ({
     meta: [
@@ -25,32 +38,22 @@ export const Route = createFileRoute("/partners")({
   }),
 });
 
-// أرقام أول 11 حلقة على السوشال ميديا، كما في الملف التعريفي للبرنامج.
-const stats = [
-  { value: "2.5M", label: "مشاهدة" },
-  { value: "97.8K", label: "إعجاب" },
-  { value: "713K", label: "أعلى حلقة" },
-];
-
 const topEpisodes = [
   {
     slug: "om-mohammad-masreyya",
     title: "أم محمد المصرية",
     note: "أربعون عاماً في إربد",
-    views: "713K",
   },
-  { slug: "qadri", title: "قدري", note: "سبعون سنة مع التمر الهندي", views: "464K" },
+  { slug: "qadri", title: "قدري", note: "سبعون سنة مع التمر الهندي" },
   {
     slug: "saroukis-baker",
     title: "مخبز سركيس",
     note: "خبز الكماج الماوي على الإيدين",
-    views: "334K",
   },
   {
     slug: "cinema-street-hawazen",
     title: "شارع السينما",
     note: "سينما الزهراء وساحة الأفراح",
-    views: "250K",
   },
 ];
 
@@ -68,6 +71,16 @@ const rules = [
 ];
 
 function PartnersPage() {
+  const { reach } = Route.useLoaderData();
+  const sum = (key: "instagram_views" | "instagram_likes" | "instagram_shares") =>
+    reach.reduce((total, ep) => total + (ep[key] ?? 0), 0);
+  const stats = [
+    { value: sum("instagram_views"), label: "مشاهدة" },
+    { value: sum("instagram_likes"), label: "إعجاب" },
+    { value: sum("instagram_shares"), label: "مشاركة" },
+  ];
+  const counted = reach.filter((ep) => ep.instagram_views).length;
+  const viewsOf = (slug: string) => reach.find((ep) => ep.slug === slug)?.instagram_views;
   const { data } = useSiteSettings();
   const email = (data ?? DEFAULT_SETTINGS).contact_email;
   const mailto = `mailto:${email}?subject=${encodeURIComponent("شراكة مع ناس إربد")}`;
@@ -85,27 +98,29 @@ function PartnersPage() {
         </p>
       </FadeIn>
 
-      <section aria-labelledby="reach" className="mx-auto mt-16 max-w-4xl">
-        <h2 id="reach" className="sr-only">
-          أرقام البرنامج
-        </h2>
-        <dl className="grid grid-cols-3 gap-3 sm:gap-6">
-          {stats.map((s) => (
-            <div
-              key={s.label}
-              className="flex flex-col-reverse rounded-2xl border border-border/60 bg-card p-4 text-center sm:p-7"
-            >
-              <dt className="mt-1 text-xs text-muted-foreground sm:text-sm">{s.label}</dt>
-              <dd className="font-display text-2xl text-gradient-gold sm:text-4xl" dir="ltr">
-                {s.value}
-              </dd>
-            </div>
-          ))}
-        </dl>
-        <p className="mt-3 text-center text-xs text-muted-foreground">
-          من أول 11 حلقة على السوشال ميديا، بنشر مستقل دون إعلان ممول.
-        </p>
-      </section>
+      {counted > 0 && (
+        <section aria-labelledby="reach" className="mx-auto mt-16 max-w-4xl">
+          <h2 id="reach" className="sr-only">
+            أرقام البرنامج
+          </h2>
+          <dl className="grid grid-cols-3 gap-3 sm:gap-6">
+            {stats.map((s) => (
+              <div
+                key={s.label}
+                className="flex flex-col-reverse rounded-2xl border border-border/60 bg-card p-4 text-center sm:p-7"
+              >
+                <dt className="mt-1 text-xs text-muted-foreground sm:text-sm">{s.label}</dt>
+                <dd className="font-display text-2xl text-gradient-gold sm:text-4xl" dir="ltr">
+                  {formatCount(s.value)}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-3 text-center text-xs text-muted-foreground">
+            من {counted} حلقة على السوشال ميديا، بنشر مستقل دون إعلان ممول.
+          </p>
+        </section>
+      )}
 
       <section aria-labelledby="watch" className="mx-auto mt-20 max-w-4xl">
         <h2 id="watch" className="mb-8 text-center font-display text-3xl text-foreground">
@@ -123,9 +138,11 @@ function PartnersPage() {
                 <span className="block font-display text-xl text-foreground">{ep.title}</span>
                 <span className="text-sm text-muted-foreground">{ep.note}</span>
               </span>
-              <span className="shrink-0 font-bold text-primary" dir="ltr">
-                {ep.views}
-              </span>
+              {!!viewsOf(ep.slug) && (
+                <span className="shrink-0 font-bold text-primary" dir="ltr">
+                  {formatCount(viewsOf(ep.slug)!)}
+                </span>
+              )}
             </Link>
           ))}
         </div>

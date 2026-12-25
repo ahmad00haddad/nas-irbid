@@ -5,6 +5,8 @@ import { useAuth } from "@/lib/auth";
 import { useState } from "react";
 import { createPortal } from "react-dom";
 import { toast } from "sonner";
+import { InstagramSync } from "@/components/admin/InstagramSync";
+import { reelCode } from "@/lib/instagram-stats";
 import { NextEpisodeCard } from "@/components/site/NextEpisodeCard";
 import { saveNextEpisode, useNextEpisode, type NextEpisode } from "@/lib/next-episode";
 import { Plus, Trash2, Pencil, X, Eye, EyeOff, AlertTriangle, Link, MapPin, CalendarClock } from "lucide-react";
@@ -33,13 +35,16 @@ type Episode = {
   longitude: number | null;
   instagram_views: number | null;
   instagram_likes: number | null;
+  instagram_shares: number | null;
+  instagram_code: string | null;
+  audience_comments: string[] | null;
   published: boolean;
 };
 
 const empty: Partial<Episode> = {
   slug: "", title: "", character_name: "", profession: "", neighborhood: "",
   decade: "", youtube_id: "", cover_image_url: "", short_description: "", story: "",
-  behind_the_scenes: "", episode_number: null, season: 1, latitude: null, longitude: null, instagram_views: null, instagram_likes: null, published: false,
+  behind_the_scenes: "", episode_number: null, season: 1, latitude: null, longitude: null, instagram_views: null, instagram_likes: null, instagram_shares: null, instagram_code: null, audience_comments: null, published: false,
 };
 
 /** Sanitize a slug: lowercase, strip non-alphanumeric (except hyphens), collapse hyphens */
@@ -223,6 +228,8 @@ function AdminEpisodes() {
         </button>
       </div>
 
+      <InstagramSync />
+
       {isLoading ? (
         <p className="text-muted-foreground text-sm">جاري التحميل…</p>
       ) : episodes.length === 0 ? (
@@ -398,6 +405,8 @@ function EpisodeEditor({
   value, onClose, onSave, saving,
 }: { value: Partial<Episode>; onClose: () => void; onSave: (v: Partial<Episode>) => void; saving: boolean }) {
   const [v, setV] = useState(value);
+  const [reel, setReel] = useState(value.instagram_code ? `https://www.instagram.com/reel/${value.instagram_code}/` : "");
+  const [comments, setComments] = useState((value.audience_comments ?? []).join("\n"));
 
   const set = <K extends keyof Episode>(k: K, x: Episode[K]) => setV((p) => ({ ...p, [k]: x }));
 
@@ -515,9 +524,20 @@ function EpisodeEditor({
           <Textarea label="قصة الشخصية" rows={5} value={v.story ?? ""} onChange={(e) => set("story", e.target.value)} />
           <Textarea label="ما لم يظهر في الحلقة (خلف الكواليس)" rows={5} value={v.behind_the_scenes ?? ""} onChange={(e) => set("behind_the_scenes", e.target.value)} />
 
-          <div className="grid sm:grid-cols-2 gap-4">
+          <Textarea
+            label="تعليقات مختارة من الجمهور (كل تعليق في سطر، حتى 3، بلا أسماء)"
+            rows={4}
+            value={comments}
+            onChange={(e) => setComments(e.target.value)}
+          />
+
+          <Input label="رابط الريل على إنستغرام" dir="ltr" placeholder="https://www.instagram.com/reel/..." value={reel} onChange={(e) => setReel(e.target.value)} />
+          <p className="text-[11px] text-muted-foreground -mt-3">يكفي الرابط: الأرقام التالية تتحدّث منه كل يوم بعد ربط Meta.</p>
+
+          <div className="grid sm:grid-cols-3 gap-4">
             <Input label="إجمالي المشاهدات (إنستاجرام)" type="number" placeholder="مثال: 120500" value={v.instagram_views ?? ""} onChange={(e) => set("instagram_views", e.target.value ? Number(e.target.value) : null)} />
             <Input label="إجمالي الإعجابات (إنستاجرام)" type="number" placeholder="مثال: 5400" value={v.instagram_likes ?? ""} onChange={(e) => set("instagram_likes", e.target.value ? Number(e.target.value) : null)} />
+            <Input label="إجمالي المشاركات (إنستاجرام)" type="number" placeholder="مثال: 1750" value={v.instagram_shares ?? ""} onChange={(e) => set("instagram_shares", e.target.value ? Number(e.target.value) : null)} />
           </div>
 
           <label className="flex items-center gap-3 p-3 rounded-lg bg-background/40 border border-border cursor-pointer">
@@ -533,7 +553,11 @@ function EpisodeEditor({
               if (!v.title?.trim()) { toast.error("العنوان مطلوب"); return; }
               if (!v.slug?.trim()) { toast.error("المعرّف (slug) مطلوب"); return; }
               if (!/^[a-z0-9\u0600-\u06ff-]+$/.test(v.slug)) { toast.error("المعرّف يحتوي على أحرف غير مسموح بها"); return; }
-              onSave(v);
+              const code = reelCode(reel);
+              if (reel.trim() && !code) { toast.error("رابط الريل غير صحيح"); return; }
+              const picked = comments.split("\n").map((c) => c.trim()).filter(Boolean);
+              if (picked.length > 3) { toast.error("حتى 3 تعليقات فقط"); return; }
+              onSave({ ...v, instagram_code: code, audience_comments: picked.length ? picked : null });
             }}
             disabled={saving}
             className="px-6 py-2.5 rounded-full bg-gradient-warm text-primary-foreground text-sm font-bold shadow-glow disabled:opacity-60"

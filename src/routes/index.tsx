@@ -7,6 +7,7 @@ import { PublicEpisodeCard, type PublicEpisode } from "@/components/site/PublicE
 import { LivingNoon } from "@/components/site/Brand";
 import { NextEpisodeCard } from "@/components/site/NextEpisodeCard";
 import { useNextEpisode } from "@/lib/next-episode";
+import { formatCount } from "@/lib/format-count";
 import { Skeleton, EpisodeCardSkeleton } from "@/components/ui/skeleton";
 import { ErrorState } from "@/components/ui/error-state";
 import { useSiteSettings } from "@/lib/site-settings";
@@ -158,12 +159,6 @@ function Index() {
       return data.reduce((acc, ep) => acc + (ep.instagram_views || 0), 0);
     },
   });
-
-  const formatCount = (num: number) => {
-    if (num >= 1000000) return (num / 1000000).toFixed(1).replace(/\.0$/, "") + "M";
-    if (num >= 1000) return (num / 1000).toFixed(1).replace(/\.0$/, "") + "K";
-    return num.toString();
-  };
 
   return (
     <>

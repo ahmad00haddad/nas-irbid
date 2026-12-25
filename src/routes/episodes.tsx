@@ -5,10 +5,11 @@ import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "framer-m
 
 import { supabase } from "@/integrations/supabase/client";
 import { RotateCcw, X, Play, Heart, Eye, Clock } from "lucide-react";
-import { SearchIcon } from "@/components/site/icons";
+import { SearchIcon, ShareIcon } from "@/components/site/icons";
 import { PublicEpisodeCard, type PublicEpisode } from "@/components/site/PublicEpisodeCard";
 import { NextEpisodeCard } from "@/components/site/NextEpisodeCard";
 import { useNextEpisode } from "@/lib/next-episode";
+import { formatCount } from "@/lib/format-count";
 import { Skeleton, EpisodeGridSkeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import { FadeIn } from "@/components/ui/fade-in";
@@ -168,14 +169,9 @@ function EpisodesPage() {
     });
   }, [episodes, deferredQuery, sort]);
 
-  const formatCount = (num: number) => {
-    if (num >= 1000000) return (num / 1000000).toFixed(1).replace(/\.0$/, "") + "M";
-    if (num >= 1000) return (num / 1000).toFixed(1).replace(/\.0$/, "") + "K";
-    return num.toString();
-  };
-
   const totalViews = useMemo(() => episodes.reduce((acc, ep) => acc + (ep.instagram_views || 0), 0), [episodes]);
   const totalLikes = useMemo(() => episodes.reduce((acc, ep) => acc + (ep.instagram_likes || 0), 0), [episodes]);
+  const totalShares = useMemo(() => episodes.reduce((acc, ep) => acc + (ep.instagram_shares || 0), 0), [episodes]);
 
   useEffect(() => {
     setVisibleCount(6);
@@ -199,7 +195,7 @@ function EpisodesPage() {
           أرشيف <span className="text-gradient-gold">الحلقات</span>
         </h1>
         {(totalViews > 0 || totalLikes > 0) && (
-          <div className="flex items-center gap-4 mb-6">
+          <div className="flex flex-wrap items-center gap-3 mb-6">
             {totalViews > 0 && (
               <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary/10 text-primary border border-primary/20">
                 <Play size={13} className="fill-current" />
@@ -212,6 +208,13 @@ function EpisodesPage() {
                 <Heart size={13} className="fill-current" />
                 <span className="text-sm font-bold tracking-wide" dir="ltr">{formatCount(totalLikes)}</span>
                 <span className="text-xs font-semibold ms-1">إعجاب</span>
+              </div>
+            )}
+            {totalShares > 0 && (
+              <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-forest/10 text-forest border border-forest/20">
+                <ShareIcon size={15} />
+                <span className="text-sm font-bold tracking-wide" dir="ltr">{formatCount(totalShares)}</span>
+                <span className="text-xs font-semibold ms-1">مشاركة</span>
               </div>
             )}
           </div>

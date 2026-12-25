@@ -4,6 +4,7 @@ import { DateIcon, PlaceIcon } from "@/components/site/icons";
 import { motion } from "framer-motion";
 import { elastic } from "@/lib/motion";
 import { coverSrcSet } from "@/lib/covers";
+import { formatCount } from "@/lib/format-count";
 import { BlurImage } from "@/components/ui/blur-image";
 
 const MotionLink = motion.create(Link);
@@ -22,13 +23,9 @@ export type PublicEpisode = {
   published_at: string | null;
   instagram_views?: number | null;
   instagram_likes?: number | null;
+  instagram_shares?: number | null;
+  audience_comments?: string[] | null;
 };
-
-function formatCount(num: number): string {
-  if (num >= 1000000) return (num / 1000000).toFixed(1).replace(/\.0$/, "") + "M";
-  if (num >= 1000) return (num / 1000).toFixed(1).replace(/\.0$/, "") + "K";
-  return num.toString();
-}
 
 export function PublicEpisodeCard({ episode, asPreview = false }: { episode: PublicEpisode; asPreview?: boolean }) {
   const image = episode.cover_image_url ?? (episode.youtube_id ? `https://img.youtube.com/vi/${episode.youtube_id}/hqdefault.jpg` : null);
