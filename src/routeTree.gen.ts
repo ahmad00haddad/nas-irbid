@@ -29,7 +29,6 @@ import { Route as AdminMessagesRouteImport } from './routes/admin.messages'
 import { Route as AdminQuestionsRouteImport } from './routes/admin.questions'
 import { Route as AdminSettingsRouteImport } from './routes/admin.settings'
 import { Route as AdminSuggestionsRouteImport } from './routes/admin.suggestions'
-import { Route as ApiInstagramSyncRouteImport } from './routes/api.instagram-sync'
 import { Route as ApiPushRouteImport } from './routes/api.push'
 import { Route as EpisodesSlugRouteImport } from './routes/episodes_.$slug'
 
@@ -133,11 +132,6 @@ const AdminSuggestionsRoute = AdminSuggestionsRouteImport.update({
   path: '/suggestions',
   getParentRoute: () => AdminRoute,
 } as any)
-const ApiInstagramSyncRoute = ApiInstagramSyncRouteImport.update({
-  id: '/api/instagram-sync',
-  path: '/api/instagram-sync',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ApiPushRoute = ApiPushRouteImport.update({
   id: '/api/push',
   path: '/api/push',
@@ -169,7 +163,6 @@ export interface FileRoutesByFullPath {
   '/admin/questions': typeof AdminQuestionsRoute
   '/admin/settings': typeof AdminSettingsRoute
   '/admin/suggestions': typeof AdminSuggestionsRoute
-  '/api/instagram-sync': typeof ApiInstagramSyncRoute
   '/api/push': typeof ApiPushRoute
   '/episodes/$slug': typeof EpisodesSlugRoute
   '/admin/': typeof AdminIndexRoute
@@ -193,7 +186,6 @@ export interface FileRoutesByTo {
   '/admin/questions': typeof AdminQuestionsRoute
   '/admin/settings': typeof AdminSettingsRoute
   '/admin/suggestions': typeof AdminSuggestionsRoute
-  '/api/instagram-sync': typeof ApiInstagramSyncRoute
   '/api/push': typeof ApiPushRoute
   '/episodes/$slug': typeof EpisodesSlugRoute
   '/admin': typeof AdminIndexRoute
@@ -219,7 +211,6 @@ export interface FileRoutesById {
   '/admin/questions': typeof AdminQuestionsRoute
   '/admin/settings': typeof AdminSettingsRoute
   '/admin/suggestions': typeof AdminSuggestionsRoute
-  '/api/instagram-sync': typeof ApiInstagramSyncRoute
   '/api/push': typeof ApiPushRoute
   '/episodes_/$slug': typeof EpisodesSlugRoute
   '/admin/': typeof AdminIndexRoute
@@ -246,7 +237,6 @@ export interface FileRouteTypes {
     | '/admin/questions'
     | '/admin/settings'
     | '/admin/suggestions'
-    | '/api/instagram-sync'
     | '/api/push'
     | '/episodes/$slug'
     | '/admin/'
@@ -270,7 +260,6 @@ export interface FileRouteTypes {
     | '/admin/questions'
     | '/admin/settings'
     | '/admin/suggestions'
-    | '/api/instagram-sync'
     | '/api/push'
     | '/episodes/$slug'
     | '/admin'
@@ -295,7 +284,6 @@ export interface FileRouteTypes {
     | '/admin/questions'
     | '/admin/settings'
     | '/admin/suggestions'
-    | '/api/instagram-sync'
     | '/api/push'
     | '/episodes_/$slug'
     | '/admin/'
@@ -315,7 +303,6 @@ export interface RootRouteChildren {
   PartnersRoute: typeof PartnersRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SuggestRoute: typeof SuggestRoute
-  ApiInstagramSyncRoute: typeof ApiInstagramSyncRoute
   ApiPushRoute: typeof ApiPushRoute
   EpisodesSlugRoute: typeof EpisodesSlugRoute
 }
@@ -462,13 +449,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminSuggestionsRouteImport
       parentRoute: typeof AdminRoute
     }
-    '/api/instagram-sync': {
-      id: '/api/instagram-sync'
-      path: '/api/instagram-sync'
-      fullPath: '/api/instagram-sync'
-      preLoaderRoute: typeof ApiInstagramSyncRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/api/push': {
       id: '/api/push'
       path: '/api/push'
@@ -522,7 +502,6 @@ const rootRouteChildren: RootRouteChildren = {
   PartnersRoute: PartnersRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SuggestRoute: SuggestRoute,
-  ApiInstagramSyncRoute: ApiInstagramSyncRoute,
   ApiPushRoute: ApiPushRoute,
   EpisodesSlugRoute: EpisodesSlugRoute,
 }

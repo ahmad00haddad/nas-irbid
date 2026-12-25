@@ -5,8 +5,7 @@ import { useAuth } from "@/lib/auth";
 import { useState } from "react";
 import { createPortal } from "react-dom";
 import { toast } from "sonner";
-import { InstagramSync } from "@/components/admin/InstagramSync";
-import { reelCode } from "@/lib/instagram-stats";
+import { reelCode } from "@/lib/reel-code";
 import { NextEpisodeCard } from "@/components/site/NextEpisodeCard";
 import { saveNextEpisode, useNextEpisode, type NextEpisode } from "@/lib/next-episode";
 import { Plus, Trash2, Pencil, X, Eye, EyeOff, AlertTriangle, Link, MapPin, CalendarClock } from "lucide-react";
@@ -227,8 +226,6 @@ function AdminEpisodes() {
           <Plus size={16} /> حلقة جديدة
         </button>
       </div>
-
-      <InstagramSync />
 
       {isLoading ? (
         <p className="text-muted-foreground text-sm">جاري التحميل…</p>
@@ -532,7 +529,7 @@ function EpisodeEditor({
           />
 
           <Input label="رابط الريل على إنستغرام" dir="ltr" placeholder="https://www.instagram.com/reel/..." value={reel} onChange={(e) => setReel(e.target.value)} />
-          <p className="text-[11px] text-muted-foreground -mt-3">يكفي الرابط: الأرقام التالية تتحدّث منه كل يوم بعد ربط Meta.</p>
+          <p className="text-[11px] text-muted-foreground -mt-3">الأرقام التالية تتحدّث من هذا الرابط مرة كل شهر.</p>
 
           <div className="grid sm:grid-cols-3 gap-4">
             <Input label="إجمالي المشاهدات (إنستاجرام)" type="number" placeholder="مثال: 120500" value={v.instagram_views ?? ""} onChange={(e) => set("instagram_views", e.target.value ? Number(e.target.value) : null)} />
