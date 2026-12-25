@@ -13,7 +13,6 @@ type Media = {
   shares_count?: number;
 };
 type Page<T> = { data?: T[]; paging?: { next?: string; cursors?: { after?: string } } };
-type Account = { instagram_business_account?: { id: string; username?: string } };
 
 export function reelCode(link: string | undefined | null): string | null {
   return (
@@ -39,29 +38,25 @@ async function graph<T>(path: string, token: string): Promise<T> {
 
 export async function fetchReelStats(
   token: string,
-  username: string,
+  accountId: string,
   codes: string[],
 ): Promise<ReelStats[]> {
   const missing = new Set(codes);
   const found: ReelStats[] = [];
   if (!missing.size) return found;
 
-  const pages = await graph<Page<Account>>(
-    "me/accounts?fields=instagram_business_account{id,username}&limit=100",
-    token,
-  );
-  const account = pages.data
-    ?.map((p) => p.instagram_business_account)
-    .find((a) => a?.username?.toLowerCase() === username.toLowerCase());
-  if (!account) throw new Error(`No Facebook Page linked to @${username} for this token`);
-
   for (const edge of ["collaborative_media", "media"]) {
     let after = "";
     for (let i = 0; i < MAX_PAGES && missing.size; i++) {
       const page = await graph<Page<Media>>(
-        `${account.id}/${edge}?fields=${FIELDS}&limit=50${after && `&after=${encodeURIComponent(after)}`}`,
+        `${accountId}/${edge}?fields=${FIELDS}&limit=50${after && `&after=${encodeURIComponent(after)}`}`,
         token,
-      );
+      ).catch((e) => {
+        // ما وصل من الأرقام يُحفظ حتى لو تعطلت صفحة لاحقة
+        if (!found.length) throw e;
+        console.error("[instagram] partial", e);
+        return {} as Page<Media>;
+      });
       for (const m of page.data ?? []) {
         const code = reelCode(m.permalink);
         if (!code || !missing.delete(code)) continue;

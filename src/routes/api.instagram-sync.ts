@@ -3,7 +3,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import { fetchReelStats, type ReelStats } from "@/lib/instagram-stats";
 
-const INSTAGRAM_USERNAME = "ahmad00haddad";
+// @ahmad00haddad: الحساب المتعاون في كل حلقات البرنامج
+const INSTAGRAM_ACCOUNT_ID = "17841400858427716";
 
 /**
  * تناديه قاعدة البيانات مرة كل يوم برقم تشغيل عشوائي يُستخدم مرة واحدة.
@@ -34,7 +35,7 @@ export const Route = createFileRoute("/api/instagram-sync")({
           problem = "not_connected";
         } else {
           try {
-            rows = await fetchReelStats(token, INSTAGRAM_USERNAME, codes as string[]);
+            rows = await fetchReelStats(token, INSTAGRAM_ACCOUNT_ID, codes as string[]);
             if (rows.length < codes.length)
               problem = `missing ${codes.length - rows.length} of ${codes.length} reels`;
           } catch (e) {
