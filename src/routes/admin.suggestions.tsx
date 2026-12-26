@@ -3,6 +3,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
 import { useState } from "react";
+import { createPortal } from "react-dom";
 import { toast } from "sonner";
 import { Check, X, MapPin, Phone, Trash2, AlertTriangle } from "lucide-react";
 
@@ -13,7 +14,8 @@ export const Route = createFileRoute("/admin/suggestions")({
 function ConfirmDialog({ title, description, onConfirm, onCancel }: {
   title: string; description: string; onConfirm: () => void; onCancel: () => void;
 }) {
-  return (
+  // Portal: an animated ancestor in the admin layout would otherwise trap "fixed" inside the long page.
+  return createPortal(
     <div className="fixed inset-0 z-[60] bg-background/80 backdrop-blur-sm flex items-center justify-center p-4">
       <div className="bg-card border border-destructive/40 rounded-2xl w-full max-w-sm shadow-deep p-6">
         <div className="flex items-center gap-3 mb-3">
@@ -26,7 +28,8 @@ function ConfirmDialog({ title, description, onConfirm, onCancel }: {
           <button onClick={onConfirm} className="px-4 py-2 rounded-full bg-destructive text-destructive-foreground text-sm font-bold">تأكيد الحذف</button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 
