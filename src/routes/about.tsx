@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Coffee, Megaphone, Camera, Mic2, Palette, MessageCircle, Lightbulb, GraduationCap, Landmark, Sparkles, ArrowLeft, Quote, Check, Scale, Clock } from "lucide-react";
-import { AboutIcon, ContactIcon, GuestIcon, PartnersIcon, PlaceIcon, ShareIcon, SupportIcon } from "@/components/site/icons";
+import { ContactIcon, GuestIcon, PartnersIcon, PlaceIcon, ShareIcon, SupportIcon } from "@/components/site/icons";
 import { useSiteSettings } from "@/lib/site-settings";
 import { motion, animate, useScroll, useSpring, useTransform, AnimatePresence } from "framer-motion";
 import { type ComponentType, useEffect, useState, useRef } from "react";
@@ -456,18 +456,7 @@ function AboutPage() {
             id="transparency"
             eyebrow="5 · الشفافية"
             title="كيف يُنفق الدعم؟"
-            description={
-              <>
-                ننشر تقريراً دورياً يبيّن أوجه صرف الدعم الذي يصل إلى البرنامج.{" "}
-                <span className="group/fact relative inline-block align-middle outline-none" tabIndex={0} role="note">
-                  <AboutIcon size={17} className="text-primary translate-y-[2px]" />
-                  <span className="absolute bottom-full left-0 sm:left-auto sm:right-0 mb-2 w-[260px] p-3 bg-card border border-border/50 text-foreground text-xs rounded-xl opacity-0 group-hover/fact:opacity-100 group-focus/fact:opacity-100 transition-all pointer-events-none z-50 text-right shadow-lg">
-                    <strong className="font-bold text-primary block mb-1">وقت الإنتاج</strong>
-                    يتطلّب إنتاج الحلقة الواحدة أكثر من 40 ساعة عمل، تتوزّع على البحث الميداني والتصوير والمونتاج.
-                  </span>
-                </span>
-              </>
-            }
+            description="يتطلّب إنتاج الحلقة الواحدة أكثر من 40 ساعة عمل، تتوزّع على البحث الميداني والتصوير والمونتاج."
           />
 
           <div className="mt-12">
