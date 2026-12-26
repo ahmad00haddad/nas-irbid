@@ -1,15 +1,39 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/lib/auth";
+import { useState } from "react";
 import { toast } from "sonner";
-import { Check, X, Archive, MapPin, Phone } from "lucide-react";
+import { Check, X, MapPin, Phone, Trash2, AlertTriangle } from "lucide-react";
 
 export const Route = createFileRoute("/admin/suggestions")({
   component: AdminSuggestions,
 });
 
+function ConfirmDialog({ title, description, onConfirm, onCancel }: {
+  title: string; description: string; onConfirm: () => void; onCancel: () => void;
+}) {
+  return (
+    <div className="fixed inset-0 z-[60] bg-background/80 backdrop-blur-sm flex items-center justify-center p-4">
+      <div className="bg-card border border-destructive/40 rounded-2xl w-full max-w-sm shadow-deep p-6">
+        <div className="flex items-center gap-3 mb-3">
+          <AlertTriangle size={20} className="text-destructive shrink-0" />
+          <h3 className="font-display text-lg text-foreground">{title}</h3>
+        </div>
+        <p className="text-sm text-muted-foreground mb-6">{description}</p>
+        <div className="flex justify-end gap-2">
+          <button onClick={onCancel} className="px-4 py-2 rounded-full border border-border text-sm">إلغاء</button>
+          <button onClick={onConfirm} className="px-4 py-2 rounded-full bg-destructive text-destructive-foreground text-sm font-bold">تأكيد الحذف</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function AdminSuggestions() {
   const qc = useQueryClient();
+  const { isAdmin } = useAuth();
+  const [confirmDelete, setConfirmDelete] = useState<any>(null);
   const { data = [], isLoading } = useQuery({
     queryKey: ["admin-suggestions"],
     queryFn: async () => {
@@ -30,6 +54,23 @@ function AdminSuggestions() {
       qc.invalidateQueries({ queryKey: ["admin-counts"] });
       toast.success("تم التحديث");
     },
+  });
+
+  const remove = useMutation({
+    mutationFn: async (id: string) => {
+      // RLS hides rows from non-admins without an error, so check that a row really went.
+      const { data, error } = await supabase
+        .from("guest_suggestions").delete().eq("id", id).select("id");
+      if (error) throw error;
+      if (!data.length) throw new Error("no row deleted");
+    },
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["admin-suggestions"] });
+      qc.invalidateQueries({ queryKey: ["admin-counts"] });
+      setConfirmDelete(null);
+      toast.success("تم الحذف");
+    },
+    onError: () => toast.error("تعذّر حذف الاقتراح"),
   });
 
   const statuses: Record<string, { label: string; color: string }> = {
@@ -95,11 +136,28 @@ function AdminSuggestions() {
                       {st === "rejected" && <><X size={11} className="inline ms-1" /> غير مناسب</>}
                     </button>
                   ))}
+                  {isAdmin && (
+                    <button
+                      onClick={() => setConfirmDelete(s)}
+                      className="px-3 py-1.5 rounded-full border border-border text-xs text-muted-foreground hover:border-destructive/60 hover:text-destructive ms-auto"
+                    >
+                      <Trash2 size={11} className="inline ms-1" /> حذف
+                    </button>
+                  )}
                 </div>
               </div>
             );
           })}
         </div>
+      )}
+
+      {confirmDelete && (
+        <ConfirmDialog
+          title="حذف الاقتراح"
+          description={`هل أنت متأكد من حذف اقتراح «${confirmDelete.candidate_name}»؟ لا يمكن التراجع عن هذا الإجراء.`}
+          onConfirm={() => { if (!remove.isPending) remove.mutate(confirmDelete.id); }}
+          onCancel={() => setConfirmDelete(null)}
+        />
       )}
     </div>
   );
