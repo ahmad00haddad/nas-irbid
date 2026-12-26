@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState, ReactNode } from "react";
+import { createContext, useContext, useEffect, useRef, useState, ReactNode } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import type { Session, User } from "@supabase/supabase-js";
 
@@ -29,6 +29,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   // Two-phase loading: session + roles must both resolve before loading=false
   const [sessionLoading, setSessionLoading] = useState(true);
   const [rolesLoading, setRolesLoading] = useState(false);
+  // صاحب الأدوار المحمّلة: تجديد الجلسة لنفس الحساب لا يعيد شاشة التحميل
+  const rolesFor = useRef<string | null>(null);
 
   useEffect(() => {
     // Initial session fetch — blocks loading until roles are also fetched
@@ -39,6 +41,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setRolesLoading(true);
         const r = await fetchRoles(s.user.id);
         setRoles(r);
+        rolesFor.current = s.user.id;
         setRolesLoading(false);
       }
       setSessionLoading(false);
@@ -49,13 +52,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setSession(s);
       setUser(s?.user ?? null);
       if (s?.user) {
-        setRolesLoading(true);
+        if (rolesFor.current !== s.user.id) setRolesLoading(true);
         fetchRoles(s.user.id).then((r) => {
           setRoles(r);
+          rolesFor.current = s.user.id;
           setRolesLoading(false);
         });
       } else {
         setRoles([]);
+        rolesFor.current = null;
         setRolesLoading(false);
       }
     });

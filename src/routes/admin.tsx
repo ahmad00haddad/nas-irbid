@@ -1,4 +1,4 @@
-import { createFileRoute, Outlet, Link, redirect } from "@tanstack/react-router";
+import { createFileRoute, Outlet, Link, redirect, useLocation } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useAuth } from "@/lib/auth";
 import { supabase } from "@/integrations/supabase/client";
@@ -54,6 +54,8 @@ function useAdminCounts() {
 
 function AdminLayout() {
   const { user, loading, isEditor, isAdmin, signOut } = useAuth();
+  const { user: serverUser } = Route.useRouteContext();
+  const { pathname } = useLocation();
   const { data: counts } = useAdminCounts();
 
   if (loading) return <div className="container mx-auto px-6 py-20 text-center text-muted-foreground">جاري التحميل…</div>;
@@ -79,7 +81,7 @@ function AdminLayout() {
 
   return (
     <div className="container mx-auto px-6 py-10">
-      <AdminTour />
+      <AdminTour user={serverUser} autoStart={pathname.replace(/\/$/, "") === "/admin"} />
       <AdminCommandPalette isAdmin={isAdmin} />
 
       <div className="flex flex-col lg:flex-row gap-8">
