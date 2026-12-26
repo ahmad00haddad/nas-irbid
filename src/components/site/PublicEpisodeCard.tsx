@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { elastic } from "@/lib/motion";
 import { coverSrcSet } from "@/lib/covers";
 import { formatCount } from "@/lib/format-count";
+import { episodeSubtitles } from "@/lib/episode-subtitles";
 import { BlurImage } from "@/components/ui/blur-image";
 
 const MotionLink = motion.create(Link);
@@ -94,6 +95,7 @@ export function PublicEpisodeCard({ episode, asPreview = false }: { episode: Pub
       </div>
       <div className="p-5">
         <h2 className="font-display text-xl leading-tight text-foreground transition-colors group-hover:text-primary">{episode.title}</h2>
+        {episodeSubtitles[episode.slug] && <p className="mt-1.5 text-sm font-bold text-primary">{episodeSubtitles[episode.slug]}</p>}
         {episode.short_description && <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted-foreground">{episode.short_description}</p>}
         <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-border/50 pt-4 text-xs text-muted-foreground">
           {episode.character_name && <span className="font-bold text-foreground">{episode.character_name}</span>}

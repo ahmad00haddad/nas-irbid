@@ -8,6 +8,7 @@ import { LivingNoon } from "@/components/site/Brand";
 import { NextEpisodeCard } from "@/components/site/NextEpisodeCard";
 import { useNextEpisode } from "@/lib/next-episode";
 import { formatCount } from "@/lib/format-count";
+import { episodeSubtitles } from "@/lib/episode-subtitles";
 import { Skeleton, EpisodeCardSkeleton } from "@/components/ui/skeleton";
 import { ErrorState } from "@/components/ui/error-state";
 import { useSiteSettings } from "@/lib/site-settings";
@@ -330,6 +331,7 @@ function Index() {
                   <div className="flex flex-col justify-center p-7 md:p-10">
                     <span className="text-xs font-bold tracking-widest text-primary">{episodes[0].episode_number ? `الحلقة ${episodes[0].episode_number}` : "أحدث حلقة"}</span>
                     <h3 className="mt-3 font-display text-3xl leading-tight text-foreground md:text-4xl">{episodes[0].title}</h3>
+                    {episodeSubtitles[episodes[0].slug] && <p className="mt-2 text-lg font-bold text-primary">{episodeSubtitles[episodes[0].slug]}</p>}
                     {episodes[0].short_description && <p className="mt-4 line-clamp-4 leading-relaxed text-muted-foreground">{episodes[0].short_description}</p>}
                     <div className="mt-6 flex flex-wrap gap-4 text-sm text-muted-foreground">
                       {episodes[0].character_name && <strong className="text-foreground">{episodes[0].character_name}</strong>}

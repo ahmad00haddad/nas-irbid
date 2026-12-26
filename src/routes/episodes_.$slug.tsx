@@ -17,6 +17,7 @@ import { ErrorState } from "@/components/ui/error-state";
 import { InstallCard } from "@/components/site/Install";
 import { findTopic } from "@/lib/seo-topics";
 import { guestQuotes } from "@/lib/guest-quotes";
+import { episodeSubtitles } from "@/lib/episode-subtitles";
 import { videoMeta, isoDuration } from "@/lib/video-meta";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
@@ -161,6 +162,7 @@ function EpisodeDetail() {
           >
             {ep.title}
           </TextReveal>
+          {episodeSubtitles[ep.slug] && <FadeIn lead delay={0.3}><p className="-mt-2 mb-5 font-display text-xl text-primary md:text-2xl">{episodeSubtitles[ep.slug]}</p></FadeIn>}
           {ep.short_description && <FadeIn lead delay={0.4}><p className="text-lg text-muted-foreground leading-relaxed">{ep.short_description}</p></FadeIn>}
           <div className="flex flex-wrap gap-4 mt-6 text-sm text-muted-foreground">
             {ep.character_name && <span className="inline-flex items-center gap-1.5"><GuestIcon size={16} /> {ep.character_name}</span>}
