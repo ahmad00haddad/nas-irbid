@@ -3,9 +3,9 @@ import { supabase } from "@/integrations/supabase/client";
 import { MobileFold, useFoldGroup } from "@/components/ui/mobile-fold";
 import { PLAYLIST_URL, SITE_URL, episodeSlugs, faq, siteKeywords, themes, topicEpisodes } from "@/lib/seo-topics";
 
-const TITLE = "ذاكرة إربد · مهن وأماكن وحكايات أهلها | ناس إربد";
+const TITLE = "ذاكرة إربد · مهن وأماكن وحكايات أهلها · ناس إربد";
 const DESC =
-  "دليل لذاكرة إربد القديمة من حلقات ناس إربد: مخبز حارة البارحة، العطارة في شارع الهاشمي، مقهى الكمال، سينما الزهراء، ديوان التل، الدحنون والتمر الهندي وحكايات الناس.";
+  "دليل إلى ذاكرة إربد القديمة من حلقات ناس إربد: مخبز حارة البارحة، العطارة في شارع الهاشمي، مقهى الكمال، سينما الزهراء، ديوان التل، الدحنون والتمر الهندي وحكايات الناس.";
 
 /** الحلقات التي لها صفحة تظهر هنا فقط بعد نشرها، حتى لا يفتح الرابط على ٤٠٤ */
 async function fetchVisibleTopicIds() {
@@ -73,8 +73,8 @@ function IrbidMemoryPage() {
           ذاكرة إربد: مهن وأماكن وحكايات أهلها
         </h1>
         <p className="mx-auto mt-5 max-w-2xl leading-loose text-muted-foreground">
-          ناس إربد برنامج وثائقي يوثّق المدينة بصوت أهلها: من مخبز في حارة البارحة، إلى عطّار في شارع الهاشمي،
-          ومقهى الكمال، وسينما الزهراء، وديوان عشائري، ومحل تراث. هنا خلاصة ما قيل في حلقاتنا.
+          في هذا الدليل نجمع ما يرويه ضيوف «ناس إربد» عن مهن المدينة وأماكنها وأهلها: من مخبز في حارة البارحة
+          وعطّار في شارع الهاشمي، إلى مقهى الكمال وسينما الزهراء وديوان التل. لكلّ حكاية خلاصتها.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <Link to="/episodes" className="rounded-full bg-gradient-warm px-7 py-3 font-bold text-primary-foreground shadow-glow">
@@ -114,7 +114,7 @@ function IrbidMemoryPage() {
                       params={{ slug: episodeSlugs[e.youtubeId] }}
                       className="mt-4 inline-block font-bold text-primary hover:underline"
                     >
-                      صفحة الحلقة
+                      انتقل إلى الحلقة
                     </Link>
                   ) : (
                     <a
@@ -123,7 +123,7 @@ function IrbidMemoryPage() {
                       rel="noreferrer"
                       className="mt-4 inline-block font-bold text-primary hover:underline"
                     >
-                      شاهد الحلقة على يوتيوب
+                      شاهد على يوتيوب
                     </a>
                   )}
                   </MobileFold>
@@ -152,9 +152,9 @@ function IrbidMemoryPage() {
       </section>
 
       <p className="text-center text-muted-foreground">
-        كل الحلقات على{" "}
+        جميع الحلقات في{" "}
         <a href={PLAYLIST_URL} target="_blank" rel="noreferrer" className="font-bold text-primary hover:underline">
-          قائمة تشغيل ناس إربد في يوتيوب
+          قائمة «ناس إربد» على يوتيوب
         </a>
         .
       </p>

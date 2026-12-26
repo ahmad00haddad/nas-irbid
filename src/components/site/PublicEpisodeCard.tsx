@@ -82,7 +82,7 @@ export function PublicEpisodeCard({ episode, asPreview = false }: { episode: Pub
         {episode.instagram_views && episode.instagram_views > 0 ? (
           <div className="absolute bottom-4 left-4 z-10 flex items-center gap-1.5 text-[11px] font-bold text-white drop-shadow-md">
             <Play size={10} fill="currentColor" className="opacity-90" />
-            <span dir="ltr">{formatCount(episode.instagram_views)}</span>
+            <span>{formatCount(episode.instagram_views)}</span>
           </div>
         ) : null}
 

@@ -15,7 +15,7 @@ import { trackSiteEvent } from "@/components/site/AnalyticsTracker";
 const contactSchema = z.object({
   name: z.string().trim().min(2, "اسمك قصير جداً").max(100),
   phone: z.string().trim().max(30).regex(/^[0-9\+\-\s\(\)]*$/, "الرجاء إدخال أرقام فقط").optional().or(z.literal("")),
-  subject: z.string().trim().min(3, "الموضوع قصير جداً").max(200),
+  subject: z.string().trim().min(3, "العنوان قصير جداً").max(200),
   message: z.string().trim().min(10, "الرسالة قصيرة جداً").max(2000),
   message_type: z.enum(["general", "support", "partnership", "media"]),
 });
@@ -24,7 +24,7 @@ const messageTypes = [
   { value: "general", label: "استفسار عام" },
   { value: "support", label: "دعم البرنامج" },
   { value: "partnership", label: "شراكة أو تعاون" },
-  { value: "media", label: "إعلام وصحافة" },
+  { value: "media", label: "الصحافة والإعلام" },
 ] as const;
 
 export const Route = createFileRoute("/contact")({
@@ -32,7 +32,7 @@ export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
       { title: "تواصل معنا · ناس إربد" },
-      { name: "description", content: "راسل فريق ناس إربد لأي استفسار أو تعاون أو دعم." },
+      { name: "description", content: "للتواصل مع فريق «ناس إربد» بشأن الحلقات أو التعاون أو دعم البرنامج." },
       { property: "og:title", content: "تواصل معنا · ناس إربد" },
       { property: "og:url", content: "https://nas-irbid.com/contact" },
     ],
@@ -74,7 +74,7 @@ function ContactPage() {
 
     const lastSubmit = localStorage.getItem("lastContactSubmit");
     if (lastSubmit && Date.now() - parseInt(lastSubmit) < 60000) {
-      toast.error("يرجى الانتظار", { description: "عفواً، انتظر دقيقة قبل إرسال رسالة أخرى." });
+      toast.error("يرجى الانتظار", { description: "يمكنك إرسال رسالة أخرى بعد دقيقة." });
       return;
     }
 
@@ -109,8 +109,8 @@ function ContactPage() {
             تواصل <span className="text-gradient-gold">معنا</span>
           </h1>
           <p className="text-lg text-muted-foreground leading-relaxed">
-            سواء كان عندك سؤال، فكرة تعاون، أو بس بدك تقول «شكراً» —
-            رسالتك توصل مباشرة للفريق.
+            تصل رسالتك مباشرة إلى فريق «ناس إربد».
+            يسعدنا أن نقرأ سؤالك أو اقتراحك، أو كلمة تودّ أن تقولها.
           </p>
           <a
             href={`mailto:${email}`}
@@ -133,15 +133,15 @@ function ContactPage() {
               <div className="inline-flex w-20 h-20 rounded-full bg-primary/10 border-2 border-primary/30 items-center justify-center mb-6">
                 <CheckCircle2 size={40} className="text-primary" />
               </div>
-              <h2 className="font-display text-4xl text-foreground mb-4">وصلتنا رسالتك!</h2>
+              <h2 className="font-display text-4xl text-foreground mb-4">وصلتنا رسالتك</h2>
               <p className="text-muted-foreground leading-relaxed mb-8">
-                شكراً لتواصلك مع فريق «ناس إربد». رح نرد عليك في أقرب وقت ممكن.
+                شكراً لتواصلك مع فريق «ناس إربد». سنردّ عليك في أقرب وقت ممكن.
               </p>
               <button
                 onClick={() => setSubmitted(false)}
                 className="inline-flex items-center gap-2 px-7 py-3 rounded-full border-2 border-primary/40 text-foreground font-bold hover:bg-primary/10 transition"
               >
-                إرسال رسالة ثانية
+                أرسل رسالة أخرى
               </button>
             </motion.div>
           ) : (
@@ -155,7 +155,7 @@ function ContactPage() {
               <fieldset disabled={submitting} className="space-y-6 disabled:opacity-70 transition-opacity">
               {/* Message type */}
               <div>
-                <span className="block text-sm font-semibold text-foreground mb-3">نوع رسالتك</span>
+                <span className="block text-sm font-semibold text-foreground mb-3">موضوع التواصل</span>
                 <div className="flex flex-wrap gap-2" role="group">
                   {messageTypes.map((t) => (
                     <button
@@ -176,10 +176,10 @@ function ContactPage() {
 
               <div className="grid md:grid-cols-2 gap-5">
                 <Field label="اسمك *" name="name" placeholder="أبو علي" error={errors.name} required />
-                <Field label="رقم الواتساب (اختياري)" name="phone" placeholder="07XXXXXXXX" error={errors.phone} type="tel" />
+                <Field label="رقمك على واتساب (اختياري)" name="phone" placeholder="07XXXXXXXX" error={errors.phone} type="tel" />
               </div>
 
-              <Field label="موضوع الرسالة *" name="subject" placeholder="شو موضوع تواصلك؟" error={errors.subject} required />
+              <Field label="عنوان الرسالة *" name="subject" placeholder="مثال: اقتراح تعاون" error={errors.subject} required />
 
               <TextArea
                 label="رسالتك *"
@@ -202,7 +202,7 @@ function ContactPage() {
                 className="w-full md:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-gradient-warm text-primary-foreground font-bold shadow-glow hover:opacity-90 transition disabled:opacity-60 text-base"
               >
                 {submitting ? (
-                  <><Loader2 size={18} className="animate-spin" /> جاري الإرسال…</>
+                  <><Loader2 size={18} className="animate-spin" /> جارٍ الإرسال…</>
                 ) : (
                   <><Send size={18} /> أرسل رسالتك</>
                 )}

@@ -12,9 +12,9 @@ export const Route = createFileRoute("/map")({
   head: () => ({
     meta: [
       { title: "خريطة الحكايات · ناس إربد" },
-      { name: "description", content: "استكشف إربد وحكايات ناسها من خلال خريطة تفاعلية للمدينة." },
+      { name: "description", content: "تعرّف إلى مواقع حلقات «ناس إربد» وحكايات أهلها على خريطة تفاعلية للمدينة." },
       { property: "og:title", content: "خريطة الحكايات · ناس إربد" },
-      { property: "og:description", content: "استكشف إربد وحكايات ناسها من خلال خريطة تفاعلية للمدينة." },
+      { property: "og:description", content: "تعرّف إلى مواقع حلقات «ناس إربد» وحكايات أهلها على خريطة تفاعلية للمدينة." },
       { property: "og:url", content: "https://nas-irbid.com/map" },
     ],
     links: [{ rel: "canonical", href: "https://nas-irbid.com/map" }],
@@ -69,10 +69,10 @@ function MapPage() {
             </h1>
             <p className="text-muted-foreground mt-1 text-sm md:text-base max-w-md m-0">
               {isLoading
-                ? "جاري تحميل مواقع الحلقات..."
+                ? "جارٍ تحميل مواقع الحلقات…"
                 : episodes.length === 0
                   ? "لا توجد حلقات مضافة بإحداثيات بعد."
-                  : `${episodes.length} حلقة موثّقة على خارطة إربد — اضغط على الدبوس لاستعراض الحلقات`}
+                  : `${episodes.length} حلقة على خريطة إربد. اضغط على الدبوس لتقرأ حكاية المكان.`}
             </p>
           </div>
         </div>
@@ -83,7 +83,7 @@ function MapPage() {
         <div className="absolute inset-0 z-20 flex items-center justify-center bg-background/60 backdrop-blur-sm">
           <div className="flex flex-col items-center gap-3">
             <Loader2 className="animate-spin text-primary w-10 h-10" />
-            <span className="text-sm text-muted-foreground">جاري تحميل الخريطة…</span>
+            <span className="text-sm text-muted-foreground">جارٍ تحميل الخريطة…</span>
           </div>
         </div>
       )}

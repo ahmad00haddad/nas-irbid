@@ -20,7 +20,7 @@ const more = [
   { to: "/ask", label: "اسأل الضيف", icon: AskIcon },
   { to: "/irbid-memory", label: "ذاكرة إربد", icon: MemoryIcon },
   { to: "/about", label: "عن البرنامج", icon: AboutIcon },
-  { to: "/partners", label: "للشركات والرعاة", icon: PartnersIcon },
+  { to: "/partners", label: "الشراكات والرعاية", icon: PartnersIcon },
   { to: "/contact", label: "تواصل معنا", icon: ContactIcon },
 ] as const;
 

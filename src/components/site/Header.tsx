@@ -90,7 +90,7 @@ export function Header() {
           onClick={() => trackSiteEvent("cta_click", "/about#support", { button: "mobile_header_support" })}
           className="elastic-tap inline-flex items-center gap-1.5 rounded-full border border-primary/40 px-4 py-2 text-sm font-bold text-primary md:hidden"
         >
-          <SupportIcon size={17} /> ادعمنا
+          <SupportIcon size={17} /> ادعم البرنامج
         </Link>
       </div>
     </motion.header>

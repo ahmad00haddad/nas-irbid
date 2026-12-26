@@ -182,7 +182,7 @@ function SmartTitle() {
     const handleVisibilityChange = () => {
       if (document.hidden) {
         originalTitle.current = document.title;
-        document.title = "لا تفوت باقي الحكاية! 🎬";
+        document.title = "للحكاية بقيّة · ناس إربد";
       } else {
         document.title = originalTitle.current;
       }

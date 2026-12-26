@@ -10,7 +10,7 @@ import { useSpamGuard, HONEYPOT_INPUT_PROPS } from "@/lib/spam-guard";
 import { trackSiteEvent } from "@/components/site/AnalyticsTracker";
 
 const suggestSchema = z.object({
-  character: z.string().trim().min(2, "اسم الشخصية قصير جداً").max(120),
+  character: z.string().trim().min(2, "الاسم قصير جداً").max(120),
   role: z.string().trim().max(120).optional().or(z.literal("")),
   place: z.string().trim().min(2, "الحي أو المكان مطلوب").max(120),
   age: z.string().trim().max(40).optional().or(z.literal("")),
@@ -24,9 +24,9 @@ export const Route = createFileRoute("/suggest")({
   head: () => ({
     meta: [
       { title: "اقترح حكاية · ناس إربد" },
-      { name: "description", content: "رشّح شخصية، مهنة قديمة، أو حكاية لتظهر في حلقة قادمة من ناس إربد." },
+      { name: "description", content: "اقترح شخصية أو مهنة قديمة أو حكاية من إربد ليتعرّف إليها فريق «ناس إربد»." },
       { property: "og:title", content: "اقترح حكاية · ناس إربد" },
-      { property: "og:description", content: "البرنامج يصنعه أهله. رشّح حدا تعرف يستاهل حلقة." },
+      { property: "og:description", content: "من تحبّ أن نلتقي في إربد؟ اكتب لنا عنه." },
       { property: "og:url", content: "https://nas-irbid.com/suggest" },
     ],
     links: [{ rel: "canonical", href: "https://nas-irbid.com/suggest" }],
@@ -68,7 +68,7 @@ function SuggestPage() {
 
     const lastSubmit = localStorage.getItem("lastSuggestSubmit");
     if (lastSubmit && Date.now() - parseInt(lastSubmit) < 60000) {
-      toast.error("يرجى الانتظار", { description: "عفواً، لا يمكنك إرسال اقتراح آخر بهذه السرعة. جرب بعد دقيقة." });
+      toast.error("يرجى الانتظار", { description: "يمكنك إرسال اقتراح آخر بعد دقيقة." });
       return;
     }
 
@@ -107,8 +107,8 @@ function SuggestPage() {
             اقترح <span className="text-gradient-gold">حكاية</span>
           </h1>
           <p className="text-lg text-muted-foreground leading-relaxed">
-            تعرف حدا من أهل إربد يستاهل حلقة؟ صاحب محل قديم، حكواتي، حرفي،
-            أو ست بيت بحكاية ما حدا سمعها؟ احكيلنا عنه، ورح نتواصل معه.
+            من تحبّ أن نلتقي في إربد؟ قد يكون صاحب دكّان تعرفه منذ طفولتك، أو حرفياً ورث مهنته،
+            أو امرأة تحفظ حكايات الحارة. اكتب لنا عنه، وما الذي لفتك في حكايته.
           </p>
         </header>
 
@@ -124,15 +124,15 @@ function SuggestPage() {
               <div className="inline-flex w-20 h-20 rounded-full bg-primary/10 border-2 border-primary/30 items-center justify-center mb-6">
                 <CheckCircle2 size={40} className="text-primary" />
               </div>
-              <h2 className="font-display text-4xl text-foreground mb-4">وصلنا اقتراحك!</h2>
+              <h2 className="font-display text-4xl text-foreground mb-4">وصلنا اقتراحك</h2>
               <p className="text-muted-foreground leading-relaxed mb-8">
-                شكراً إلك. رح نراجع الترشيح ونتواصل معك بخصوصه قريباً.
+                شكراً لك. سنراجع الترشيح ونتواصل معك بشأنه قريباً.
               </p>
               <button
                 onClick={() => setSubmitted(false)}
                 className="inline-flex items-center gap-2 px-7 py-3 rounded-full border-2 border-primary/40 text-foreground font-bold hover:bg-primary/10 transition"
               >
-                اقترح شخصية ثانية
+                اقترح شخصاً آخر
               </button>
             </motion.div>
           ) : (
@@ -145,8 +145,8 @@ function SuggestPage() {
             >
               <fieldset disabled={submitting} className="space-y-6 disabled:opacity-70 transition-opacity">
           <div className="grid md:grid-cols-2 gap-5">
-            <Field label="اسم الشخصية المقترحة *" name="character" placeholder="مثال: أبو سامي العطار" error={errors.character} required />
-            <Field label="المهنة / الدور" name="role" placeholder="عطار، إسكافي، خبّاز…" error={errors.role} />
+            <Field label="اسم الشخص المقترح *" name="character" placeholder="مثال: أبو سامي العطار" error={errors.character} required />
+            <Field label="المهنة أو مجال العمل" name="role" placeholder="عطار، إسكافي، خبّاز…" error={errors.role} />
           </div>
 
           <div className="grid md:grid-cols-2 gap-5">
@@ -155,9 +155,9 @@ function SuggestPage() {
           </div>
 
           <TextArea
-            label="ليش بتشوفه يستاهل حلقة؟ *"
+            label="ما الذي تودّ أن نعرفه عن حكايته؟ *"
             name="story"
-            placeholder="احكيلنا قصته باختصار: شو الإشي المميز فيه؟ شو الحكاية اللي بتستحق تنحكى؟"
+            placeholder="اكتب حكايته باختصار: ماذا يعمل؟ وما الذي يرويه ولا يعرفه كثيرون؟"
             error={errors.story}
             required minLength={5}
             maxLength={1000}
@@ -165,14 +165,14 @@ function SuggestPage() {
           />
 
           <div className="grid md:grid-cols-2 gap-5">
-            <Field label="اسمك *" name="name" placeholder="عشان نتواصل معك" error={errors.name} required />
-            <Field label="رقم تواصلك (واتساب) *" name="phone" placeholder="07XXXXXXXX" error={errors.phone} required type="tel" />
+            <Field label="اسمك *" name="name" placeholder="لنتواصل معك" error={errors.name} required />
+            <Field label="رقمك على واتساب *" name="phone" placeholder="07XXXXXXXX" error={errors.phone} required type="tel" />
           </div>
 
           <div className="flex items-start gap-3 pt-2">
             <input type="checkbox" id="contact-ok" required className="mt-1 w-4 h-4 accent-[var(--gold)]" />
             <label htmlFor="contact-ok" className="text-sm text-muted-foreground">
-              متفق إنه فريق البرنامج يتواصل مع الشخصية المرشحة (بإذنها) لتقييم الحلقة.
+              أوافق على أن يتواصل فريق البرنامج مع الشخص المرشَّح، بإذنه، لتقييم الحلقة.
             </label>
           </div>
 
@@ -186,9 +186,9 @@ function SuggestPage() {
             className="w-full md:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-gradient-warm text-primary-foreground font-bold shadow-glow hover:opacity-90 transition disabled:opacity-60 text-base"
           >
             {submitting ? (
-              <><Loader2 size={18} className="animate-spin" /> جاري الإرسال…</>
+              <><Loader2 size={18} className="animate-spin" /> جارٍ الإرسال…</>
             ) : (
-              <><Send size={18} /> ابعت الترشيح</>
+              <><Send size={18} /> أرسل الترشيح</>
             )}
           </button>
               </fieldset>
@@ -197,7 +197,7 @@ function SuggestPage() {
         </AnimatePresence>
 
         <p className="text-center text-xs text-muted-foreground mt-6">
-          خصوصيتك مهمة عنّا. معلوماتك ما رح تنحفظ إلا لغرض التواصل بخصوص هذا الترشيح.
+          نحتفظ ببياناتك لغرض التواصل بشأن هذا الترشيح فقط.
         </p>
       </div>
     </div>

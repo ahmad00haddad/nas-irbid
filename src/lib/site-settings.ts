@@ -9,9 +9,9 @@ export const DEFAULT_SETTINGS: SettingsMap = {
   instagram_handle: "ahmad00haddad",
   youtube_url:
     "https://www.youtube.com/watch?v=jBTSEPj5GyI&list=PL2kh_LOeNn-cakuboTWXV3kxhrqTsYRLS",
-  hero_title: "نوثّقُ إربد بصوت أهلها",
+  hero_title: "نوثّق إربد بصوت أهلها",
   hero_subtitle:
-    "برنامج وثائقي مستقل يحفظ ذاكرة المدينة وحكايات ناسها",
+    "نلتقي أهل الحارات وأصحاب المهن، ونسمع منهم كيف عاشوا في هذه المدينة.",
   about_tagline: "ذاكرة إربد أمانة بإيدينا",
   facebook_url: "",
   whatsapp_url: "",

@@ -14,9 +14,9 @@ export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
       { title: "عن البرنامج · ناس إربد" },
-      { name: "description", content: "تعرّف على رؤية ناس إربد، وكيف يمكنك أن تكون جزءاً من حماية ذاكرة المدينة." },
+      { name: "description", content: "تعرّف إلى سلسلة «ناس إربد» الوثائقية: كيف نوثّق حياة أهل المدينة وذاكرتهم، وكيف تدعم البرنامج." },
       { property: "og:title", content: "عن البرنامج · ناس إربد" },
-      { property: "og:description", content: "الدعم مسؤولية مجتمعية، لا خدمة بمقابل." },
+      { property: "og:description", content: "سلسلة وثائقية مستقلة توثّق إربد بصوت أهلها." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://nas-irbid.com/about" },
       { name: "twitter:card", content: "summary" },
@@ -93,8 +93,8 @@ function AboutPage() {
     const handleMouseLeave = (e: MouseEvent) => {
       if (e.clientY < 0 && !hasTriggeredExit.current && window.scrollY > 1000) {
         hasTriggeredExit.current = true;
-        toast("لحظة من فضلك!", {
-          description: "حتى لو لم تدعمنا مالياً.. يمكنك دعمنا بأكثر من 12 طريقة مختلفة (مجاناً) 💛",
+        toast("قبل أن تغادر", {
+          description: "يمكنك أن تساهم أيضاً بوقتك أو خبرتك أو حكاية تعرفها.",
           duration: 6000,
           position: "top-center"
         });
@@ -122,7 +122,7 @@ function AboutPage() {
             <span className="text-xs font-bold text-primary tracking-widest">عن البرنامج</span>
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary/50 text-xs text-muted-foreground border border-border/50">
               <Clock size={12} />
-              يستغرق القراءة: 4 دقائق
+              مدة القراءة: 4 دقائق
             </span>
           </div>
           <TextReveal
@@ -132,14 +132,15 @@ function AboutPage() {
             delay={0.1}
             className="font-display text-5xl md:text-6xl mt-3 mb-6 text-foreground [&>span]:justify-center"
           >
-            نوثّقُ إربد بصوت أهلها
+            نوثّق إربد بصوت أهلها
           </TextReveal>
           <FadeIn lead delay={0.3}>
             <p className="text-lg text-muted-foreground leading-relaxed">
-              «ناس إربد» مشروع وثائقي مستقل، يولد من إيمانٍ بأن المدن تحيا بذاكرة ناسها.
-              نسجّل القصص قبل أن تضيع، نوثّق المهن قبل أن تنقرض، ونحفظ لهجة المدينة وأسماء حاراتها
-              من النسيان. كل حلقة هي رسالة حب من جيلٍ لجيل.
+              «ناس إربد» سلسلة وثائقية مستقلة عن أهل مدينة إربد الأردنية. نلتقيهم في المخابز والدكاكين
+              والمقاهي والدواوين، ونسألهم عن المهنة والحارة كما عرفوها. نسجّل القصص قبل أن تضيع،
+              ونحفظ معها لهجة المدينة وأسماء حاراتها.
             </p>
+            <p className="mt-5 text-sm text-muted-foreground">إخراج أحمد حداد · تقديم بسمة الذينات</p>
           </FadeIn>
         </div>
 
@@ -154,10 +155,10 @@ function AboutPage() {
               <SupportIcon size={32} className="text-primary-foreground" />
             </div>
             <div className="block">
-              <span className="inline-block text-xs font-bold text-primary tracking-widest">مسؤوليّتنا الجماعية</span>
+              <span className="inline-block text-xs font-bold text-primary tracking-widest">كيف يستمرّ البرنامج؟</span>
             </div>
             <h2 className="font-display text-4xl md:text-6xl mt-4 mb-6 text-foreground">
-              ذاكرة إربد <span className="text-gradient-gold">أمانة بإيدينا</span>
+              ذاكرة إربد <span className="text-gradient-gold">أمانة</span>
             </h2>
             <NoonOrnament />
           </div>
@@ -168,41 +169,30 @@ function AboutPage() {
             <Quote size={32} className="text-primary/20 absolute top-5 right-5 rotate-180 elastic-move group-hover:scale-110 group-hover:text-primary/40" />
             <FadeIn delay={0.2}>
               <p className="text-lg md:text-xl text-foreground/90 leading-loose text-center font-display relative z-10">
-                نحنُ لا نطلبُ دعماً {" "}
-                <span className="relative inline-block whitespace-nowrap">
-                  <span className="relative z-10 text-gradient-gold">مقابل خدمة</span>
-                  <span 
-                    className="absolute top-1/2 right-0 w-full h-[3px] bg-primary -translate-y-1/2 origin-right scale-x-0 transition-transform duration-500 ease-out group-hover:scale-x-100 z-20 shadow-glow"
-                  />
-                </span>
-                .
+                نُنتج «ناس إربد» بفريق صغير ومستقل.
                 <br />
-                ندعو فقط من يؤمن أنّ <span className="text-gradient-gold">حفظ الذاكرة مسؤولية</span>،
-                وأنّ هذا البرنامج يستحقّ أن يستمرّ
-                <br />
-                لأنّه يُرسّخ قيماً نبيلة في مجتمعنا.
+                يمكنك أن تساهم في الحلقات <span className="text-gradient-gold">بمالك أو وقتك أو خبرتك</span>.
               </p>
             </FadeIn>
             <FadeIn delay={0.4}>
               <p className="text-center text-sm text-muted-foreground mt-6 leading-relaxed relative z-10">
-                الدعم هنا فعلُ محبّةٍ للمدينة، لا صفقة. وكلّ ما يصلنا — قرشاً كان أو وقتاً أو حكاية — يعودُ كاملاً
-                للبرنامج ولأهل إربد.
+                كلّ ما يصلنا، قرشاً كان أو وقتاً أو حكاية، يذهب كاملاً إلى إنتاج البرنامج.
               </p>
             </FadeIn>
           </div>
 
           <div className="flex flex-wrap justify-center gap-3 text-sm mt-10">
             <a href="#donate" className="px-5 py-2.5 rounded-full bg-gradient-warm text-primary-foreground font-bold shadow-glow hover:opacity-90 transition">
-              ساهم برمز محبّة
+              ساهم بمبلغ
             </a>
             <a href="#sponsor" className="px-5 py-2.5 rounded-full border border-border bg-background/40 text-foreground font-bold hover:border-primary/60 transition">
-              ادعم حلقة
+              رعاية حلقة
             </a>
             <a href="#partners" className="px-5 py-2.5 rounded-full border border-border bg-background/40 text-foreground font-bold hover:border-primary/60 transition">
-              دعم مؤسسي
+              تعاون ثقافي
             </a>
             <a href="#non-monetary" className="px-5 py-2.5 rounded-full border border-border bg-background/40 text-foreground font-bold hover:border-primary/60 transition">
-              دعم بدون مال
+              ساهم بوقتك أو خبرتك
             </a>
           </div>
         </div>
@@ -213,16 +203,16 @@ function AboutPage() {
         <SectionHeader
           id="donate"
           eyebrow="1 · للأفراد"
-          title="ساهم برمز محبّة"
-          description="أيّ مبلغ — مهما كان صغيراً — يفرق. لا امتيازات، لا اشتراكات، لا مقابل. فقط إيمانٌ بأنّ ما نفعله يستحقّ أن يبقى."
+          title="ساهم في إنتاج حلقة"
+          description="اختر المبلغ الذي يناسبك. المساهمة طوعية، مرة واحدة أو كلّما شئت."
         />
 
         <div className="max-w-5xl mx-auto grid md:grid-cols-4 gap-5 mt-12">
           {[
-            { icon: Coffee, name: "بثمن فنجان قهوة", amount: "5 دنانير", note: "كلّ مبلغٍ صغير يجتمع مع غيره ليصنع حلقة." },
-            { icon: Camera, name: "بثمن شريط ذكريات", amount: "15 ديناراً", note: "تكفي لتغطية تنقّلات يوم تصوير في حيٍّ قديم.", featured: true },
-            { icon: Mic2, name: "حكاية كاملة", amount: "50 ديناراً", note: "تساهم في تفريغ وتوثيق مقابلة كاملة مع شخصية." },
-            { icon: Sparkles, name: "حدّد المبلغ", amount: "أنت تختار", note: "أي مبلغ، بأيّ تكرار — مرّة واحدة أو متى ما أردت.", custom: true },
+            { icon: Coffee, name: "مساهمة في الإنتاج", amount: "5 دنانير", note: "تنضمّ إلى مساهمات غيرك لتصنع حلقة." },
+            { icon: Camera, name: "يوم تصوير", amount: "15 ديناراً", note: "تغطّي تنقّلات الفريق ليوم تصوير في حيّ قديم.", featured: true },
+            { icon: Mic2, name: "مقابلة موثّقة", amount: "50 ديناراً", note: "تساهم في تفريغ مقابلة كاملة مع أحد ضيوفنا وتوثيقها." },
+            { icon: Sparkles, name: "مبلغ آخر", amount: "أنت تختار", note: "أيّ مبلغ، مرة واحدة أو كلّما شئت.", custom: true },
           ].map((t) => {
             const mailto = `mailto:hello@nas-irbid.com?subject=${encodeURIComponent(
               t.custom ? "أرغب بالمساهمة في ناس إربد" : `مساهمة ${t.amount} · ناس إربد`,
@@ -248,7 +238,7 @@ function AboutPage() {
                       : "border border-border text-foreground hover:border-primary"
                   }`}
                 >
-                  {t.custom ? "ساهم بمبلغ مفتوح" : `ساهم بـ ${t.amount}`}
+                  {t.custom ? "ساهم بمبلغ تختاره" : `ساهم بـ${t.amount}`}
                 </a>
               </div>
             );
@@ -256,7 +246,7 @@ function AboutPage() {
         </div>
 
         <p className="text-center text-xs text-muted-foreground mt-8 max-w-2xl mx-auto">
-          للمساهمة تواصل معنا مباشرة، وسنرتّب معك الطريقة الأنسب (CliQ أو حوالة بنكية).
+          تواصل معنا لترتيب المساهمة عبر CliQ أو بحوالة بنكية.
         </p>
       </section>
 
@@ -265,14 +255,12 @@ function AboutPage() {
         <SectionHeader
           id="sponsor"
           eyebrow="2 · للشركات والمؤسسات"
-          title="باقات الرعاية المعتمدة"
+          title="رعاية الحلقات"
           description={
             <>
-              استثمار مجتمعي يربط علامتك التجارية بذاكرة وهوية المدينة. نقبل عدداً محدوداً من الرعاة لضمان أناقة الظهور، مع أكثر من{" "}
-              <span className="font-bold text-primary inline-block" dir="ltr">
-                +<AnimatedCounter from={0} to={2500000} formatter={(v) => (v / 1000000).toFixed(1) + "M"} />
-              </span>{" "}
-              مشاهدة مجتمعة لأعمالنا التجريبية.
+              نرحّب بالمؤسسات الراغبة في دعم إنتاج الحلقات، ونقبل عدداً محدوداً من الرعاة. يظهر اسم الراعي في موضع
+              مخصّص له، ويبقى القرار التحريري لفريق البرنامج.{" "}
+              <Link to="/partners" className="font-bold text-primary hover:underline">أرقام البرنامج وخيارات الرعاية</Link>
             </>
           }
         />
@@ -280,22 +268,19 @@ function AboutPage() {
         <div className="max-w-5xl mx-auto grid md:grid-cols-3 gap-3 md:gap-6 mt-8 md:mt-12">
           {[
             {
-              tier: "راعي ريل",
-              name: "Reel Sponsor",
+              tier: "رعاية مقطع قصير",
               amount: "حسب الاتفاق",
-              desc: "رعاية ريل واحد من مكتبة الريلز، يشمل بطاقة رعاية مستقلة والذكر في وصف المنشور.",
+              desc: "بطاقة رعاية مستقلة في مقطع قصير واحد (ريل)، وذكر اسم الراعي في وصف المنشور.",
             },
             {
-              tier: "راعي أساسي",
-              name: "Basic Sponsor",
+              tier: "رعاية أساسية",
               amount: "حسب الاتفاق",
-              desc: "يرتبط اسمك بإحدى الحلقات، ظهور ضمن شاشة الرعاة الجامعة، وإدراج في المواد الرقمية.",
+              desc: "يظهر اسم المؤسسة على شاشة الرعاة في إحدى الحلقات، وفي المواد الرقمية المصاحبة لها.",
             },
             {
-              tier: "راعي حصري لحلقة",
-              name: "Exclusive Sponsor",
+              tier: "رعاية حصرية لحلقة",
               amount: "حسب الاتفاق",
-              desc: "شاشة «بدعم من» بشعار كبير للحلقة والريلز المرتبطة بها، وظهور أوضح في حملة الإطلاق.",
+              desc: "يظهر شعار المؤسسة على شاشة «بدعم من» في الحلقة ومقاطعها القصيرة، مع ظهور أوضح في حملة الإطلاق.",
               featured: true,
             },
           ].map((s) => (
@@ -310,8 +295,7 @@ function AboutPage() {
                 {...fold(s.tier)}
                 head={
                   <>
-                    <div className="text-base md:text-xs font-bold text-primary md:tracking-widest mb-1">{s.tier}</div>
-                    <div className="text-[10px] uppercase text-muted-foreground md:mb-3">{s.name}</div>
+                    <div className="text-base font-bold text-primary md:mb-3">{s.tier}</div>
                   </>
                 }
               >
@@ -327,21 +311,21 @@ function AboutPage() {
             href="mailto:hello@nas-irbid.com?subject=طلب رعاية - ناس إربد"
             className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-gradient-warm text-primary-foreground text-sm font-bold shadow-glow hover:opacity-90 elastic-move hover:scale-105"
           >
-            تواصل معنا لحجز رعايتك
+            تواصلوا معنا بشأن الرعاية
           </a>
         </div>
         
         <div className="max-w-3xl mx-auto mt-7 md:mt-12 p-5 md:p-6 rounded-2xl bg-secondary/30 border border-border/50">
           <MobileFold
-            label="قيمة ومحددات الظهور (ضوابط الرعاية)"
+            label="ضوابط الرعاية"
             {...fold("rules")}
-            head={<h4 className="font-display text-lg md:mb-3">قيمة ومحددات الظهور (ضوابط الرعاية):</h4>}
+            head={<h4 className="font-display text-lg md:mb-3">ضوابط الرعاية</h4>}
           >
           <ul className="pt-3 md:pt-0 list-disc list-inside text-sm text-muted-foreground leading-relaxed space-y-2">
-            <li>شاشة مستقلة من 3 إلى 5 ثوانٍ بعنوان "بدعم من: [شعار الراعي]".</li>
-            <li>لا شعار داخل المشاهد أثناء السرد.</li>
-            <li>راعٍ كبير واحد لكل حلقة، وشاشة جامعة بعدد محدود من الشعارات.</li>
-            <li>للاطلاع على الأسعار والباقات الموسمية، راسلنا وسنرسل لك ملف العرض.</li>
+            <li>يظهر شعار الراعي على شاشة مستقلة بعنوان «بدعم من»، من 3 إلى 5 ثوانٍ.</li>
+            <li>تخلو مشاهد الحلقة من شعارات الرعاة.</li>
+            <li>لكل حلقة راعٍ رئيسي واحد، وشاشة مشتركة لعدد محدود من الرعاة.</li>
+            <li>راسلونا للحصول على ملف الرعاية والأسعار وخيارات الموسم.</li>
           </ul>
           </MobileFold>
         </div>
@@ -353,8 +337,8 @@ function AboutPage() {
         <SectionHeader
           id="partners"
           eyebrow="3 · الشركاء المعرفيون"
-          title="شراكات لخدمة الذاكرة المشتركة"
-          description="ندعو المؤسسات الثقافية والجامعات والمنظمات غير الربحية التي تؤمن بأنّ صون الهويّة الثقافية مسؤوليّةٌ مشتركة، لنتعاون معاً في بناء هذا الأرشيف وإتاحته للجميع."
+          title="التعاون في توثيق إربد"
+          description="ندعو المؤسسات الثقافية والجامعات والمنظمات غير الربحية إلى التعاون معنا في جمع حكايات إربد وتوثيقها وإتاحتها للناس."
         />
 
         <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-3 md:gap-6 mt-8 md:mt-12">
@@ -362,22 +346,22 @@ function AboutPage() {
             {
               icon: Landmark,
               title: "المؤسسات الثقافية والحكومية",
-              desc: "نسعى للتعاون مع أمانة إربد الكبرى ووزارة الثقافة والمراكز الثقافية في خدمة الذاكرة المشتركة.",
+              desc: "نسعى إلى التعاون مع بلدية إربد الكبرى ووزارة الثقافة والمراكز الثقافية في توثيق حياة المدينة ومهنها.",
             },
             {
               icon: PartnersIcon,
               title: "المنظمات غير الربحية",
-              desc: "إن كانت مؤسستك تعمل على التراث أو الذاكرة الشفوية أو التنمية المحلية، نرحّب بتعاونٍ يخدم الجميع.",
+              desc: "نرحّب بالتعاون مع المؤسسات العاملة في التراث والتاريخ الشفوي والتنمية المحلية.",
             },
             {
               icon: GraduationCap,
               title: "الجامعات والباحثون",
-              desc: "أرشيف ناس إربد متاحٌ مجاناً للباحثين في الأنثروبولوجيا والتاريخ الشفوي. علمٌ يُهدى للعلم.",
+              desc: "أرشيف «ناس إربد» متاح مجاناً للباحثين في الأنثروبولوجيا والتاريخ الشفوي.",
             },
             {
               icon: GuestIcon,
-              title: "المبادرات والمساحات الشبابية",
-              desc: "المساحات الثقافية، نوادي القراءة، والفرق التطوعية — لنتعاون في نقل هذه الذاكرة للأجيال الشابة.",
+              title: "المبادرات الشبابية",
+              desc: "ندعو المساحات الثقافية ونوادي القراءة والفرق التطوعية إلى تعريف الأجيال الشابة بحكايات المدينة.",
             },
           ].map((p) => (
             <div key={p.title} className="p-4 md:p-7 rounded-2xl bg-card border border-border/60 hover:border-primary/40 transition">
@@ -407,26 +391,26 @@ function AboutPage() {
       <section id="non-monetary" className="container mx-auto px-6 py-14 md:py-20 scroll-mt-24 border-t border-border/60">
         <SectionHeader
           id="non-monetary"
-          eyebrow="4 · بدون مال"
-          title="12 طريقة تدعم فيها البرنامج مجاناً"
-          description="الدعم لا يُقاس بالمال وحده. وقتك، صوتك، ذاكرتك، أرشيفك، ومهارتك — كلّها مساهمات حقيقية."
+          eyebrow="4 · الوقت والخبرة"
+          title="12 طريقة للمساهمة في البرنامج"
+          description="قد تعرف صاحب حكاية، أو تملك صورة قديمة، أو تتقن عملاً يحتاج إليه الفريق."
         />
 
         <div className="max-w-6xl mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-5 mt-8 md:mt-12">
           {(() => {
           const cards = [
-            { icon: ShareIcon, title: "النشر المستهدف", desc: "انشر روابط حلقاتنا في جروبات الفيسبوك الكبيرة الخاصة بعائلات وقرى إربد." },
-            { icon: MessageCircle, title: "المنشن الاستراتيجي", desc: "أشر (منشن) للصحفيين والمؤثرين في تعليقات حلقاتنا ليلتفتوا للمشروع." },
-            { icon: GuestIcon, title: "رشّح شخصية", desc: "تعرف حدا عنده حكاية تستحقّ التوثيق؟ رشّحه.", to: "/suggest" },
-            { icon: PlaceIcon, title: "افتح لنا بيتك أو محلّك", desc: "نحتاج مواقع تصوير أصيلة في إربد القديمة." },
-            { icon: PartnersIcon, title: "عرّفنا على ناس إربد", desc: "اربطنا بأصحاب المهن، الحكواتية، والشخصيات اللي تستاهل حلقة." },
-            { icon: Mic2, title: "تطوّع وخبرة (SEO)", desc: "خبير تحسين محركات بحث، مونتير، أو تقني؟ مهاراتك تضاعف أثرنا." },
-            { icon: Lightbulb, title: "اقترح فكرة حلقة", desc: "ميدان، مهنة، حدث — أي شي يستحقّ التوثيق." },
-            { icon: Palette, title: "ترجمة ولغة إشارة", desc: "تطوع بترجمة الحلقات للغات أخرى أو إضافة لغة الإشارة لفئة الصم." },
-            { icon: Megaphone, title: "اكتب عنّا", desc: "صحفي، بلوغر، مؤثر؟ نسعد بأيّ تغطية تكتبها." },
-            { icon: Scale, title: "استشارة قانونية مجانية", desc: "محامٍ؟ ساعدنا بمراجعة عقود وموافقات النشر لحفظ حقوق الجميع." },
-            { icon: Sparkles, title: "نظّم عرضاً محلياً", desc: "اعرض حلقاتنا في مدرستك، جامعتك، أو مقهاك لنشر الحكاية." },
-            { icon: Quote, title: "ساعدنا في البحث والتدقيق", desc: "شغوف بالتاريخ؟ ساعدنا في توثيق وتدقيق أسماء الأماكن والأحداث." },
+            { icon: ShareIcon, title: "شارك الحلقات", desc: "شارك الحلقات في مجموعات عائلات إربد وقراها على فيسبوك." },
+            { icon: MessageCircle, title: "عرّف الصحفيين بالبرنامج", desc: "أرسل الحلقات إلى صحفيين ومهتمّين بحكايات المدينة." },
+            { icon: GuestIcon, title: "رشّح شخصية", desc: "إن كنت تعرف من يودّ أن يروي حكايته، فعرّفنا إليه.", to: "/suggest" },
+            { icon: PlaceIcon, title: "اقترح مكاناً للتصوير", desc: "قد يكون بيتك أو محلّك في إربد القديمة مكاناً للتصوير." },
+            { icon: PartnersIcon, title: "صِلنا بأهل المهن", desc: "ساعدنا في الوصول إلى أصحاب المهن والحكواتيين في إربد." },
+            { icon: Mic2, title: "تطوّع بخبرتك", desc: "نرحّب بخبرتك في المونتاج أو التقنية أو تحسين الظهور في محرّكات البحث." },
+            { icon: Lightbulb, title: "اقترح موضوعاً لحلقة", desc: "ميدان أو مهنة أو حدث من ذاكرة إربد." },
+            { icon: Palette, title: "ترجم الحلقات", desc: "ساعدنا في ترجمة الحلقات إلى لغات أخرى أو إلى لغة الإشارة." },
+            { icon: Megaphone, title: "اكتب عن البرنامج", desc: "اكتب عن إحدى الحلقات أو عن تجربة «ناس إربد»." },
+            { icon: Scale, title: "قدّم استشارة قانونية", desc: "ساعدنا في مراجعة العقود وموافقات النشر." },
+            { icon: Sparkles, title: "نظّم عرضاً للحلقات", desc: "اعرض إحدى الحلقات في مدرستك أو جامعتك أو مقهاك." },
+            { icon: Quote, title: "شارك في البحث والتدقيق", desc: "ساعدنا في مراجعة أسماء الأماكن وتواريخ الأحداث." },
           ].map((item: { icon: ComponentType<{ size?: number; className?: string }>; title: string; desc: string; to?: string }) => {
             const Inner = (
               <>
@@ -456,7 +440,7 @@ function AboutPage() {
           return (
             <>
               {cards.slice(0, 3)}
-              <MobileMore more="شوف الباقي (9 طرق)" less="إخفاء الباقي" className="grid gap-3 pb-3">
+              <MobileMore more="اعرض الطرق التسع الأخرى" less="اعرض أقل" className="grid gap-3 pb-3">
                 {cards.slice(3)}
               </MobileMore>
             </>
@@ -470,16 +454,16 @@ function AboutPage() {
         <div className="max-w-4xl mx-auto">
           <SectionHeader
             id="transparency"
-            eyebrow="5 · شفافية"
-            title="أين يذهب كلّ دينار؟"
+            eyebrow="5 · الشفافية"
+            title="كيف يُنفق الدعم؟"
             description={
               <>
-                لأنّ الثقة أساس أيّ علاقة، ننشر تقريراً دورياً عن أوجه صرف الدعم الذي يصلنا.{" "}
+                ننشر تقريراً دورياً يبيّن أوجه صرف الدعم الذي يصل إلى البرنامج.{" "}
                 <span className="group/fact relative inline-block align-middle outline-none" tabIndex={0} role="note">
                   <AboutIcon size={17} className="text-primary translate-y-[2px]" />
                   <span className="absolute bottom-full left-0 sm:left-auto sm:right-0 mb-2 w-[260px] p-3 bg-card border border-border/50 text-foreground text-xs rounded-xl opacity-0 group-hover/fact:opacity-100 group-focus/fact:opacity-100 transition-all pointer-events-none z-50 text-right shadow-lg">
-                    <strong className="font-bold text-primary block mb-1">هل تعلم؟ 💡</strong>
-                    يستغرق إنتاج حلقة وثائقية واحدة أكثر من 40 ساعة عمل متواصلة تتوزع بين البحث الميداني، التصوير، والمونتاج لضمان خروجها بجودة تليق بذاكرة إربد.
+                    <strong className="font-bold text-primary block mb-1">وقت الإنتاج</strong>
+                    يتطلّب إنتاج الحلقة الواحدة أكثر من 40 ساعة عمل، تتوزّع على البحث الميداني والتصوير والمونتاج.
                   </span>
                 </span>
               </>
@@ -488,13 +472,13 @@ function AboutPage() {
 
           <div className="mt-12">
             <div className="p-8 rounded-2xl bg-card border border-border/60 shadow-deep max-w-2xl mx-auto">
-              <h3 className="font-display text-xl text-foreground mb-5">توزيع تكلفة الحلقة الواحدة</h3>
+              <h3 className="font-display text-xl text-foreground mb-5">كيف تتوزّع تكلفة الحلقة</h3>
               <div className="space-y-4">
                 {[
-                  { l: "التصوير والعدسات السينمائية (إيجار + فريق)", v: 38, tooltip: "نعتمد كاميرات ومعدات سينمائية عالية الجودة لتوثيق الصورة بأفضل شكل يليق بإربد." },
-                  { l: "المونتاج والتلوين السينمائي", v: 32, tooltip: "يتطلب أجهزة وتراخيص متخصصة لتوحيد ألوان الكاميرات وإعطاء الطابع الوثائقي المميز." },
-                  { l: "إدارة الإنتاج (بحث، تنسيق، إخراج)", v: 20, tooltip: "إدارة اللوجستيات، وتنسيق فريق العمل والمعدات لضمان سير التصوير بسلاسة." },
-                  { l: "بحث ميداني وتنقّلات", v: 10, tooltip: "تكاليف التنقل للقرى والأطراف للجلوس مع كبار السن وجمع المعلومات بدقة." },
+                  { l: "التصوير والمعدّات", v: 38, tooltip: "فريق التصوير واستئجار الكاميرات والعدسات." },
+                  { l: "المونتاج وتلوين الصورة", v: 32, tooltip: "أجهزة المونتاج وتراخيص البرامج ومعالجة ألوان الصورة." },
+                  { l: "إدارة الإنتاج والإخراج", v: 20, tooltip: "إعداد الحلقة وتنسيق مواعيد التصوير وعمل الفريق." },
+                  { l: "البحث الميداني والتنقّلات", v: 10, tooltip: "التنقّل إلى القرى وأطراف المدينة للقاء كبار السن وجمع المعلومات." },
                 ].map((row) => (
                   <div key={row.l}>
                     <div className="flex justify-between text-xs mb-1.5 gap-3">
@@ -531,21 +515,20 @@ function AboutPage() {
         <div className="max-w-3xl mx-auto text-center p-12 rounded-3xl bg-gradient-warm shadow-deep relative overflow-hidden group">
           <div className="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
           <h3 className="font-display text-3xl md:text-4xl text-primary-foreground mb-4 relative z-10">
-            البرنامج يستحقّ أن يستمرّ
+            شارك في حفظ ذاكرة إربد
           </h3>
           <p className="text-primary-foreground/90 text-base mb-7 leading-relaxed relative z-10">
-            إن كنتَ تؤمن بأنّ ذاكرة إربد أمانة، راسلنا بكلمة واحدة: «بدّي أساهم»،
-            ونحن نرتّب معك أنسب طريقة — حسب وقتك وإمكانياتك.
+            اكتب إلينا بما تودّ أن تقدّمه، ونرتّب معك ما يناسب وقتك وإمكاناتك.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 relative z-10">
             <div className="relative group/glow">
               <div className="absolute -inset-0.5 bg-gradient-to-r from-primary via-background to-primary rounded-full blur opacity-30 group-hover/glow:opacity-75 transition duration-1000 group-hover/glow:duration-200 animate-tilt"></div>
               <a
-                href={`mailto:${contactEmail}?subject=بدّي أساهم في ناس إربد`}
+                href={`mailto:${contactEmail}?subject=أودّ المساهمة في ناس إربد`}
                 className="relative inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-background text-foreground text-sm font-bold hover:bg-background/90 elastic-move group/btn hover:scale-105"
               >
                 <ContactIcon size={18} className="text-primary transition-transform duration-300 group-hover/btn:scale-125 group-hover/btn:animate-pulse" />
-                <span>راسلنا الآن</span>
+                <span>راسلنا</span>
                 
                 {/* Email tooltip on hover */}
                 <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 w-max text-center text-[11px] text-primary-foreground/90 bg-background/20 backdrop-blur-sm rounded-md py-1.5 px-3 opacity-0 group-hover/btn:opacity-100 transition-all pointer-events-none font-sans tracking-wider" dir="ltr">
@@ -561,7 +544,7 @@ function AboutPage() {
                 className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full border border-primary-foreground/30 text-primary-foreground text-sm font-bold hover:bg-primary-foreground/10 transition"
               >
                 {emailCopied ? <Check size={16} /> : <ShareIcon size={18} />}
-                {emailCopied ? "تم النسخ" : "انسخ البريد"}
+                {emailCopied ? "تم النسخ" : "انسخ عنوان البريد"}
               </button>
               <AnimatePresence>
                 {emailCopied && (

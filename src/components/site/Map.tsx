@@ -926,7 +926,7 @@ export default function Map({ episodes }: { episodes: Episode[] }) {
             className="flex items-center gap-2 px-4 py-2.5 bg-white rounded-full shadow-lg border border-slate-200 text-sm font-bold text-blue-600 hover:bg-blue-50 transition-all active:scale-95 disabled:opacity-60"
           >
             <Navigation size={17} className={locating ? "animate-spin" : ""} />
-            <span className="hidden sm:inline">{locating ? "جاري التحديد…" : "موقعي"}</span>
+            <span className="hidden sm:inline">{locating ? "جارٍ التحديد…" : "موقعي"}</span>
           </button>
 
           {/* Fullscreen */}

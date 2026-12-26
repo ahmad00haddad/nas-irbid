@@ -22,9 +22,9 @@ export const Route = createFileRoute("/ask")({
   head: () => ({
     meta: [
       { title: "اسأل الضيف · ناس إربد" },
-      { name: "description", content: "اختر شخصية من ضيوف ناس إربد واسألها سؤالك الخاص." },
+      { name: "description", content: "اختر أحد ضيوف «ناس إربد» وأرسل سؤالك إليه." },
       { property: "og:title", content: "اسأل الضيف · ناس إربد" },
-      { property: "og:description", content: "أرسل سؤالك لأحد ضيوف البرنامج لنطرحه في حلقة لاحقة." },
+      { property: "og:description", content: "أرسل سؤالك إلى أحد ضيوف البرنامج. قد نطرحه في حلقة لاحقة." },
       { property: "og:url", content: "https://nas-irbid.com/ask" },
     ],
     links: [{ rel: "canonical", href: "https://nas-irbid.com/ask" }],
@@ -75,7 +75,7 @@ function AskPage() {
     }
     const lastSubmit = localStorage.getItem("lastAskSubmit");
     if (lastSubmit && Date.now() - parseInt(lastSubmit) < 60000) {
-      toast.error("يرجى الانتظار", { description: "عفواً، لا يمكنك إرسال سؤال آخر بهذه السرعة. جرب بعد دقيقة." });
+      toast.error("يرجى الانتظار", { description: "يمكنك إرسال سؤال آخر بعد دقيقة." });
       return;
     }
 
@@ -112,8 +112,8 @@ function AskPage() {
             اسأل <span className="text-gradient-gold">الضيف</span>
           </h1>
           <p className="text-lg text-muted-foreground leading-relaxed">
-            في بالك سؤال لأحد ضيوف «ناس إربد»؟ اختر الشخصية من الأسفل،
-            واكتب سؤالك — وممكن نطرحه عليه في حلقة لاحقة.
+            اختر أحد ضيوفنا واكتب ما تودّ أن تسأله.
+            قد نطرح سؤالك في حلقة لاحقة.
           </p>
         </header>
 
@@ -129,9 +129,9 @@ function AskPage() {
               <div className="inline-flex w-20 h-20 rounded-full bg-primary/10 border-2 border-primary/30 items-center justify-center mb-6">
                 <CheckCircle2 size={40} className="text-primary" />
               </div>
-              <h2 className="font-display text-4xl text-foreground mb-4">وصلنا سؤالك!</h2>
+              <h2 className="font-display text-4xl text-foreground mb-4">وصلنا سؤالك</h2>
               <p className="text-muted-foreground leading-relaxed mb-8">
-                شكراً لمشاركتك. رح نختار أفضل الأسئلة ونطرحها في الحلقات الجاية.
+                شكراً لمشاركتك. نختار من أسئلة المشاهدين ما نطرحه على ضيوفنا في حلقات لاحقة.
                 {selected && (
                   <span className="block mt-2 font-semibold text-foreground">
                     سؤالك موجّه لـ: {selected.character_name ?? selected.title}
@@ -142,7 +142,7 @@ function AskPage() {
                 onClick={() => { setSubmitted(false); setEpisodeId(""); }}
                 className="inline-flex items-center gap-2 px-7 py-3 rounded-full border-2 border-primary/40 text-foreground font-bold hover:bg-primary/10 transition"
               >
-                ابعت سؤال ثاني
+                أرسل سؤالاً آخر
               </button>
             </motion.div>
           ) : (
@@ -157,7 +157,7 @@ function AskPage() {
               {/* Guest Selection — Cards instead of <select> */}
               <div>
                 <span className="block text-sm font-semibold text-foreground mb-4">
-                  اختر الضيف اللي بدك تسأله *
+                  اختر الضيف *
                 </span>
 
                 {isLoading && (
@@ -172,7 +172,7 @@ function AskPage() {
                   <div className="text-center py-8">
                     <p className="text-muted-foreground mb-3">تعذّر تحميل الضيوف</p>
                     <button type="button" onClick={() => refetch()} className="text-sm font-bold text-primary hover:underline">
-                      حاول مجدداً
+                      إعادة المحاولة
                     </button>
                   </div>
                 )}
@@ -192,7 +192,7 @@ function AskPage() {
                         onChange={(e) => setEpisodeId(e.target.value)}
                         className="w-full appearance-none px-4 py-3.5 rounded-xl bg-input border border-border/80 focus:border-primary focus:ring-primary/20 text-foreground font-semibold focus:outline-none focus:ring-2 transition text-base cursor-pointer shadow-sm"
                       >
-                        <option value="" disabled>-- اضغط هنا لاختيار الضيف --</option>
+                        <option value="" disabled>اختر من القائمة</option>
                         {episodes.map((ep: any) => (
                           <option key={ep.id} value={ep.id}>
                             {ep.character_name ?? ep.title} {ep.profession ? `(${ep.profession})` : ""}
@@ -224,7 +224,7 @@ function AskPage() {
                   minLength={3}
                   maxLength={1000}
                   rows={5}
-                  placeholder={selected ? `اكتب سؤالك لـ ${selected.character_name ?? selected.title}…` : "اكتب سؤالك للضيف باللهجة الإربداوية أو الفصحى — كيفما تحب."}
+                  placeholder={selected ? `اكتب سؤالك لـ ${selected.character_name ?? selected.title}…` : "اكتب سؤالك بالفصحى أو باللهجة، كما تحبّ."}
                   error={errors.question}
                 />
 
@@ -232,7 +232,7 @@ function AskPage() {
                   <span className="block text-sm font-semibold text-foreground mb-2">اسمك (اختياري)</span>
                   <input
                     name="name"
-                    placeholder="حتى نذكرك إذا انطرح السؤال"
+                    placeholder="لنذكرك إذا طرحنا سؤالك"
                     className={`w-full px-4 py-3 rounded-lg bg-input border ${errors.name ? "border-destructive focus:border-destructive focus:ring-destructive/20" : "border-border focus:border-primary focus:ring-primary/20"} text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:ring-2 transition text-base`}
                   />
                   {errors.name && <p className="mt-1.5 text-xs font-bold text-destructive">{errors.name}</p>}
@@ -248,9 +248,9 @@ function AskPage() {
                     className="w-full md:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-gradient-warm text-primary-foreground font-bold shadow-glow hover:opacity-90 transition disabled:opacity-50 text-base"
                   >
                     {submitting ? (
-                      <><Loader2 size={18} className="animate-spin" /> جاري الإرسال…</>
+                      <><Loader2 size={18} className="animate-spin" /> جارٍ الإرسال…</>
                     ) : (
-                      <><Send size={18} /> ابعت سؤالك</>
+                      <><Send size={18} /> أرسل سؤالك</>
                     )}
                   </button>
                   {!episodeId && episodes.length > 0 && (

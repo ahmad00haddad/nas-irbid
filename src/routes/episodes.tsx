@@ -35,9 +35,9 @@ export const Route = createFileRoute("/episodes")({
     return {
       meta: [
         { title: "أرشيف الحلقات · ناس إربد" },
-        { name: "description", content: "كل حلقات برنامج ناس إربد الوثائقي: مخبز، عطارة، مقهى الكمال، شارع السينما، ديوان التل، والدحنون، مرتبة حسب الشخصية والحي والمهنة." },
+        { name: "description", content: "جميع حلقات سلسلة ناس إربد الوثائقية: حكايات المخبز والعطارة ومقهى الكمال وشارع السينما وديوان التل، من ذاكرة أهل المدينة." },
         { property: "og:title", content: "أرشيف الحلقات · ناس إربد" },
-        { property: "og:description", content: "كل حلقات البرنامج بجودة عالية، مع تفاصيل خلف الكواليس." },
+        { property: "og:description", content: "جميع حلقات «ناس إربد» وقصص ضيوفها." },
         { property: "og:type", content: "website" },
         { property: "og:url", content: "https://nas-irbid.com/episodes" },
         { name: "twitter:card", content: "summary" },
@@ -127,7 +127,7 @@ function EpisodesPage() {
   const searchPlaceholder = useTypewriterPlaceholder([
     "ابحث عن اسم عائلة...",
     "ابحث عن مهنة قديمة...",
-    "جرب البحث عن حي أو شارع...",
+    "ابحث عن حي أو شارع...",
     "ابحث باسم الشخصية..."
   ], 80, 2500);
 
@@ -199,29 +199,29 @@ function EpisodesPage() {
             {totalViews > 0 && (
               <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary/10 text-primary border border-primary/20">
                 <Play size={13} className="fill-current" />
-                <span className="text-sm font-bold tracking-wide" dir="ltr">{formatCount(totalViews)}</span>
+                <span className="text-sm font-bold tracking-wide">{formatCount(totalViews)}</span>
                 <span className="text-xs font-semibold ms-1">مشاهدة</span>
               </div>
             )}
             {totalLikes > 0 && (
               <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-destructive/10 text-destructive border border-destructive/20">
                 <Heart size={13} className="fill-current" />
-                <span className="text-sm font-bold tracking-wide" dir="ltr">{formatCount(totalLikes)}</span>
+                <span className="text-sm font-bold tracking-wide">{formatCount(totalLikes)}</span>
                 <span className="text-xs font-semibold ms-1">إعجاب</span>
               </div>
             )}
             {totalShares > 0 && (
               <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-forest/10 text-forest border border-forest/20">
                 <ShareIcon size={15} />
-                <span className="text-sm font-bold tracking-wide" dir="ltr">{formatCount(totalShares)}</span>
+                <span className="text-sm font-bold tracking-wide">{formatCount(totalShares)}</span>
                 <span className="text-xs font-semibold ms-1">مشاركة</span>
               </div>
             )}
           </div>
         )}
         <p className="text-lg text-muted-foreground leading-relaxed">
-          كل حلقات «ناس إربد» في مكان واحد. شاهدها بجودة عالية، اقرأ ملخصها التاريخي،
-          واكتشف ما لم يظهر في المونتاج.
+          هنا حلقات «ناس إربد» وقصص ضيوفها. اختر حلقة لمشاهدتها،
+          أو اقرأ الحكاية وتعرّف إلى الأماكن والمهن التي وردت فيها.
         </p>
       </FadeIn>
 
@@ -278,7 +278,7 @@ function EpisodesPage() {
             >
               {sort === "views" && <motion.span layoutId="active-sort-chip" className="absolute inset-0 rounded-lg bg-primary" transition={elasticBouncy} />}
               <Eye size={13} className="relative z-10" />
-              <span className="relative z-10">الأعلى مشاهدة</span>
+              <span className="relative z-10">الأكثر مشاهدة</span>
             </button>
           </div>
           </LayoutGroup>
@@ -297,7 +297,7 @@ function EpisodesPage() {
       </FadeIn>
 
       {isLoading ? (
-        <div aria-label="جاري تحميل الحلقات">
+        <div aria-label="جارٍ تحميل الحلقات">
           <EpisodeGridSkeleton count={6} />
         </div>
       ) : isError ? (
@@ -313,17 +313,17 @@ function EpisodesPage() {
       ) : episodes.length === 0 ? (
         <div className="text-center p-16 rounded-2xl bg-card border border-dashed border-border max-w-xl mx-auto">
           <p className="font-display text-xl text-foreground mb-2">قريباً جداً</p>
-          <p className="text-sm text-muted-foreground">حلقات الموسم الأول قيد التصوير. تابعنا لتكون أول من يشاهد.</p>
+          <p className="text-sm text-muted-foreground">حلقات الموسم الأول قيد التصوير. تابعنا لتصلك أولى الحلقات.</p>
         </div>
       ) : filtered.length === 0 ? (
         <div className="mx-auto max-w-xl rounded-2xl border border-dashed border-primary/20 bg-card p-12 text-center relative overflow-hidden">
           <div className="absolute inset-0 bg-primary/5 pointer-events-none" />
-          <p className="font-display text-xl text-foreground relative z-10">هذا البحث قيد التوثيق حالياً...</p>
+          <p className="font-display text-xl text-foreground relative z-10">لم نوثّق هذا بعد</p>
           <p className="mt-2 text-sm text-muted-foreground relative z-10 leading-relaxed">
             لا توجد نتائج مطابقة لـ <span className="font-bold text-foreground">"{query}"</span> حتى الآن. هل جربت استكشاف <button onClick={() => setQuery("خياط")} className="font-bold text-primary underline underline-offset-4 hover:text-primary/80">مهنة الخياط</button> أو البحث في <button onClick={() => setQuery("شارع السينما")} className="font-bold text-primary underline underline-offset-4 hover:text-primary/80">شارع السينما</button>؟
           </p>
           <Button variant="outline" className="mt-6 rounded-full relative z-10 bg-background" onClick={() => setQuery("")}>
-            <RotateCcw size={15} className="ml-2" /> مسح البحث وإظهار الكل
+            <RotateCcw size={15} className="ml-2" /> امسح البحث واعرض الجميع
           </Button>
         </div>
       ) : (
@@ -364,7 +364,7 @@ function EpisodesPage() {
                   whileTap={reduceMotion ? undefined : { scale: 0.88 }}
                   transition={elasticSnappy}
                 >
-                  تحميل المزيد
+                  اعرض المزيد من الحلقات
                 </motion.button>
               </Button>
             </div>

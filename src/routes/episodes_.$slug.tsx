@@ -146,12 +146,12 @@ function EpisodeDetail() {
       {/* Hero */}
       <div className="container mx-auto px-6 pt-10 pb-6">
         <Link to="/episodes" className="text-xs text-muted-foreground hover:text-primary inline-flex items-center gap-1 mb-6">
-          <ArrowRight size={12} /> كل الحلقات
+          <ArrowRight size={12} /> جميع الحلقات
         </Link>
         <div className="max-w-4xl md:flex md:items-start md:gap-7">
           <GuestNoon guest={ep} name={ep.character_name ?? ep.title} className="mb-5 w-16 shrink-0 md:mb-0 md:mt-2 md:w-24" />
           <div>
-          {ep.episode_number && <span className="text-xs font-bold text-primary tracking-widest">حلقة {ep.episode_number} · الموسم {ep.season ?? 1}</span>}
+          {ep.episode_number && <span className="text-xs font-bold text-primary tracking-widest">الحلقة {ep.episode_number} · الموسم {ep.season ?? 1}</span>}
           <TextReveal
             lead
             as="h1"
@@ -192,7 +192,7 @@ function EpisodeDetail() {
                 tabs?.scrollIntoView({ behavior: "smooth", block: "start" });
               }}
             >
-              <span className="text-xs font-bold text-muted-foreground transition-colors group-hover:text-primary">اسحب لتقرأ الحكاية الكاملة</span>
+              <span className="text-xs font-bold text-muted-foreground transition-colors group-hover:text-primary">اسحب لقراءة القصة</span>
               <div className="w-6 h-6 rounded-full border border-border/60 flex items-center justify-center bg-card shadow-sm transition-colors group-hover:border-primary/40 group-hover:bg-primary/5">
                 <ArrowRight size={12} className="rotate-90 text-muted-foreground transition-colors group-hover:text-primary" />
               </div>
@@ -212,7 +212,7 @@ function EpisodeDetail() {
               </TabsList>
               
               <TabsContent value="story" className="animate-in fade-in slide-in-from-bottom-2 duration-500">
-                <MobileReadMore text={ep.story} more="كمّل الحكاية" className="prose text-foreground leading-loose whitespace-pre-wrap text-base md:text-lg" />
+                <MobileReadMore text={ep.story} more="اقرأ المزيد" className="prose text-foreground leading-loose whitespace-pre-wrap text-base md:text-lg" />
               </TabsContent>
               
               {ep.behind_the_scenes && (
@@ -221,7 +221,7 @@ function EpisodeDetail() {
                     <div className="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-full blur-3xl -mr-10 -mt-10 pointer-events-none" />
                     <span className="text-xs font-bold text-primary tracking-widest">محتوى حصري</span>
                     <h2 className="font-display text-2xl text-foreground mt-2 mb-4">ما لم يظهر في الحلقة</h2>
-                    <MobileReadMore text={ep.behind_the_scenes} more="كمّل القراءة" className="text-foreground/90 leading-relaxed whitespace-pre-wrap relative z-10 text-base md:text-lg" />
+                    <MobileReadMore text={ep.behind_the_scenes} more="اقرأ المزيد" className="text-foreground/90 leading-relaxed whitespace-pre-wrap relative z-10 text-base md:text-lg" />
                   </section>
                 </TabsContent>
               )}
@@ -234,8 +234,8 @@ function EpisodeDetail() {
       {!!ep.audience_comments?.length && (
         <section className="container mx-auto px-6 pb-12" aria-labelledby="audience-comments">
           <div className="max-w-3xl mx-auto">
-            <h2 id="audience-comments" className="font-display text-xl md:text-2xl text-foreground">قالوا عن الحلقة</h2>
-            <p className="mt-1 text-xs text-muted-foreground">من تعليقات الناس على إنستغرام</p>
+            <h2 id="audience-comments" className="font-display text-xl md:text-2xl text-foreground">من تعليقات المشاهدين</h2>
+            <p className="mt-1 text-xs text-muted-foreground">على إنستغرام</p>
             <ul className="mt-5 space-y-4">
               {ep.audience_comments.map((c) => (
                 <li key={c} className="border-r-2 border-primary/50 pr-4 leading-loose text-muted-foreground">{c}</li>
@@ -261,8 +261,8 @@ function EpisodeDetail() {
         <section className="container mx-auto px-6 pb-12" aria-labelledby="episode-topics">
           <div className="max-w-3xl mx-auto rounded-2xl border border-border/60 bg-card px-5 py-5 md:p-8">
             <MobileFold
-              label="مواضيع في هذه الحلقة"
-              head={<h2 id="episode-topics" className="font-display text-xl md:text-2xl text-foreground md:mb-4">مواضيع في هذه الحلقة</h2>}
+              label="موضوعات الحلقة"
+              head={<h2 id="episode-topics" className="font-display text-xl md:text-2xl text-foreground md:mb-4">موضوعات الحلقة</h2>}
             >
             <p className="pt-3 md:pt-0 leading-loose text-muted-foreground">{topic.summary}</p>
             <ul className="mt-5 flex flex-wrap gap-2">
@@ -271,7 +271,7 @@ function EpisodeDetail() {
               ))}
             </ul>
             <Link to="/irbid-memory" className="mt-5 inline-block text-sm font-bold text-primary hover:underline">
-              المزيد من ذاكرة إربد: مهن وأماكن وحكايات
+              المزيد من ذاكرة إربد
             </Link>
             </MobileFold>
           </div>
@@ -305,7 +305,7 @@ function EpisodeDetail() {
         <section className="container mx-auto border-t border-border/60 px-6 py-12 md:py-16">
           <div className="mb-5 md:mb-8 flex items-end justify-between gap-4">
             <div><span className="text-xs font-bold tracking-widest text-primary">تابع الحكاية</span><h2 className="mt-2 font-display text-3xl text-foreground">حلقات قد تعجبك</h2></div>
-            <Link to="/episodes" className="text-sm font-bold text-primary">كل الأرشيف</Link>
+            <Link to="/episodes" className="text-sm font-bold text-primary">جميع الحلقات</Link>
           </div>
           <div className={`${SWIPE_ROW} md:grid-cols-3`}>
             {related.map((item) => (
@@ -323,9 +323,9 @@ function EpisodeDetail() {
             <div className="inline-flex w-12 h-12 rounded-2xl bg-gradient-warm items-center justify-center shadow-glow mb-4">
               <AskIcon size={22} className="text-primary-foreground" />
             </div>
-            <h2 className="font-display text-3xl text-foreground mb-2">عندك سؤال للضيف؟</h2>
+            <h2 className="font-display text-3xl text-foreground mb-2">هل لديك سؤال للضيف؟</h2>
             <p className="text-sm text-muted-foreground">
-              نختار أفضل الأسئلة من الجمهور ونطرحها في الحلقات القادمة. سؤالك ممكن يصير جزء من البرنامج.
+              نختار من أسئلة المشاهدين ما نطرحه على ضيوفنا في حلقات لاحقة.
             </p>
           </div>
           <QuestionForm episodeId={ep.id} target={ep.character_name ?? ep.title} />
@@ -399,14 +399,14 @@ function ShareActions({ title, slug }: { title: string; slug: string }) {
 
   return (
     <div className="mt-7 flex flex-wrap gap-2" aria-label="مشاركة الحلقة">
-      <Button variant="outline" className="rounded-full" onClick={share}><ShareIcon size={17} /> مشاركة</Button>
+      <Button variant="outline" className="rounded-full" onClick={share}><ShareIcon size={17} /> شارك الحلقة</Button>
       <Button 
         variant="outline" 
         className={`rounded-full transition-all duration-300 ${copied ? "border-green-500/50 bg-green-500/10 text-green-600" : ""}`} 
         onClick={copy}
       >
         {copied ? <Check size={15} className="animate-in zoom-in duration-300" /> : <Link2 size={15} className="animate-in zoom-in duration-300" />} 
-        {copied ? "تم النسخ" : "نسخ الرابط"}
+        {copied ? "تم النسخ" : "انسخ الرابط"}
       </Button>
       <Button asChild variant="outline" className="rounded-full"><a href={`https://wa.me/?text=${encodeURIComponent(`${title} — ${url}`)}`} target="_blank" rel="noreferrer"><MessageCircle size={15} /> واتساب</a></Button>
     </div>
@@ -430,7 +430,7 @@ function QuestionForm({ episodeId, target }: { episodeId: string; target: string
     });
     setBusy(false);
     if (error) { toast.error(error.message); return; }
-    toast.success("وصلنا سؤالك!");
+    toast.success("وصلنا سؤالك");
     f.reset();
   };
 
@@ -447,7 +447,7 @@ function QuestionForm({ episodeId, target }: { episodeId: string; target: string
           className="min-w-0 flex-1 px-4 py-3 rounded-lg bg-input border border-border text-foreground focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none"
         />
         <Button type="submit" disabled={busy} className="h-auto rounded-full px-6 py-3 shadow-glow">
-          <Send size={14} /> {busy ? "..." : "ابعت"}
+          <Send size={14} /> {busy ? "..." : "أرسل"}
         </Button>
       </div>
     </form>

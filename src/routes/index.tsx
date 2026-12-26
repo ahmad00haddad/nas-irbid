@@ -40,9 +40,9 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "ناس إربد · حكايات أهل إربد القديمة، مهن وأماكن وذاكرة" },
-      { name: "description", content: "برنامج وثائقي يوثّق إربد بصوت أهلها: مخبز حارة البارحة، عطّار شارع الهاشمي، مقهى الكمال، سينما الزهراء، ديوان التل، ومهن وحكايات من ذاكرة المدينة." },
+      { name: "description", content: "سلسلة وثائقية مستقلة عن أهل إربد ومهنهم وذاكرة المدينة: من مخبز حارة البارحة وعطّار شارع الهاشمي إلى مقهى الكمال وسينما الزهراء وديوان التل." },
       { property: "og:title", content: "ناس إربد · حكايات أهل إربد القديمة" },
-      { property: "og:description", content: "برنامج وثائقي يوثّق إربد بصوت أهلها: مهن قديمة، أماكن عريقة، وذاكرة شفوية." },
+      { property: "og:description", content: "سلسلة وثائقية مستقلة: مهن إربد وأماكنها وذاكرتها، بصوت أهلها." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://nas-irbid.com/" },
       { name: "twitter:card", content: "summary" },
@@ -173,7 +173,7 @@ function Index() {
             <LivingNoon className="mx-auto mb-6 w-28 md:mb-7 md:w-36" />
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/30 mb-6">
               <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-              <span className="text-xs font-semibold text-primary tracking-wider">برنامج وثائقي · موسم 2026</span>
+              <span className="text-xs font-semibold text-primary tracking-wider">سلسلة وثائقية مستقلة · موسم 2026</span>
             </div>
             <motion.div
               initial={{ fontWeight: 650 }}
@@ -186,11 +186,11 @@ function Index() {
                 delay={0.3}
                 className="font-display type-display mb-6 text-foreground [font-weight:inherit]"
               >
-                {settings?.hero_title ?? "نوثّقُ إربد بصوت أهلها"}
+                {settings?.hero_title ?? "نوثّق إربد بصوت أهلها"}
               </TextReveal>
             </motion.div>
             <p className="type-lead text-muted-foreground measure mx-auto mb-10">
-              {settings?.hero_subtitle ?? "برنامج وثائقي مستقل يحفظ ذاكرة المدينة وحكايات ناسها"}
+              {settings?.hero_subtitle ?? "نلتقي أهل الحارات وأصحاب المهن، ونسمع منهم كيف عاشوا في هذه المدينة."}
             </p>
 
             <div className="flex flex-wrap gap-4 justify-center">
@@ -215,7 +215,7 @@ function Index() {
                   transition={elastic}
                   className="inline-flex items-center gap-2 px-7 py-4 rounded-full border-2 border-primary/40 text-foreground font-bold hover:bg-primary/10 transition"
                 >
-                  اقترح شخصية للحلقة الجاية
+                  اقترح حكاية
                 </MotionLink>
               </Magnetic>
             </div>
@@ -231,8 +231,8 @@ function Index() {
                   <Play size={14} className="fill-current" />
                   <span className="text-sm font-semibold tracking-wide">إجمالي مشاهدات البرنامج</span>
                 </div>
-                <div className="font-display text-4xl md:text-5xl font-bold text-primary drop-shadow-sm tracking-tight" dir="ltr">
-                  +<AnimatedCounter from={0} to={totalViews} formatter={formatCount} />
+                <div className="font-display text-4xl md:text-5xl font-bold text-primary drop-shadow-sm tracking-tight">
+                  <AnimatedCounter from={0} to={totalViews} formatter={formatCount} />
                 </div>
               </motion.div>
             )}
@@ -259,30 +259,30 @@ function Index() {
       {/* TICKER MARQUEE */}
       <section className="border-b border-border/60 bg-card py-3">
         <Marquee className="opacity-70 text-sm font-bold tracking-widest text-primary [--duration:80s]" pauseOnHover>
-          <span className="mx-8">المدينةُ ليست حجرًا ولا أسفلتًا، المدينةُ ناسُها</span>
+          <span className="mx-8">خبّاز بدأ عمله وهو ابن تسع</span>
           <span className="mx-8">•</span>
-          <span className="mx-8">هنا إربد.. حكايات المهن العتيقة وذاكرة الحارات</span>
+          <span className="mx-8">دكّان عِطارة في شارع الهاشمي منذ 1932</span>
           <span className="mx-8">•</span>
-          <span className="mx-8">من البارحة إلى اليوم.. قصص لم تُكتب نرويها بصوت من عاشوها</span>
+          <span className="mx-8">سبعون عاماً مع التمر الهندي</span>
           <span className="mx-8">•</span>
-          <span className="mx-8">أرشيف حيّ ينبض بعبق الماضي وأصالة الحاضر</span>
+          <span className="mx-8">يوم أُقيم تأبين عرار في سينما الزهراء</span>
           <span className="mx-8">•</span>
-          <span className="mx-8">وجوه ألِفناها في شوارعنا.. وحكايات لم نعرفها بعد</span>
+          <span className="mx-8">بائع كتب بدأ بما قرأه</span>
           <span className="mx-8">•</span>
-          <span className="mx-8">لأن الذاكرة الشفوية هي الكنز الحقيقي لأي مدينة</span>
+          <span className="mx-8">تحف يعزّ على صاحبها أن يبيعها</span>
           <span className="mx-8">•</span>
-          <span className="mx-8">رحلة في أزقة إربد وزواياها المنسية.. لتوثيق ما تبقى من عبق الأمس</span>
+          <span className="mx-8">إربد أيام كانت كلّها قمحاً</span>
           <span className="mx-8">•</span>
-          <span className="mx-8">برنامج ناس إربد: نافذتك على التاريخ غير المدون للمدينة</span>
+          <span className="mx-8">طالب هندسة عاد إلى محلّ أبيه</span>
           <span className="mx-8">•</span>
-          <span className="mx-8">بين دكاكين الوسط التجاري وأطراف القرى.. نبحث عن القصة الكاملة</span>
+          <span className="mx-8">أربعون عاماً لأم محمد في إربد</span>
           <span className="mx-8">•</span>
         </Marquee>
       </section>
 
       {/* LATEST EPISODES */}
       {isLoading ? (
-        <section className="container mx-auto px-6 py-16" aria-label="جاري تحميل الحلقات">
+        <section className="container mx-auto px-6 py-16" aria-label="جارٍ تحميل الحلقات">
           <Skeleton className="mb-10 h-14 w-72" />
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             <EpisodeCardSkeleton />
@@ -309,7 +309,7 @@ function Index() {
               </h2>
             </div>
             <Link to="/episodes" className="hidden md:inline-flex items-center gap-2 text-sm font-bold text-primary hover:gap-3 transition-all">
-              كل الحلقات <ArrowLeft size={16} />
+              جميع الحلقات <ArrowLeft size={16} />
             </Link>
           </div>
           <div className="max-w-6xl mx-auto">
@@ -317,25 +317,25 @@ function Index() {
               <MotionLink to="/episodes/$slug" params={{ slug: episodes[0].slug } as never} whileHover={{ y: -8, scale: 1.01 }} whileTap={{ scale: 0.96 }} transition={elastic} data-cursor-text="شاهد" className="group mb-7 block overflow-hidden rounded-3xl border border-primary/30 bg-card shadow-deep transition-colors hover:border-primary/70">
                 <div className="grid md:grid-cols-[1.35fr_1fr]">
                   <div className="relative min-h-72 overflow-hidden bg-secondary md:min-h-[25rem]">
-                    <img src={episodes[0].cover_image_url ?? `https://img.youtube.com/vi/${episodes[0].youtube_id}/hqdefault.jpg`} srcSet={coverSrcSet(episodes[0].cover_image_url)} sizes="(max-width: 768px) 100vw, 660px" alt={`صورة الحلقة المميزة ${episodes[0].title}`} className="h-full w-full object-cover elastic-zoom" />
+                    <img src={episodes[0].cover_image_url ?? `https://img.youtube.com/vi/${episodes[0].youtube_id}/hqdefault.jpg`} srcSet={coverSrcSet(episodes[0].cover_image_url)} sizes="(max-width: 768px) 100vw, 660px" alt={`صورة حلقة ${episodes[0].title}`} className="h-full w-full object-cover elastic-zoom" />
                     <div className="absolute inset-0 bg-gradient-to-t from-foreground/60 via-transparent to-transparent" />
                     <div className="absolute bottom-6 right-6 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-glow elastic-move group-hover:scale-110"><Play size={20} fill="currentColor" /></div>
                     {episodes[0].instagram_views && episodes[0].instagram_views > 0 ? (
                       <div className="absolute bottom-6 left-6 flex items-center gap-1.5 z-10 text-xs font-bold text-white drop-shadow-md">
                         <Play size={12} fill="currentColor" className="opacity-90" />
-                        <span dir="ltr">{formatCount(episodes[0].instagram_views)}</span>
+                        <span>{formatCount(episodes[0].instagram_views)}</span>
                       </div>
                     ) : null}
                   </div>
                   <div className="flex flex-col justify-center p-7 md:p-10">
-                    <span className="text-xs font-bold tracking-widest text-primary">الحلقة المميزة · {episodes[0].episode_number ? `رقم ${episodes[0].episode_number}` : "الأحدث"}</span>
+                    <span className="text-xs font-bold tracking-widest text-primary">{episodes[0].episode_number ? `الحلقة ${episodes[0].episode_number}` : "أحدث حلقة"}</span>
                     <h3 className="mt-3 font-display text-3xl leading-tight text-foreground md:text-4xl">{episodes[0].title}</h3>
                     {episodes[0].short_description && <p className="mt-4 line-clamp-4 leading-relaxed text-muted-foreground">{episodes[0].short_description}</p>}
                     <div className="mt-6 flex flex-wrap gap-4 text-sm text-muted-foreground">
                       {episodes[0].character_name && <strong className="text-foreground">{episodes[0].character_name}</strong>}
                       {episodes[0].neighborhood && <span className="inline-flex items-center gap-1"><PlaceIcon size={16} />{episodes[0].neighborhood}</span>}
                     </div>
-                    <span className="mt-8 inline-flex items-center gap-2 font-bold text-primary">شاهد الحكاية <ArrowLeft size={16} /></span>
+                    <span className="mt-8 inline-flex items-center gap-2 font-bold text-primary">شاهد الحلقة <ArrowLeft size={16} /></span>
                   </div>
                 </div>
               </MotionLink>
@@ -355,7 +355,7 @@ function Index() {
             </StaggerContainer>
             <FadeIn direction="up" delay={0.2} className="mt-10 flex justify-center">
               <MotionLink whileHover={{ scale: 1.06 }} whileTap={{ scale: 0.92 }} transition={elastic} to="/episodes" className="inline-flex items-center gap-2 px-7 py-3 rounded-full border-2 border-primary/40 text-foreground font-bold hover:bg-primary/10 transition">
-                كل الحلقات <ArrowLeft size={16} />
+                جميع الحلقات <ArrowLeft size={16} />
               </MotionLink>
             </FadeIn>
           </div>
@@ -365,20 +365,20 @@ function Index() {
       {/* PARTICIPATION GRID */}
       <section className="container mx-auto px-6 py-14 md:py-24">
         <FadeIn className="text-center max-w-2xl mx-auto mb-8 md:mb-16">
-          <span className="text-xs font-bold text-primary tracking-widest">شاركنا الحكاية</span>
+          <span className="text-xs font-bold text-primary tracking-widest">شارك في البرنامج</span>
           <h2 className="font-display text-4xl md:text-5xl mt-3 mb-4 text-foreground">
-            البرنامج <span className="text-primary">يصنعه أهله</span>
+            من نلتقي <span className="text-primary">في إربد؟</span>
           </h2>
           <p className="text-muted-foreground leading-relaxed">
-            رأيك واقتراحاتك جزء من كل حلقة. اختر كيف تريد أن تشارك:
+            اقترح علينا من نلتقيه، أو اسأل أحد ضيوفنا، أو شارك حلقة أحببتها.
           </p>
         </FadeIn>
 
         <StaggerContainer className={`${SWIPE_ROW} md:grid-cols-2 lg:grid-cols-3`}>
           {[
-            { icon: SuggestIcon, title: "رشّح شخصية", text: "تعرف حدا يستاهل حلقة؟ صاحب مهنة قديمة، حكواتي، أو ست بيتٍ بحكاية؟", link: "/suggest", cta: "ابعت ترشيحك" },
-            { icon: AskIcon, title: "اسأل الضيف", text: "اختر شخصية من حلقاتنا واسألها سؤالك — ممكن نطرحه عليها في حلقة قادمة.", link: "/ask", cta: "أرسل سؤالك" },
-            { icon: ShareIcon, title: "انشر الحلقة", text: "كل مشاركة بتوصل البرنامج لعائلة جديدة، وحكاية إربد لجمهور أوسع.", link: "/episodes", cta: "شاهد الحلقات" },
+            { icon: SuggestIcon, title: "رشّح شخصية", text: "هل تعرف في إربد صاحب مهنة قديمة، أو حكواتياً، أو امرأة تودّ أن تروي حكايتها؟", link: "/suggest", cta: "رشّح شخصية" },
+            { icon: AskIcon, title: "اسأل الضيف", text: "اختر أحد ضيوفنا واكتب ما تودّ أن تسأله. قد نطرح سؤالك في حلقة لاحقة.", link: "/ask", cta: "اسأل الضيف" },
+            { icon: ShareIcon, title: "شارك حلقة", text: "أرسل الحلقة إلى من يعرف هذه الحارة، أو من تذكّرك الحكاية به.", link: "/episodes", cta: "شاهد الحلقات" },
           ].map(({ icon: Icon, title, text, link, cta }) => (
             <StaggerItem key={title} className={SWIPE_ITEM}>
               <MotionLink
@@ -426,11 +426,11 @@ function Index() {
             <div className="relative grid md:grid-cols-2 gap-10 items-center">
               <div>
                 <h2 className="font-display text-3xl md:text-5xl text-foreground leading-tight mb-4">
-                  ساعدنا نُكمل <span className="text-primary">الحكاية</span>
+                  ادعم <span className="text-primary">«ناس إربد»</span>
                 </h2>
                 <p className="text-muted-foreground leading-relaxed">
-                  البرنامج إنتاج مستقل يصنعه فريق صغير بشغف كبير. دعمك — مهما كان بسيطاً —
-                  يساعدنا في توثيق المزيد من قصص إربد قبل أن تضيع.
+                  نُنتج «ناس إربد» بفريق صغير ومستقل. تساعدنا مساهمتك في تسجيل حكايات المدينة قبل أن تضيع،
+                  ويمكنك أن تشارك بمالك أو وقتك أو خبرتك أو حكاية تعرفها.
                 </p>
               </div>
               <div className="flex md:justify-end">

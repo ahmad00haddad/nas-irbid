@@ -10,7 +10,7 @@ import { formatCount } from "@/lib/format-count";
 const PAGE_URL = "https://nas-irbid.com/partners";
 const TITLE = "شركاء ناس إربد · رعاية برنامج وثائقي عن المدينة";
 const DESCRIPTION =
-  "للشركات والمؤسسات: كيف ترعى حلقة أو موسماً من ناس إربد، وكيف يظهر اسمك، وما الذي وصل إليه البرنامج حتى الآن.";
+  "للشركات والمؤسسات: خيارات رعاية حلقات «ناس إربد» ومواسمه، وأرقام المشاهدة، وضوابط ظهور الرعاة.";
 
 async function fetchReach() {
   const { data, error } = await supabase
@@ -58,16 +58,16 @@ const topEpisodes = [
 ];
 
 const options = [
-  { title: "رعاية ريل", desc: "بطاقة رعاية في ريل واحد، وذكر في وصف المنشور." },
-  { title: "رعاية حلقة", desc: "شاشة «بدعم من» بعد الحلقة، وذكر في الوصف، وشعار على الموقع." },
-  { title: "رعاية موسم", desc: "ظهور في كل حلقات الموسم وحملة إطلاقه، مع تقرير أداء شامل." },
+  { title: "رعاية مقطع قصير", desc: "بطاقة باسم الراعي في مقطع قصير واحد (ريل)، وذكر اسمه في وصف المنشور." },
+  { title: "رعاية حلقة", desc: "يظهر شعار المؤسسة بعد الحلقة على شاشة «بدعم من» وفي الموقع، ويُذكر اسمها في وصف الحلقة." },
+  { title: "رعاية موسم", desc: "يظهر اسم المؤسسة في جميع حلقات الموسم وحملة إطلاقه، وتتسلّم تقريراً شاملاً عن الأداء." },
 ];
 
 const rules = [
-  "شاشة مستقلة من 3 إلى 5 ثوانٍ، ولا شعار داخل المشاهد أثناء السرد.",
-  "راعٍ رئيسي واحد لكل حلقة.",
-  "القرار التحريري يبقى لفريق البرنامج، ويمكنكم اقتراح قصص وشخصيات.",
-  "محتوى إنساني وتراثي، بلا سياسة ولا جدل.",
+  "تظهر الرعاية على شاشة مستقلة من 3 إلى 5 ثوانٍ، وتخلو مشاهد الحلقة من الشعارات.",
+  "لكل حلقة راعٍ رئيسي واحد.",
+  "يمكنكم اقتراح حكايات وشخصيات، ويبقى القرار التحريري لفريق البرنامج.",
+  "محتوى إنساني وتراثي، بعيد عن السياسة والجدل.",
 ];
 
 function PartnersPage() {
@@ -90,41 +90,41 @@ function PartnersPage() {
       <FadeIn lead className="mx-auto max-w-3xl text-center">
         <LivingNoon className="mx-auto mb-6 w-16 md:w-20" />
         <h1 className="mb-5 font-display text-4xl leading-[1.5] text-foreground md:text-6xl md:leading-[1.4]">
-          كونوا شركاء في <span className="text-gradient-gold">ذاكرة إربد</span>
+          شاركونا في <span className="text-gradient-gold">توثيق إربد</span>
         </h1>
         <p className="text-lg leading-loose text-muted-foreground">
-          «ناس إربد» برنامج وثائقي مستقل يوثّق حرف المدينة ومقاهيها وعائلاتها بصوت أهلها. رعايتكم
-          تعني حلقة جديدة تُصوَّر وتُحفظ، واسمكم مرتبط بها على الموقع والمنصات.
+          «ناس إربد» سلسلة وثائقية مستقلة عن حرف المدينة ومقاهيها وعائلاتها، بصوت أهلها. رعايتكم تعني
+          حلقة جديدة تُصوَّر وتُحفظ، ويقترن اسمكم بها على الموقع والمنصات.
         </p>
       </FadeIn>
 
       {counted > 0 && (
         <section aria-labelledby="reach" className="mx-auto mt-16 max-w-4xl">
           <h2 id="reach" className="sr-only">
-            أرقام البرنامج
+            «ناس إربد» بالأرقام
           </h2>
           <dl className="grid grid-cols-3 gap-3 sm:gap-6">
             {stats.map((s) => (
               <div
                 key={s.label}
-                className="flex flex-col-reverse rounded-2xl border border-border/60 bg-card p-4 text-center sm:p-7"
+                className="flex flex-col-reverse rounded-2xl border border-border/60 bg-card px-2 py-4 text-center sm:p-7"
               >
                 <dt className="mt-1 text-xs text-muted-foreground sm:text-sm">{s.label}</dt>
-                <dd className="font-display text-2xl text-gradient-gold sm:text-4xl" dir="ltr">
+                <dd className="whitespace-nowrap font-display text-xl text-gradient-gold sm:text-4xl">
                   {formatCount(s.value)}
                 </dd>
               </div>
             ))}
           </dl>
           <p className="mt-3 text-center text-xs text-muted-foreground">
-            من {counted} حلقة على السوشال ميديا، بنشر مستقل دون إعلان ممول.
+            حصيلة {counted} حلقة على منصات التواصل الاجتماعي، من دون إعلانات مدفوعة.
           </p>
         </section>
       )}
 
       <section aria-labelledby="watch" className="mx-auto mt-20 max-w-4xl">
         <h2 id="watch" className="mb-8 text-center font-display text-3xl text-foreground">
-          شاهدوا حلقة قبل أن نلتقي
+          حلقات مختارة
         </h2>
         <div className="grid gap-4 sm:grid-cols-2">
           {topEpisodes.map((ep) => (
@@ -139,7 +139,7 @@ function PartnersPage() {
                 <span className="text-sm text-muted-foreground">{ep.note}</span>
               </span>
               {!!viewsOf(ep.slug) && (
-                <span className="shrink-0 font-bold text-primary" dir="ltr">
+                <span className="shrink-0 font-bold text-primary">
                   {formatCount(viewsOf(ep.slug)!)}
                 </span>
               )}
@@ -150,12 +150,12 @@ function PartnersPage() {
 
       <section aria-labelledby="options" className="mx-auto mt-20 max-w-5xl">
         <h2 id="options" className="mb-8 text-center font-display text-3xl text-foreground">
-          أشكال الشراكة
+          خيارات الرعاية
         </h2>
         <div className="grid gap-5 md:grid-cols-3">
           {options.map((o) => (
             <div key={o.title} className="rounded-2xl border border-border/60 bg-card p-7">
-              <h3 className="mb-3 font-display text-2xl text-gradient-gold">{o.title}</h3>
+              <h3 className="mb-3 font-display text-xl text-gradient-gold">{o.title}</h3>
               <p className="text-sm leading-loose text-muted-foreground">{o.desc}</p>
             </div>
           ))}
@@ -172,10 +172,10 @@ function PartnersPage() {
 
       <section aria-labelledby="start" className="mx-auto mt-20 max-w-3xl text-center">
         <h2 id="start" className="mb-4 font-display text-3xl text-foreground">
-          نبدأ بلقاء قصير
+          لنبدأ الحديث
         </h2>
         <p className="mb-8 leading-loose text-muted-foreground">
-          أخبرونا عن مؤسستكم وما يهمّها في المدينة، ونقترح حلقة تناسبها ونرسل لكم الملف التعريفي.
+          أخبرونا عن مؤسستكم وما يهمّها في إربد، نرسل إليكم الملف التعريفي ونقترح الرعاية المناسبة.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-3">
           <a
