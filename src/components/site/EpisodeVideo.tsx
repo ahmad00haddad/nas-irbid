@@ -36,7 +36,7 @@ export function EpisodeVideo({ slug, title, youtubeId, cover }: Props) {
         className="elastic-zoom h-full w-full object-cover"
         style={{ objectPosition: `${Math.round(x * 100)}% 20%` }}
       />
-      <span className="absolute bottom-5 start-5 flex h-16 items-stretch overflow-hidden rounded-xl bg-card shadow-deep">
+      <span className="absolute bottom-24 start-5 md:bottom-5 flex h-16 items-stretch overflow-hidden rounded-xl bg-card shadow-deep">
         <span className="grid w-16 place-items-center bg-primary">
           <Noon className="w-10 text-primary-foreground">
             <NoonDot>
