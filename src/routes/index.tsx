@@ -142,7 +142,7 @@ function Index() {
   const { latest } = Route.useLoaderData();
   const reduceMotion = useReducedMotion();
   const { data: settings } = useSiteSettings();
-  const upcoming = useNextEpisodes();
+  const teasers = useNextEpisodes();
   const { data: episodes = [], isLoading, isError, refetch } = useQuery({
     queryKey: ["home-episodes"],
     queryFn: fetchHomeEpisodes,
@@ -161,6 +161,7 @@ function Index() {
     },
   });
 
+  const upcoming = teasers.filter((n) => !episodes.some((ep) => ep.id === n.id));
   return (
     <>
       {/* HERO TEXT */}
