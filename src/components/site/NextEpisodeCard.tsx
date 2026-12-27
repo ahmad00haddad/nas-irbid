@@ -64,7 +64,7 @@ export function LaterEpisodeHint({ next }: { next: NextEpisode }) {
 
   return (
     <div
-      className="mx-4 overflow-hidden rounded-b-2xl bg-primary/15 md:mx-8"
+      className="mx-4 overflow-hidden rounded-b-2xl border border-t-0 border-primary/15 bg-card shadow-sm md:mx-8"
       onPointerEnter={(e) => e.pointerType === "mouse" && setOpen(true)}
       onPointerLeave={(e) => e.pointerType === "mouse" && setOpen(false)}
     >
@@ -98,7 +98,7 @@ export function LaterEpisodeHint({ next }: { next: NextEpisode }) {
         <motion.div
           animate={{ y: open ? 0 : -24, scale: open ? 1 : 0.96, opacity: open ? 1 : 0 }}
           transition={still ? { duration: 0 } : elastic}
-          className="grid bg-primary text-primary-foreground sm:grid-cols-[1fr_1.4fr]"
+          className="grid border-t border-primary/10 bg-card text-foreground sm:grid-cols-[1fr_1.4fr]"
         >
           {next.cover && (
             <div className="relative aspect-[4/5] sm:aspect-auto sm:min-h-72">
@@ -113,9 +113,9 @@ export function LaterEpisodeHint({ next }: { next: NextEpisode }) {
             </div>
           )}
           <div className="flex flex-col justify-center p-5 md:p-8">
-            <span className="text-xs font-bold tracking-widest text-gold">وبعدها{next.when && ` · ${next.when}`}</span>
-            <p className="mt-2 font-display text-xl leading-tight text-primary-foreground md:text-2xl">{next.title}</p>
-            {next.teaser && <p className="mt-2 text-sm leading-relaxed text-primary-foreground/85">{next.teaser}</p>}
+            <span className="text-xs font-bold tracking-widest text-primary">وبعدها{next.when && ` · ${next.when}`}</span>
+            <p className="mt-2 font-display text-xl leading-tight text-foreground md:text-2xl">{next.title}</p>
+            {next.teaser && <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{next.teaser}</p>}
           </div>
         </motion.div>
       </motion.div>
