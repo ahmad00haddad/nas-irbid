@@ -1,12 +1,14 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useLocation } from "@tanstack/react-router";
 import { Instagram, Youtube } from "lucide-react";
 import { ContactIcon } from "@/components/site/icons";
 import { Wordmark } from "@/components/site/Brand";
+import { RemindMe } from "@/components/site/RemindMe";
 import { MobileFold } from "@/components/ui/mobile-fold";
 import { useSiteSettings, DEFAULT_SETTINGS } from "@/lib/site-settings";
 
 export function Footer() {
   const { data: s } = useSiteSettings();
+  const { pathname } = useLocation();
   const settings = s ?? DEFAULT_SETTINGS;
   const igUrl = `https://instagram.com/${settings.instagram_handle.replace(/^@/, "")}`;
 
@@ -14,6 +16,9 @@ export function Footer() {
     <footer className="mt-14 bg-forest pb-[var(--bottom-nav-h)] text-card md:mt-24">
       <div className="container mx-auto px-6 pt-9 md:pt-12" aria-hidden="true">
         <div className="pattern-noon-row h-[54px]" />
+      </div>
+      <div className="container mx-auto px-6 pt-8 empty:hidden md:pt-10">
+        {!/^\/(admin|auth|reminder)/.test(pathname) && <RemindMe place="footer" />}
       </div>
       <div className="container mx-auto px-6 py-10 md:py-14 grid md:grid-cols-3 gap-7 md:gap-10">
         <div>

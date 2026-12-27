@@ -8,6 +8,7 @@ import { ArrowRight, Send, Link2, MessageCircle, Check } from "lucide-react";
 import { AskIcon, DateIcon, GuestIcon, PlaceIcon, ShareIcon } from "@/components/site/icons";
 import { Button } from "@/components/ui/button";
 import { PublicEpisodeCard, type PublicEpisode } from "@/components/site/PublicEpisodeCard";
+import { RemindMe } from "@/components/site/RemindMe";
 import { NextEpisodeCard } from "@/components/site/NextEpisodeCard";
 import { useNextEpisodes } from "@/lib/next-episode";
 import { ReadingProgressBar } from "@/components/ui/reading-progress";
@@ -186,6 +187,7 @@ function EpisodeDetail() {
               allowFullScreen
             />
           </div>
+          <RemindMe place="episode" />
           {ep.story && (
             <div 
               className="mt-6 mx-auto flex flex-col items-center justify-center gap-2 cursor-pointer group animate-[bounce_2.5s_infinite] relative z-20"
@@ -251,7 +253,7 @@ function EpisodeDetail() {
       {next && (
         <section className="container mx-auto px-6 pb-12">
           <div className="mx-auto max-w-3xl">
-            <NextEpisodeCard next={next} />
+            <NextEpisodeCard next={next} remind={!ep.youtube_id} />
           </div>
         </section>
       )}
