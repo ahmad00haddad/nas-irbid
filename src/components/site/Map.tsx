@@ -132,22 +132,27 @@ function ZoomWatcher({ onZoom }: { onZoom: (z: number) => void }) {
   return null;
 }
 
-// ── Fit map to all markers ONCE on first load only ──────────────────────────
-function FitToMarkers({ episodes }: { episodes: Episode[] }) {
+// ── Fit map to all markers on first load, upcoming pins included ─────────────
+// التشويقات تصل بطلب منفصل، فنعيد الضبط إن تأخرت، ما لم يلمس الزائر الخريطة
+function FitToMarkers({ episodes, upcoming, locked }: { episodes: Episode[]; upcoming: PlacedNext[]; locked: boolean }) {
   const map = useMap();
   const hasFit = useRef(false);
 
   useEffect(() => {
-    if (hasFit.current || episodes.length === 0) return;
+    if (episodes.length === 0 || (hasFit.current && (locked || upcoming.length === 0))) return;
     hasFit.current = true;
-    if (episodes.length === 1) {
-      map.setView([episodes[0].latitude, episodes[0].longitude], 16, { animate: true });
+    const points: [number, number][] = [
+      ...episodes.map((ep): [number, number] => [ep.latitude, ep.longitude]),
+      ...upcoming.map((n): [number, number] => [n.lat, n.lng]),
+    ];
+    if (points.length === 1) {
+      map.setView(points[0], 16, { animate: true });
       return;
     }
-    const bounds = L.latLngBounds(episodes.map((ep) => [ep.latitude, ep.longitude]));
-    map.fitBounds(bounds, { ...FIT_PADDING, maxZoom: 16, animate: true });
+    map.fitBounds(L.latLngBounds(points), { ...FIT_PADDING, maxZoom: 16, animate: true });
+  // العدد وحده يعيد الضبط، لا اللمس ولا تغيّر المراجع
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [map, episodes.length]);
+  }, [map, episodes.length > 0, upcoming.length]);
 
   return null;
 }
@@ -374,6 +379,7 @@ export default function Map({ episodes, upcoming = [] }: { episodes: Episode[]; 
   const [locating, setLocating] = useState(false);
   const [activeGroup, setActiveGroup] = useState<Group | null>(null);
   const [hasInteracted, setHasInteracted] = useState(false);
+  const placedUpcoming = placeUpcoming(upcoming);
   const containerRef = useRef<HTMLDivElement>(null);
   const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
 
@@ -694,7 +700,7 @@ export default function Map({ episodes, upcoming = [] }: { episodes: Episode[]; 
           maxZoom={19}
         />
         <ZoomControl position="bottomright" />
-        <FitToMarkers episodes={filteredEpisodes} />
+        <FitToMarkers episodes={filteredEpisodes} upcoming={placedUpcoming} locked={hasInteracted} />
         <ZoomWatcher onZoom={setZoom} />
 
         {/* User location marker */}
@@ -770,7 +776,7 @@ export default function Map({ episodes, upcoming = [] }: { episodes: Episode[]; 
         })}
 
         <UpcomingPins
-          items={placeUpcoming(upcoming)}
+          items={placedUpcoming}
           openId={activeGroup?.next?.id}
           onOpen={isMobile ? openUpcoming : undefined}
         />
@@ -929,7 +935,7 @@ export default function Map({ episodes, upcoming = [] }: { episodes: Episode[]; 
               if (groupedEpisodes.length === 0) {
                 mapObj.setView(IRBID_CENTER, 14, { animate: true });
               } else {
-                const bounds = L.latLngBounds(groupedEpisodes.map((g) => [g.lat, g.lng]));
+                const bounds = L.latLngBounds([...groupedEpisodes, ...placedUpcoming].map((g) => [g.lat, g.lng]));
                 mapObj.fitBounds(bounds, { ...FIT_PADDING, maxZoom: 16, animate: true });
               }
             }}

@@ -5,9 +5,9 @@ import type { NextEpisode } from "@/lib/next-episode";
 
 export type PlacedNext = NextEpisode & { lat: number; lng: number; later: boolean };
 
-/** أقرب حلقة ثم التي بعدها فقط، مثل الرئيسية؛ ولا تظهر حلقة بلا موقع. */
+/** كل حلقة لها تشويقة وموقع: الأولى بارزة، وما بعدها دوائر هادئة. */
 export function placeUpcoming(list: NextEpisode[]): PlacedNext[] {
-  return list.slice(0, 2).flatMap((n, i) =>
+  return list.flatMap((n, i) =>
     n.lat != null && n.lng != null ? [{ ...n, lat: n.lat, lng: n.lng, later: i > 0 }] : [],
   );
 }
