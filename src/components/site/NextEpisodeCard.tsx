@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from "react";
+import { useId, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ChevronDown, Clapperboard } from "lucide-react";
 import { BlurImage } from "@/components/ui/blur-image";
@@ -53,31 +53,23 @@ export function NextEpisodeCard({ next, layout = "wide" }: { next: NextEpisode; 
 }
 
 /**
- * ما بعد القادمة: طرف بطاقة طالع من تحت البطاقة الكبيرة. بالتأشير (أو اللمس) ينزل
+ * ما بعد القادمة: طرف بطاقة طالع من تحت البطاقة الكبيرة. بالكبس ينزل
  * بنابض مرن وتظهر صورته كاملة. يوضع مباشرة تحت NextEpisodeCard بدون فراغ.
  */
 export function LaterEpisodeHint({ next }: { next: NextEpisode }) {
   const [open, setOpen] = useState(false);
-  const pointer = useRef("");
   const still = useReducedMotion();
   const id = useId();
 
   return (
     <div
       className="mx-4 overflow-hidden rounded-b-2xl border border-t-0 border-primary/15 bg-card shadow-sm md:mx-8"
-      onPointerEnter={(e) => e.pointerType === "mouse" && setOpen(true)}
-      onPointerLeave={(e) => e.pointerType === "mouse" && setOpen(false)}
     >
       <button
         type="button"
         aria-expanded={open}
         aria-controls={id}
-        onPointerDown={(e) => (pointer.current = e.pointerType)}
-        onClick={() => {
-          // الماوس فتحها بالتأشير أصلاً، فالنقرة لا تغلقها
-          setOpen((v) => (pointer.current === "mouse" ? true : !v));
-          pointer.current = "";
-        }}
+        onClick={() => setOpen((v) => !v)}
         className="flex w-full items-center justify-between gap-3 px-5 py-3 text-start"
       >
         <span className="text-sm text-muted-foreground">
