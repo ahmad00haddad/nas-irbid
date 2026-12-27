@@ -157,6 +157,7 @@
   .pattern-geo { background-image: var(--pattern-geo); }
   /* صف أو عمود واحد من النقشة. round يمنع قصّ الوحدات عند الأطراف */
   .pattern-noon-col { background: var(--pattern-noon) center top / 91px auto no-repeat round; }
+  .pattern-noon-field { background: var(--pattern-noon) center / 91px auto round; }
   .pattern-noon-row { background: var(--pattern-noon-gold) left center round no-repeat; }
 
   /* Fluid editorial type scale */
@@ -378,4 +379,83 @@ html[data-intro] body::before {
   translate: 0 160%;
   visibility: hidden;
   transition: translate 0.25s ease-in, visibility 0s 0.25s;
+}
+
+/* ── ما بعد القادمة (LaterEpisodeHint): نقطة النون تنزل وتصير الصورة ──
+   الصورة بمقاسها الكامل دائماً. وهي مغلقة تُقصّ على الوجه وتُصغَّر وتُرفع إلى مكان
+   النقطة، فالفتح transform و clip-path فقط. الأرقام بلا وحدة حتى تصح القسمة. */
+.dot-drop {
+  --n: 72;                  /* عرض النون */
+  --w: 208;                 /* عرض الصورة */
+  --pad: 16;
+  --fx: 0.53; --fy: 0.47;   /* مركز الوجه في الصورة */
+  --fd: 0.6;                /* قطر الدائرة حول الوجه، نسبةً لعرض الصورة */
+  --h: calc(var(--w) * 32 / 27);
+  background-color: color-mix(in oklab, var(--gold) 70%, var(--card));
+}
+@media (min-width: 375px) { .dot-drop { --n: 88; --w: 248; } }
+@media (min-width: 640px) { .dot-drop { --n: 104; --w: 288; --pad: 24; } }
+@media (min-width: 1024px) { .dot-drop { --w: 352; } }
+@media (min-width: 1280px) { .dot-drop { --w: 384; } }
+.dot-drop-head {
+  display: flex;
+  width: 100%;
+  align-items: flex-end;    /* النون على أسفل السطر، فمكان نقطتها ثابت مهما طال العنوان */
+  gap: 1rem;
+  padding: calc(var(--pad) * 1px);
+}
+.dot-drop-head:focus-visible { outline-offset: -5px; }
+.dot-drop-noon { width: calc(var(--n) * 1px); }
+.dot-drop-photo {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: calc(var(--pad) * 1px);
+  width: calc(var(--w) * 1px);
+  height: calc(var(--h) * 1px);
+  pointer-events: none;
+}
+.dot-drop-photo > img {
+  --r: calc(var(--fd) * var(--w) / 2);
+  transform-origin: calc(var(--fx) * 100%) calc(var(--fy) * 100%);
+  /* 0.448 قطر النقطة و 0.7982 ارتفاع مركزها عن أسفل النون، من HERO_NOON */
+  scale: calc(0.448 * var(--n) / (var(--fd) * var(--w)));
+  translate:
+    calc(((1 - var(--fx)) * var(--w) - var(--n) / 2) * 1px)
+    calc((var(--pad) + 0.7982 * var(--n) + var(--fy) * var(--h)) * -1px);
+  clip-path: inset(
+    calc((var(--fy) * var(--h) - var(--r)) * 1px)
+    calc(((1 - var(--fx)) * var(--w) - var(--r)) * 1px)
+    calc(((1 - var(--fy)) * var(--h) - var(--r)) * 1px)
+    calc((var(--fx) * var(--w) - var(--r)) * 1px)
+    round calc(var(--r) * 1px));
+  transition:
+    translate 0.75s cubic-bezier(0.34, 1.36, 0.64, 1),
+    scale 0.75s cubic-bezier(0.34, 1.36, 0.64, 1),
+    clip-path 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.dot-drop[data-open="true"] .dot-drop-photo > img {
+  scale: 1;
+  translate: 0px 0px;
+  clip-path: inset(0px 0px 0px 0px round 14px);
+}
+/* الارتفاع بلا ارتداد حتى لا تهتز الصفحة تحته */
+.dot-drop-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 0.55s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s 0.55s;
+}
+.dot-drop[data-open="true"] .dot-drop-body {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition: grid-template-rows 0.55s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s;
+}
+.dot-drop-inner { padding: 0 calc(var(--pad) * 1px) calc(var(--pad) * 1px); }
+.dot-drop-space { width: calc(var(--w) * 1px); height: calc(var(--h) * 1px); }
+.dot-drop-text { opacity: 0; translate: 0 14px; transition: opacity 0.15s ease, translate 0.3s ease; }
+.dot-drop[data-open="true"] .dot-drop-text {
+  opacity: 1;
+  translate: 0 0;
+  transition: opacity 0.35s ease 0.3s, translate 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s;
 }

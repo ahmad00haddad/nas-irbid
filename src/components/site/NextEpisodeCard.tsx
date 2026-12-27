@@ -1,9 +1,9 @@
-import { useId, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { useId, useRef, useState } from "react";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 import { ChevronDown, Clapperboard } from "lucide-react";
+import { Noon } from "@/components/site/Brand";
 import { BlurImage } from "@/components/ui/blur-image";
 import { coverSrcSet } from "@/lib/covers";
-import { elastic } from "@/lib/motion";
 import type { NextEpisode } from "@/lib/next-episode";
 
 /**
@@ -53,64 +53,92 @@ export function NextEpisodeCard({ next, layout = "wide" }: { next: NextEpisode; 
 }
 
 /**
- * ما بعد القادمة: طرف بطاقة طالع من تحت البطاقة الكبيرة. بالكبس ينزل
- * بنابض مرن وتظهر صورته كاملة. يوضع مباشرة تحت NextEpisodeCard بدون فراغ.
+ * ما بعد القادمة: «النقطة إنسان». نون نقطتها وجه الضيف؛ بالكبس تنزل النقطة نفسها
+ * من الحرف وتكبر حتى تصير الصورة كاملة، ويبقى مكانها محفوظاً في النون.
+ * الصورة عنصر واحد في الحالتين، والحركة والقياسات في styles.css (.dot-drop).
+ * يوضع مباشرة تحت NextEpisodeCard بدون فراغ.
  */
 export function LaterEpisodeHint({ next }: { next: NextEpisode }) {
   const [open, setOpen] = useState(false);
   const still = useReducedMotion();
   const id = useId();
+  const root = useRef<HTMLDivElement>(null);
+  const seen = useInView(root, { once: true, amount: 0.8 });
+
+  const head = (
+    <>
+      <Noon className="dot-drop-noon shrink-0">
+        {next.cover ? (
+          <span className="block h-full w-full rounded-full border-2 border-dashed border-primary/60" />
+        ) : (
+          <span className="block h-full w-full rounded-full bg-primary" />
+        )}
+      </Noon>
+      <span className="flex min-w-0 flex-1 flex-col items-start gap-x-6 gap-y-2.5 self-center sm:flex-row sm:items-center sm:justify-between">
+        <span className="min-w-0">
+          <span className="block text-xs font-bold tracking-widest text-primary">وبعدها…{next.when && ` · ${next.when}`}</span>
+          <span className="mt-1 block font-display text-3xl font-bold leading-snug text-primary md:text-5xl">{next.title}</span>
+        </span>
+        {next.cover && (
+          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-card px-4 py-2 text-sm font-bold text-primary shadow-sm">
+            {open ? "أغلق الصورة" : "اكشف الصورة"}
+            <ChevronDown size={16} className="fold-chevron" data-open={open} aria-hidden="true" />
+          </span>
+        )}
+      </span>
+    </>
+  );
+
+  if (!next.cover) {
+    return (
+      <div className="dot-drop mx-4 rounded-b-2xl shadow-sm md:mx-8">
+        <div className="dot-drop-head">{head}</div>
+      </div>
+    );
+  }
 
   return (
-    <div
-      className="mx-4 overflow-hidden rounded-b-2xl border border-t-0 border-primary/15 bg-card shadow-sm md:mx-8"
-    >
+    <div ref={root} data-open={open} className="dot-drop relative mx-4 overflow-hidden rounded-b-2xl shadow-sm md:mx-8">
       <button
         type="button"
         aria-expanded={open}
         aria-controls={id}
         onClick={() => setOpen((v) => !v)}
-        className="flex w-full items-center justify-between gap-3 px-5 py-3 text-start"
+        className="dot-drop-head cursor-pointer text-start"
       >
-        <span className="text-sm text-muted-foreground">
-          وبعدها… <span className="font-display text-base text-foreground">{next.title}</span>
-        </span>
-        <motion.span animate={{ rotate: open ? 180 : 0 }} transition={still ? { duration: 0 } : elastic} aria-hidden="true">
-          <ChevronDown size={18} className="text-primary" />
-        </motion.span>
+        {head}
       </button>
-      <motion.div
-        id={id}
-        initial={false}
-        animate={{ height: open ? "auto" : 0 }}
-        transition={still ? { duration: 0 } : elastic}
-        className="overflow-hidden"
-        aria-hidden={!open}
-      >
+      <div id={id} className="relative" aria-hidden={!open}>
+        {/* قفزة واحدة للنقطة عند أول ظهور، مثل نقطتي الختم */}
         <motion.div
-          animate={{ y: open ? 0 : -24, scale: open ? 1 : 0.96, opacity: open ? 1 : 0 }}
-          transition={still ? { duration: 0 } : elastic}
-          className="grid border-t border-primary/10 bg-card text-foreground sm:grid-cols-[1fr_1.4fr]"
+          className="dot-drop-photo"
+          animate={seen && !still ? { y: [0, -9, 0, -4, 0] } : undefined}
+          transition={{ duration: 0.8, delay: 0.7, ease: "easeOut" }}
         >
-          {next.cover && (
-            <div className="relative aspect-[4/5] sm:aspect-auto sm:min-h-72">
-              <img
-                src={next.cover}
-                srcSet={coverSrcSet(next.cover)}
-                sizes="(max-width: 768px) 100vw, 460px"
-                alt={`صورة الحلقة التي بعدها ${next.title}`}
-                loading="lazy"
-                className="absolute inset-0 h-full w-full object-cover object-[50%_18%]"
-              />
-            </div>
-          )}
-          <div className="flex flex-col justify-center p-5 md:p-8">
-            <span className="text-xs font-bold tracking-widest text-primary">وبعدها{next.when && ` · ${next.when}`}</span>
-            <p className="mt-2 font-display text-xl leading-tight text-foreground md:text-2xl">{next.title}</p>
-            {next.teaser && <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{next.teaser}</p>}
-          </div>
+          <img
+            src={next.cover}
+            srcSet={coverSrcSet(next.cover)}
+            sizes="(min-width: 1024px) 384px, 288px"
+            alt={`صورة الحلقة التي بعدها ${next.title}`}
+            loading="lazy"
+            className="h-full w-full object-cover"
+          />
         </motion.div>
-      </motion.div>
+        <div className="dot-drop-body">
+          <div className="min-h-0 overflow-hidden">
+            <div className="dot-drop-inner sm:flex">
+              <div className="dot-drop-space shrink-0" />
+              <div className="dot-drop-text relative flex flex-1 flex-col justify-center pt-5 sm:px-8 sm:pt-0 lg:pl-[214px] xl:pl-[313px]">
+                <div className="pattern-noon-field absolute inset-y-0 left-0 hidden w-[182px] lg:block xl:w-[273px]" aria-hidden="true" />
+                <span className="text-xs font-bold tracking-widest text-primary">بعد الحلقة القادمة</span>
+                <p className="mt-2 font-display text-xl leading-relaxed text-foreground md:text-3xl md:leading-relaxed">
+                  {next.teaser || "الاسم والحكاية نتركهما للحلقة."}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
