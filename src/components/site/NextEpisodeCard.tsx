@@ -2,6 +2,7 @@ import { useId, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { ChevronDown, Clapperboard } from "lucide-react";
 import { Noon } from "@/components/site/Brand";
+import { RemindMe } from "@/components/site/RemindMe";
 import { BlurImage } from "@/components/ui/blur-image";
 import { coverSrcSet } from "@/lib/covers";
 import type { NextEpisode } from "@/lib/next-episode";
@@ -35,10 +36,10 @@ function FlyingSoon({ id, className }: { id: string; className: string }) {
 }
 
 /**
- * تشويقة الحلقة القادمة: لا رابط ولا زر، فقط «قريباً»، لأن الحلقة لم تُنشر بعد.
+ * تشويقة الحلقة القادمة: لا رابط، فقط «قريباً» وزر التذكير بالإيميل، لأن الحلقة لم تُنشر بعد.
  * tile = بشكل بطاقات الأرشيف، wide = بعرض السطر.
  */
-export function NextEpisodeCard({ next, layout = "wide" }: { next: NextEpisode; layout?: "wide" | "tile" }) {
+export function NextEpisodeCard({ next, layout = "wide", remind = true }: { next: NextEpisode; layout?: "wide" | "tile"; remind?: boolean }) {
   const wide = layout === "wide";
 
   return (
@@ -73,6 +74,7 @@ export function NextEpisodeCard({ next, layout = "wide" }: { next: NextEpisode; 
         </span>
         <h2 className={`mt-2 font-display leading-tight text-primary-foreground ${wide ? "text-xl md:text-2xl" : "text-xl"}`}>{next.title}</h2>
         {next.teaser && <p className="mt-2 text-sm leading-relaxed text-primary-foreground/85">{next.teaser}</p>}
+        {remind && <RemindMe />}
       </div>
     </div>
   );

@@ -20,6 +20,7 @@ import { Route as InstallRouteImport } from './routes/install'
 import { Route as IrbidMemoryRouteImport } from './routes/irbid-memory'
 import { Route as MapRouteImport } from './routes/map'
 import { Route as PartnersRouteImport } from './routes/partners'
+import { Route as ReminderRouteImport } from './routes/reminder'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SuggestRouteImport } from './routes/suggest'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
@@ -29,6 +30,7 @@ import { Route as AdminMessagesRouteImport } from './routes/admin.messages'
 import { Route as AdminQuestionsRouteImport } from './routes/admin.questions'
 import { Route as AdminSettingsRouteImport } from './routes/admin.settings'
 import { Route as AdminSuggestionsRouteImport } from './routes/admin.suggestions'
+import { Route as ApiEmailRouteImport } from './routes/api.email'
 import { Route as ApiPushRouteImport } from './routes/api.push'
 import { Route as EpisodesSlugRouteImport } from './routes/episodes_.$slug'
 
@@ -87,6 +89,11 @@ const PartnersRoute = PartnersRouteImport.update({
   path: '/partners',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ReminderRoute = ReminderRouteImport.update({
+  id: '/reminder',
+  path: '/reminder',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
@@ -132,6 +139,11 @@ const AdminSuggestionsRoute = AdminSuggestionsRouteImport.update({
   path: '/suggestions',
   getParentRoute: () => AdminRoute,
 } as any)
+const ApiEmailRoute = ApiEmailRouteImport.update({
+  id: '/api/email',
+  path: '/api/email',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPushRoute = ApiPushRouteImport.update({
   id: '/api/push',
   path: '/api/push',
@@ -155,6 +167,7 @@ export interface FileRoutesByFullPath {
   '/irbid-memory': typeof IrbidMemoryRoute
   '/map': typeof MapRoute
   '/partners': typeof PartnersRoute
+  '/reminder': typeof ReminderRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/suggest': typeof SuggestRoute
   '/admin/analytics': typeof AdminAnalyticsRoute
@@ -163,6 +176,7 @@ export interface FileRoutesByFullPath {
   '/admin/questions': typeof AdminQuestionsRoute
   '/admin/settings': typeof AdminSettingsRoute
   '/admin/suggestions': typeof AdminSuggestionsRoute
+  '/api/email': typeof ApiEmailRoute
   '/api/push': typeof ApiPushRoute
   '/episodes/$slug': typeof EpisodesSlugRoute
   '/admin/': typeof AdminIndexRoute
@@ -178,6 +192,7 @@ export interface FileRoutesByTo {
   '/irbid-memory': typeof IrbidMemoryRoute
   '/map': typeof MapRoute
   '/partners': typeof PartnersRoute
+  '/reminder': typeof ReminderRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/suggest': typeof SuggestRoute
   '/admin/analytics': typeof AdminAnalyticsRoute
@@ -186,6 +201,7 @@ export interface FileRoutesByTo {
   '/admin/questions': typeof AdminQuestionsRoute
   '/admin/settings': typeof AdminSettingsRoute
   '/admin/suggestions': typeof AdminSuggestionsRoute
+  '/api/email': typeof ApiEmailRoute
   '/api/push': typeof ApiPushRoute
   '/episodes/$slug': typeof EpisodesSlugRoute
   '/admin': typeof AdminIndexRoute
@@ -203,6 +219,7 @@ export interface FileRoutesById {
   '/irbid-memory': typeof IrbidMemoryRoute
   '/map': typeof MapRoute
   '/partners': typeof PartnersRoute
+  '/reminder': typeof ReminderRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/suggest': typeof SuggestRoute
   '/admin/analytics': typeof AdminAnalyticsRoute
@@ -211,6 +228,7 @@ export interface FileRoutesById {
   '/admin/questions': typeof AdminQuestionsRoute
   '/admin/settings': typeof AdminSettingsRoute
   '/admin/suggestions': typeof AdminSuggestionsRoute
+  '/api/email': typeof ApiEmailRoute
   '/api/push': typeof ApiPushRoute
   '/episodes_/$slug': typeof EpisodesSlugRoute
   '/admin/': typeof AdminIndexRoute
@@ -229,6 +247,7 @@ export interface FileRouteTypes {
     | '/irbid-memory'
     | '/map'
     | '/partners'
+    | '/reminder'
     | '/sitemap.xml'
     | '/suggest'
     | '/admin/analytics'
@@ -237,6 +256,7 @@ export interface FileRouteTypes {
     | '/admin/questions'
     | '/admin/settings'
     | '/admin/suggestions'
+    | '/api/email'
     | '/api/push'
     | '/episodes/$slug'
     | '/admin/'
@@ -252,6 +272,7 @@ export interface FileRouteTypes {
     | '/irbid-memory'
     | '/map'
     | '/partners'
+    | '/reminder'
     | '/sitemap.xml'
     | '/suggest'
     | '/admin/analytics'
@@ -260,6 +281,7 @@ export interface FileRouteTypes {
     | '/admin/questions'
     | '/admin/settings'
     | '/admin/suggestions'
+    | '/api/email'
     | '/api/push'
     | '/episodes/$slug'
     | '/admin'
@@ -276,6 +298,7 @@ export interface FileRouteTypes {
     | '/irbid-memory'
     | '/map'
     | '/partners'
+    | '/reminder'
     | '/sitemap.xml'
     | '/suggest'
     | '/admin/analytics'
@@ -284,6 +307,7 @@ export interface FileRouteTypes {
     | '/admin/questions'
     | '/admin/settings'
     | '/admin/suggestions'
+    | '/api/email'
     | '/api/push'
     | '/episodes_/$slug'
     | '/admin/'
@@ -301,8 +325,10 @@ export interface RootRouteChildren {
   IrbidMemoryRoute: typeof IrbidMemoryRoute
   MapRoute: typeof MapRoute
   PartnersRoute: typeof PartnersRoute
+  ReminderRoute: typeof ReminderRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SuggestRoute: typeof SuggestRoute
+  ApiEmailRoute: typeof ApiEmailRoute
   ApiPushRoute: typeof ApiPushRoute
   EpisodesSlugRoute: typeof EpisodesSlugRoute
 }
@@ -386,6 +412,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PartnersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/reminder': {
+      id: '/reminder'
+      path: '/reminder'
+      fullPath: '/reminder'
+      preLoaderRoute: typeof ReminderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sitemap.xml': {
       id: '/sitemap.xml'
       path: '/sitemap.xml'
@@ -449,6 +482,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminSuggestionsRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/api/email': {
+      id: '/api/email'
+      path: '/api/email'
+      fullPath: '/api/email'
+      preLoaderRoute: typeof ApiEmailRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/push': {
       id: '/api/push'
       path: '/api/push'
@@ -500,8 +540,10 @@ const rootRouteChildren: RootRouteChildren = {
   IrbidMemoryRoute: IrbidMemoryRoute,
   MapRoute: MapRoute,
   PartnersRoute: PartnersRoute,
+  ReminderRoute: ReminderRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SuggestRoute: SuggestRoute,
+  ApiEmailRoute: ApiEmailRoute,
   ApiPushRoute: ApiPushRoute,
   EpisodesSlugRoute: EpisodesSlugRoute,
 }

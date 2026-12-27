@@ -6,6 +6,7 @@ import { useState } from "react";
 import { createPortal } from "react-dom";
 import { toast } from "sonner";
 import { InstagramNumbers } from "@/components/admin/InstagramNumbers";
+import { SendReminder, useReminderStats } from "@/components/admin/SendReminder";
 import { reelCode } from "@/lib/reel-code";
 import { NextEpisodeCard } from "@/components/site/NextEpisodeCard";
 import { saveNextEpisodes, upsertNext, useNextEpisodes, type NextEpisode } from "@/lib/next-episode";
@@ -121,6 +122,7 @@ function ConfirmDialog({
 function AdminEpisodes() {
   const qc = useQueryClient();
   const { isAdmin } = useAuth();
+  const reminders = useReminderStats(isAdmin);
   const [editing, setEditing] = useState<Partial<Episode> | null>(null);
   const [confirmDelete, setConfirmDelete] = useState<Episode | null>(null);
   const [teasing, setTeasing] = useState<NextEpisode | null>(null);
@@ -211,6 +213,7 @@ function AdminEpisodes() {
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["admin-episodes"] });
       qc.invalidateQueries({ queryKey: ["public-episodes"] });
+      qc.invalidateQueries({ queryKey: ["reminder-stats"] });
     },
   });
 
@@ -219,7 +222,7 @@ function AdminEpisodes() {
       <div className="flex items-center justify-between mb-8">
         <div>
           <h1 className="font-display text-4xl text-foreground">الحلقات</h1>
-          <p className="text-sm text-muted-foreground mt-1">إدارة أرشيف حلقات البرنامج.</p>
+          <p className="text-sm text-muted-foreground mt-1">إدارة أرشيف حلقات البرنامج.{!!reminders?.subscribers && ` مشتركو التذكير بالإيميل: ${reminders.subscribers}.`}</p>
         </div>
         <button
           onClick={() => {
@@ -283,6 +286,9 @@ function AdminEpisodes() {
                   >
                     <CalendarClock size={16} /> <span className="hidden md:inline">الحلقة القادمة</span>
                   </button>
+                )}
+                {isAdmin && ep.published && !!reminders?.waiting[ep.id] && (
+                  <SendReminder episode={ep} waiting={reminders.waiting[ep.id]} />
                 )}
                 {/* Publish toggle — admin only */}
                 {isAdmin && (
@@ -381,7 +387,7 @@ function NextEpisodeDialog({
         {!v.cover && <p className="text-sm text-destructive">لا توجد صورة غلاف لهذه الحلقة. أضفها من «تعديل».</p>}
         <div>
           <span className="mb-1.5 block text-xs font-semibold text-foreground">هكذا ستظهر للزوار</span>
-          <NextEpisodeCard next={v} />
+          <NextEpisodeCard next={v} remind={false} />
         </div>
         <div className="flex justify-end gap-2">
           {active && (
