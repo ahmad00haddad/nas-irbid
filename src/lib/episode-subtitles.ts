@@ -13,4 +13,5 @@ export const episodeSubtitles: Record<string, string> = {
   "altal": "آخر باص إلى القرية",
   "irbid-cultural-kiosk": "بدأ بالكتب التي قرأها",
   "sharar": "من المحل للصيد",
+  "abu-imad": "شوالين طحين",
 };
