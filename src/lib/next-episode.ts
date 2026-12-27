@@ -11,7 +11,12 @@ export type NextEpisode = {
   teaser: string;
   /** نص حر مثل «الخميس»؛ فارغ = «قريباً» فقط */
   when: string;
+  /** الموقع الدقيق، لدبوس الخريطة. بلا موقع لا يظهر دبوس */
+  lat?: number | null;
+  lng?: number | null;
 };
+
+const validCoord = (x: unknown, max: number) => (typeof x === "number" && Math.abs(x) <= max ? x : null);
 
 function toNextEpisode(v: any): NextEpisode | null {
   if (typeof v?.id !== "string" || typeof v?.title !== "string") return null;
@@ -21,6 +26,8 @@ function toNextEpisode(v: any): NextEpisode | null {
     cover: typeof v.cover === "string" && v.cover ? v.cover : null,
     teaser: typeof v.teaser === "string" ? v.teaser : "",
     when: typeof v.when === "string" ? v.when : "",
+    lat: validCoord(v.lat, 90),
+    lng: validCoord(v.lng, 180),
   };
 }
 

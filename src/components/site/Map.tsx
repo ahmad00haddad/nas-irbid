@@ -11,6 +11,8 @@ import {
 } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import { coverThumb } from "@/lib/covers";
+import type { NextEpisode } from "@/lib/next-episode";
+import { placeUpcoming, UPCOMING_PIN_CSS, UpcomingCard, UpcomingPins, type PlacedNext } from "@/components/site/UpcomingPins";
 import L from "leaflet";
 import { Play, Navigation, MapPin, LocateFixed, Maximize, Minimize, Hand, X, Route, ChevronRight, ChevronLeft } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, useCallback } from "react";
@@ -277,13 +279,15 @@ function EpisodeCard({ ep, lat, lng, userPos }: { ep: Episode; lat: number; lng:
   );
 }
 
+type Group = { lat: number; lng: number; episodes: Episode[]; next?: PlacedNext };
+
 // ── Bottom Sheet (mobile) ─────────────────────────────────────────────────────
 function BottomSheet({
   group,
   userPos,
   onClose,
 }: {
-  group: { lat: number; lng: number; episodes: Episode[] } | null;
+  group: Group | null;
   userPos: [number, number] | null;
   onClose: () => void;
 }) {
@@ -330,6 +334,7 @@ function BottomSheet({
           className="flex gap-3 overflow-x-auto snap-x snap-mandatory pb-4 pt-2 px-4 nas-scroll-x"
           dir="rtl"
         >
+          {group.next && <UpcomingCard next={group.next} />}
           {group.episodes.map((ep) => (
             <EpisodeCard key={ep.id} ep={ep} lat={group.lat} lng={group.lng} userPos={userPos} />
           ))}
@@ -360,14 +365,14 @@ function MapInteractionWatcher({ onInteract }: { onInteract: () => void }) {
 }
 
 // ── Main Map component ────────────────────────────────────────────────────────
-export default function Map({ episodes }: { episodes: Episode[] }) {
+export default function Map({ episodes, upcoming = [] }: { episodes: Episode[]; upcoming?: NextEpisode[] }) {
   const IRBID_CENTER: [number, number] = [32.551445, 35.851479];
   const [mapObj, setMapObj] = useState<L.Map | null>(null);
   const [zoom, setZoom] = useState(14);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [userPos, setUserPos] = useState<[number, number] | null>(null);
   const [locating, setLocating] = useState(false);
-  const [activeGroup, setActiveGroup] = useState<{ lat: number; lng: number; episodes: Episode[] } | null>(null);
+  const [activeGroup, setActiveGroup] = useState<Group | null>(null);
   const [hasInteracted, setHasInteracted] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
@@ -452,6 +457,15 @@ export default function Map({ episodes }: { episodes: Episode[] }) {
     mapObj.once("locationerror", () => setLocating(false));
   }, [mapObj]);
 
+  // الجوال: ارفع الدبوس فوق اللوحة السفلية حتى يُرى الوجه وهو يكبر
+  const openUpcoming = (n: PlacedNext) => {
+    setActiveGroup({ lat: n.lat, lng: n.lng, episodes: [], next: n });
+    if (!mapObj) return;
+    const p = mapObj.latLngToContainerPoint([n.lat, n.lng]);
+    const size = mapObj.getSize();
+    mapObj.panBy([p.x - size.x / 2, p.y - size.y * 0.31], { duration: 0.5 });
+  };
+
   // User position marker icon
   const userIcon = useMemo(() => {
     if (typeof window === "undefined") return undefined;
@@ -489,6 +503,7 @@ export default function Map({ episodes }: { episodes: Episode[] }) {
         </div>
       </noscript>
 
+      <style>{UPCOMING_PIN_CSS}</style>
       <style>{`
         /* ── Tile vintage grade ── */
         .leaflet-tile-pane {
@@ -753,6 +768,12 @@ export default function Map({ episodes }: { episodes: Episode[] }) {
             </Marker>
           );
         })}
+
+        <UpcomingPins
+          items={placeUpcoming(upcoming)}
+          openId={activeGroup?.next?.id}
+          onOpen={isMobile ? openUpcoming : undefined}
+        />
       </MapContainer>
 
       {/* ── Bottom Sheet (mobile) ── */}

@@ -171,7 +171,12 @@ function AdminEpisodes() {
         if (teased) {
           await syncNext(
             teased.id,
-            payload.published ? null : { ...teased, cover: payload.cover_image_url || null },
+            payload.published ? null : {
+              ...teased,
+              cover: payload.cover_image_url || null,
+              lat: payload.latitude ?? null,
+              lng: payload.longitude ?? null,
+            },
           );
         }
       } else {
@@ -269,16 +274,18 @@ function AdminEpisodes() {
                 {!ep.published && (
                   <button
                     onClick={() =>
-                      setTeasing(
-                        teaserOf(ep.id) ?? {
+                      setTeasing({
+                        ...(teaserOf(ep.id) ?? {
                               id: ep.id,
                               // تلميح بدل العنوان الحقيقي، حتى لا تُحرق الحلقة
                               title: [ep.profession, ep.neighborhood].filter(Boolean).join(" · ") || "حكاية جديدة",
                               cover: ep.cover_image_url || null,
                               teaser: "",
                               when: "",
-                        },
-                      )
+                        }),
+                        lat: ep.latitude,
+                        lng: ep.longitude,
+                      })
                     }
                     className={`inline-flex items-center gap-1.5 rounded-lg p-2 text-xs font-bold hover:bg-background/60 ${teaserOf(ep.id) ? "text-primary" : "text-muted-foreground"}`}
                     title="الحلقة القادمة"

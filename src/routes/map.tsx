@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Loader2, Map as MapIcon } from "lucide-react";
 import { lazy, Suspense, useEffect, useState } from "react";
+import { useNextEpisodes } from "@/lib/next-episode";
 
 // Dynamically import the map component so it's not executed during SSR
 const ClientMap = lazy(() => import("@/components/site/Map"));
@@ -23,6 +24,7 @@ export const Route = createFileRoute("/map")({
 
 function MapPage() {
   const [isClient, setIsClient] = useState(false);
+  const upcoming = useNextEpisodes();
 
   useEffect(() => {
     setIsClient(true);
@@ -97,7 +99,7 @@ function MapPage() {
             </div>
           }
         >
-          <ClientMap episodes={episodes as any} />
+          <ClientMap episodes={episodes as any} upcoming={upcoming} />
         </Suspense>
       )}
     </div>
