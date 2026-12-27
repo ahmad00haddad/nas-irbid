@@ -33,6 +33,7 @@ import { Route as AdminSuggestionsRouteImport } from './routes/admin.suggestions
 import { Route as ApiEmailRouteImport } from './routes/api.email'
 import { Route as ApiPushRouteImport } from './routes/api.push'
 import { Route as EpisodesSlugRouteImport } from './routes/episodes_.$slug'
+import { Route as AdminPreviewSlugRouteImport } from './routes/admin_.preview.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -154,6 +155,11 @@ const EpisodesSlugRoute = EpisodesSlugRouteImport.update({
   path: '/episodes/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminPreviewSlugRoute = AdminPreviewSlugRouteImport.update({
+  id: '/admin_/preview/$slug',
+  path: '/admin/preview/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -180,6 +186,7 @@ export interface FileRoutesByFullPath {
   '/api/push': typeof ApiPushRoute
   '/episodes/$slug': typeof EpisodesSlugRoute
   '/admin/': typeof AdminIndexRoute
+  '/admin/preview/$slug': typeof AdminPreviewSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -205,6 +212,7 @@ export interface FileRoutesByTo {
   '/api/push': typeof ApiPushRoute
   '/episodes/$slug': typeof EpisodesSlugRoute
   '/admin': typeof AdminIndexRoute
+  '/admin/preview/$slug': typeof AdminPreviewSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -232,6 +240,7 @@ export interface FileRoutesById {
   '/api/push': typeof ApiPushRoute
   '/episodes_/$slug': typeof EpisodesSlugRoute
   '/admin/': typeof AdminIndexRoute
+  '/admin_/preview/$slug': typeof AdminPreviewSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -260,6 +269,7 @@ export interface FileRouteTypes {
     | '/api/push'
     | '/episodes/$slug'
     | '/admin/'
+    | '/admin/preview/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -285,6 +295,7 @@ export interface FileRouteTypes {
     | '/api/push'
     | '/episodes/$slug'
     | '/admin'
+    | '/admin/preview/$slug'
   id:
     | '__root__'
     | '/'
@@ -311,6 +322,7 @@ export interface FileRouteTypes {
     | '/api/push'
     | '/episodes_/$slug'
     | '/admin/'
+    | '/admin_/preview/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -331,6 +343,7 @@ export interface RootRouteChildren {
   ApiEmailRoute: typeof ApiEmailRoute
   ApiPushRoute: typeof ApiPushRoute
   EpisodesSlugRoute: typeof EpisodesSlugRoute
+  AdminPreviewSlugRoute: typeof AdminPreviewSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -503,6 +516,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EpisodesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin_/preview/$slug': {
+      id: '/admin_/preview/$slug'
+      path: '/admin/preview/$slug'
+      fullPath: '/admin/preview/$slug'
+      preLoaderRoute: typeof AdminPreviewSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -546,6 +566,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiEmailRoute: ApiEmailRoute,
   ApiPushRoute: ApiPushRoute,
   EpisodesSlugRoute: EpisodesSlugRoute,
+  AdminPreviewSlugRoute: AdminPreviewSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link as RouterLink } from "@tanstack/react-router";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
@@ -10,7 +10,7 @@ import { SendReminder, useReminderStats } from "@/components/admin/SendReminder"
 import { reelCode } from "@/lib/reel-code";
 import { NextEpisodeCard } from "@/components/site/NextEpisodeCard";
 import { saveNextEpisodes, upsertNext, useNextEpisodes, type NextEpisode } from "@/lib/next-episode";
-import { Plus, Trash2, Pencil, X, Eye, EyeOff, AlertTriangle, Link, MapPin, CalendarClock } from "lucide-react";
+import { Plus, Trash2, Pencil, X, Eye, EyeOff, AlertTriangle, Link, MapPin, CalendarClock, MonitorPlay } from "lucide-react";
 
 
 export const Route = createFileRoute("/admin/episodes")({
@@ -271,6 +271,18 @@ function AdminEpisodes() {
                 <div className="text-xs text-muted-foreground truncate">{ep.character_name}</div>
               </div>
               <div className="flex items-center gap-1">
+                {!ep.published && (
+                  <RouterLink
+                    to="/admin/preview/$slug"
+                    params={{ slug: ep.slug } as never}
+                    target="_blank"
+                    className="inline-flex items-center gap-1.5 rounded-lg p-2 text-xs font-bold text-muted-foreground hover:bg-background/60"
+                    title="معاينة الصفحة قبل النشر"
+                    aria-label="معاينة الصفحة قبل النشر"
+                  >
+                    <MonitorPlay size={16} /> <span className="hidden md:inline">معاينة</span>
+                  </RouterLink>
+                )}
                 {!ep.published && (
                   <button
                     onClick={() =>
