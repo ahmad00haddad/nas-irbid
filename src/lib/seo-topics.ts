@@ -126,7 +126,7 @@ export const topicEpisodes: TopicEpisode[] = [
     keywords: ["كشك إربد الثقافي", "كتب في إربد", "شارع الجامعة", "القراءة", "مكتبات إربد", "بيع الكتب في الأردن", "معارض الكتب", "طبائع الاستبداد"],
   },
   {
-    youtubeId: "oM6XxmGZ4YE",
+    youtubeId: "V6Wi_kumzJI",
     title: "ستيريو حمادة · أشرطة الكاسيت عند دوار الساعة منذ 1973",
     theme: "أماكن وذاكرة",
     summary:
@@ -203,7 +203,7 @@ export const episodeSlugs: Record<string, string> = {
   S70efx54A6E: "abushtaya",
   Mx9ut2vL5R0: "altal",
   CjnE2QtSJa0: "irbid-cultural-kiosk",
-  oM6XxmGZ4YE: "stereo-hamada",
+  V6Wi_kumzJI: "stereo-hamada",
   "31R8L-u6N9A": "sharar",
   "iVoZRw-RZZs": "abu-imad",
 };

@@ -12,7 +12,7 @@ export const videoMeta: Record<string, { seconds: number; uploaded: string }> = 
   Mx9ut2vL5R0: { seconds: 173, uploaded: "2026-07-22" },
   S70efx54A6E: { seconds: 104, uploaded: "2026-07-21" },
   CjnE2QtSJa0: { seconds: 340, uploaded: "2026-12-22" },
-  oM6XxmGZ4YE: { seconds: 310, uploaded: "2026-12-22" },
+  V6Wi_kumzJI: { seconds: 311, uploaded: "2026-12-24" },
   "31R8L-u6N9A": { seconds: 333, uploaded: "2026-12-27" },
   "iVoZRw-RZZs": { seconds: 334, uploaded: "2026-12-27" },
 };
