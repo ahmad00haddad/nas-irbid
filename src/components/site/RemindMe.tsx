@@ -93,7 +93,7 @@ export function RemindMe({ place = "card" }: { place?: keyof typeof PLACES }) {
           className={`flex items-start gap-2 text-sm font-bold leading-relaxed ${look.sent}`}
         >
           <MailCheck size={18} className={`mt-1 shrink-0 ${look.icon}`} aria-hidden="true" />
-          افتح إيميلك واكبس «أكّد اشتراكي». إن لم تجد الرسالة، انظر في البريد غير المرغوب.
+          تمّ اشتراكك. نذكّرك بكل حلقة جديدة.
         </p>
       </div>
     );

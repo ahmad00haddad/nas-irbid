@@ -9,7 +9,6 @@ const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 
 // الرمز بعد # لا يصل إلى أي خادم ولا إلى سجلات الزيارات
-export const confirmUrl = (token: string) => `${SITE}/reminder#c=${token}`;
 export const unsubscribeUrl = (token: string) => `${SITE}/reminder#u=${token}`;
 /** إلغاء بكبسة من داخل Gmail وغيره (RFC 8058) */
 export const oneClickUrl = (token: string) => `${SITE}/api/email?u=${token}`;
@@ -31,15 +30,19 @@ const page = (body: string, foot: string) => `<!doctype html>
 <img src="${IMG}/noon-row.png" alt="" width="342" style="display:block;width:100%;max-width:342px;height:auto;border:0;margin:0 auto 14px">${foot}</td></tr>
 </table></td></tr></table></body></html>`;
 
-export function confirmMail(token: string): Mail {
-  const url = confirmUrl(token);
+const unsubscribeLink = (token: string) =>
+  `<a href="${esc(unsubscribeUrl(token))}" style="color:#D7B16A">إلغاء التذكير</a>`;
+
+export function welcomeMail(latest: ReminderEpisode | null, token: string): Mail {
+  const url = latest ? `${SITE}/episodes/${encodeURIComponent(latest.slug)}` : `${SITE}/episodes`;
+  const title = latest?.title.trim();
   return {
-    subject: "أكّد اشتراكك في ناس إربد",
+    subject: "تمّ اشتراكك في ناس إربد",
     html: page(
-      `<p style="margin:0 0 14px">مرحباً،</p><p style="margin:0 0 22px">طلبت أن نذكّرك كلما نزلت حلقة جديدة. بقيت كبسة واحدة.</p>${button(url, "أكّد اشتراكي")}`,
-      "إن لم تطلب ذلك، تجاهل الرسالة ولن يصلك شيء.",
+      `<p style="margin:0 0 14px">مرحباً،</p><p style="margin:0 0 22px">تمّ اشتراكك. تصلك رسالة واحدة كلما نزلت حلقة جديدة.${title ? `<br>وحتى ذلك الوقت، هذه آخر حلقاتنا: <strong>${esc(title)}</strong>.` : ""}</p>${button(url, title ? "شاهد آخر حلقة" : "شاهد الحلقات")}`,
+      `إن لم تشترك بنفسك أو غيّرت رأيك: ${unsubscribeLink(token)}`,
     ),
-    text: `مرحباً،\n\nطلبت أن نذكّرك كلما نزلت حلقة جديدة. أكّد اشتراكك من هنا:\n${url}\n\nإن لم تطلب ذلك، تجاهل الرسالة ولن يصلك شيء.\n\nناس إربد`,
+    text: `مرحباً،\n\nتمّ اشتراكك. تصلك رسالة واحدة كلما نزلت حلقة جديدة.\n\n${title ? `آخر حلقاتنا، ${title}` : "شاهد الحلقات"}: ${url}\n\nناس إربد\nإن لم تشترك بنفسك أو غيّرت رأيك، ألغِ التذكير: ${unsubscribeUrl(token)}`,
   };
 }
 
@@ -54,7 +57,7 @@ export function episodeMail(ep: ReminderEpisode, token: string): Mail {
     subject: `نزلت حلقة ${title}`,
     html: page(
       `<p style="margin:0 0 14px">مرحباً،</p><p style="margin:0 0 18px">طلبت أن نذكّرك، والحلقة نزلت.</p>${cover}<p style="margin:0;font-size:13px;font-weight:bold;color:#8a6420">حلقة جديدة</p><p style="margin:0 0 6px;font-family:Amiri,'Times New Roman',serif;font-size:30px;line-height:1.5;font-weight:bold;color:#86121c">${esc(title)}</p>${ep.description ? `<p style="margin:0 0 22px">${esc(ep.description)}</p>` : ""}${button(url, "شاهد الحلقة")}`,
-      `وصلتك هذه الرسالة لأنك طلبت التذكير بالحلقات الجديدة. <a href="${esc(off)}" style="color:#D7B16A">إلغاء التذكير</a>`,
+      `وصلتك هذه الرسالة لأنك طلبت التذكير بالحلقات الجديدة. ${unsubscribeLink(token)}`,
     ),
     text: `مرحباً،\n\nطلبت أن نذكّرك، والحلقة نزلت.\n\n${title}\n${ep.description ?? ""}\n\nشاهد الحلقة: ${url}\n\nناس إربد\nلإلغاء التذكير: ${off}`,
   };

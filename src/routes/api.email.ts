@@ -4,12 +4,13 @@ import { supabase } from "@/integrations/supabase/client";
 import {
   REMINDER_FROM,
   REMINDER_REPLY_TO,
-  confirmMail,
   episodeMail,
   oneClickUrl,
+  welcomeMail,
   type ReminderEpisode,
 } from "@/lib/reminder-email";
 
+/** confirm = رسالة الترحيب، وepisode معها آخر حلقة منشورة */
 type Claimed = { confirm: boolean; episode: ReminderEpisode | null; targets: { email: string; token: string }[] };
 
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
@@ -59,15 +60,11 @@ export const Route = createFileRoute("/api/email")({
                 from: REMINDER_FROM,
                 reply_to: REMINDER_REPLY_TO,
                 to: [email],
-                ...(batch.confirm ? confirmMail(token) : episodeMail(episode!, token)),
-                ...(batch.confirm
-                  ? {}
-                  : {
-                      headers: {
-                        "List-Unsubscribe": `<${oneClickUrl(token)}>`,
-                        "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
-                      },
-                    }),
+                ...(batch.confirm ? welcomeMail(episode, token) : episodeMail(episode!, token)),
+                headers: {
+                  "List-Unsubscribe": `<${oneClickUrl(token)}>`,
+                  "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+                },
               }))
             : [];
 
