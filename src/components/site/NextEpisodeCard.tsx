@@ -6,6 +6,20 @@ import { BlurImage } from "@/components/ui/blur-image";
 import { coverSrcSet } from "@/lib/covers";
 import type { NextEpisode } from "@/lib/next-episode";
 
+/** «قريباً»: نبضة مرنة هادئة كل بضع ثوانٍ، وتقف لمن طلب تقليل الحركة. */
+function SoonBadge({ className }: { className: string }) {
+  const still = useReducedMotion();
+  return (
+    <motion.span
+      className={`inline-block rounded-full bg-card font-display font-bold text-primary ${className}`}
+      animate={still ? undefined : { scale: [1, 1.14, 0.94, 1.06, 0.98, 1], rotate: [0, -3, 2, -1, 0, 0] }}
+      transition={{ duration: 1, ease: "easeInOut", repeat: Infinity, repeatDelay: 2.8 }}
+    >
+      قريباً
+    </motion.span>
+  );
+}
+
 /**
  * تشويقة الحلقة القادمة: لا رابط ولا زر، فقط «قريباً»، لأن الحلقة لم تُنشر بعد.
  * tile = بشكل بطاقات الأرشيف، wide = بعرض السطر.
@@ -35,9 +49,7 @@ export function NextEpisodeCard({ next, layout = "wide" }: { next: NextEpisode; 
           </div>
         )}
         <span className="absolute inset-x-4 bottom-4 flex justify-end">
-          <span className="rounded-full bg-card px-6 py-2 font-display text-lg font-bold text-primary shadow-lg">
-            قريباً
-          </span>
+          <SoonBadge className="px-6 py-2 text-lg shadow-lg" />
         </span>
       </div>
       <div className={wide ? "relative flex flex-col justify-center overflow-hidden p-5 md:p-8 lg:pl-36" : "p-5"}>
@@ -79,7 +91,7 @@ export function LaterEpisodeHint({ next }: { next: NextEpisode }) {
           <span className="block text-xs font-bold tracking-widest text-primary">وبعدها…{next.when && ` · ${next.when}`}</span>
           <span className="mt-1 flex items-center gap-3 font-display text-2xl font-bold leading-snug text-primary md:text-4xl">
             {next.title}
-            {!open && <span className="rounded-full bg-card px-4 py-1 text-sm text-primary shadow-sm md:text-base">قريباً</span>}
+            {!open && <SoonBadge className="px-4 py-1 text-sm shadow-sm md:text-base" />}
           </span>
         </span>
         {next.cover && (
@@ -127,8 +139,8 @@ export function LaterEpisodeHint({ next }: { next: NextEpisode }) {
             className="h-full w-full object-cover"
           />
           {open && (
-            <span className="absolute bottom-3 left-3 rounded-full bg-card px-5 py-1.5 font-display text-base font-bold text-primary shadow-lg">
-              قريباً
+            <span className="absolute bottom-3 left-3">
+              <SoonBadge className="px-5 py-1.5 text-base shadow-lg" />
             </span>
           )}
         </motion.div>
