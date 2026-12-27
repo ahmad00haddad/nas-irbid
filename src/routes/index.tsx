@@ -345,7 +345,7 @@ function Index() {
             </FadeIn>
             {/* Second place: right after the current episode, which keeps the priority */}
             {upcoming[0] && (
-              <FadeIn className="mb-7 space-y-3">
+              <FadeIn className="mb-7">
                 <NextEpisodeCard next={upcoming[0]} />
                 {upcoming[1] && <LaterEpisodeHint next={upcoming[1]} />}
               </FadeIn>
