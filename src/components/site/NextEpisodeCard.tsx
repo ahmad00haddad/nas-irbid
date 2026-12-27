@@ -77,7 +77,10 @@ export function LaterEpisodeHint({ next }: { next: NextEpisode }) {
       <span className="flex min-w-0 flex-1 flex-col items-start gap-x-6 gap-y-2.5 self-center sm:flex-row sm:items-center sm:justify-between">
         <span className="min-w-0">
           <span className="block text-xs font-bold tracking-widest text-primary">وبعدها…{next.when && ` · ${next.when}`}</span>
-          <span className="mt-1 block font-display text-2xl font-bold leading-snug text-primary md:text-4xl">{next.title}</span>
+          <span className="mt-1 flex items-center gap-3 font-display text-2xl font-bold leading-snug text-primary md:text-4xl">
+            {next.title}
+            {!open && <span className="rounded-full bg-card px-4 py-1 text-sm text-primary shadow-sm md:text-base">قريباً</span>}
+          </span>
         </span>
         {next.cover && (
           <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-card px-4 py-1.5 text-sm font-bold text-primary shadow-sm">
@@ -123,6 +126,11 @@ export function LaterEpisodeHint({ next }: { next: NextEpisode }) {
             loading="lazy"
             className="h-full w-full object-cover"
           />
+          {open && (
+            <span className="absolute bottom-3 left-3 rounded-full bg-card px-5 py-1.5 font-display text-base font-bold text-primary shadow-lg">
+              قريباً
+            </span>
+          )}
         </motion.div>
         <div className="dot-drop-body">
           <div className="min-h-0 overflow-hidden">
