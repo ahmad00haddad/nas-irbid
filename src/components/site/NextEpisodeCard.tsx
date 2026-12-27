@@ -20,6 +20,20 @@ function SoonBadge({ className }: { className: string }) {
   );
 }
 
+/** «قريباً» التي تنتقل بين العنوان والصورة: زنبرك ناعم بارتداد صغير، فلا تخرج من البطاقة. */
+function FlyingSoon({ id, className }: { id: string; className: string }) {
+  const still = useReducedMotion();
+  return (
+    <motion.span
+      layoutId={id}
+      className="relative z-10 inline-block"
+      transition={still ? { duration: 0 } : { type: "spring", stiffness: 120, damping: 16.5 }}
+    >
+      <SoonBadge className={className} />
+    </motion.span>
+  );
+}
+
 /**
  * تشويقة الحلقة القادمة: لا رابط ولا زر، فقط «قريباً»، لأن الحلقة لم تُنشر بعد.
  * tile = بشكل بطاقات الأرشيف، wide = بعرض السطر.
@@ -91,7 +105,7 @@ export function LaterEpisodeHint({ next }: { next: NextEpisode }) {
           <span className="block text-xs font-bold tracking-widest text-primary">وبعدها…{next.when && ` · ${next.when}`}</span>
           <span className="mt-1 flex items-center gap-3 font-display text-2xl font-bold leading-snug text-primary md:text-4xl">
             {next.title}
-            {!open && <SoonBadge className="px-4 py-1 text-sm shadow-sm md:text-base" />}
+            {!open && <FlyingSoon id={`${id}-soon`} className="px-4 py-1 text-sm shadow-sm md:text-base" />}
           </span>
         </span>
         {next.cover && (
@@ -140,7 +154,7 @@ export function LaterEpisodeHint({ next }: { next: NextEpisode }) {
           />
           {open && (
             <span className="absolute bottom-3 left-3">
-              <SoonBadge className="px-5 py-1.5 text-base shadow-lg" />
+              <FlyingSoon id={`${id}-soon`} className="px-5 py-1.5 text-base shadow-lg" />
             </span>
           )}
         </motion.div>
