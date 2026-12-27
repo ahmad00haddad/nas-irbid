@@ -93,5 +93,41 @@
       960,
       1440
     ]
+  },
+  "https://raw.githubusercontent.com/ahmad00haddad/nas-irbid/main/public/covers/om-mohammad-masreyya.jpg": {
+    "name": "om-mohammad-masreyya-5e69bb3f",
+    "widths": [
+      320,
+      640,
+      960,
+      1440
+    ]
+  },
+  "https://raw.githubusercontent.com/ahmad00haddad/nas-irbid/main/public/covers/dalqamouni.jpg": {
+    "name": "dalqamouni-05c84400",
+    "widths": [
+      320,
+      640,
+      960,
+      1440
+    ]
+  },
+  "https://raw.githubusercontent.com/ahmad00haddad/nas-irbid/main/public/covers/kamal.jpg": {
+    "name": "kamal-8dacfb2b",
+    "widths": [
+      320,
+      640,
+      960,
+      1440
+    ]
+  },
+  "https://raw.githubusercontent.com/ahmad00haddad/nas-irbid/main/public/covers/abushtaya.jpg": {
+    "name": "abushtaya-b4317bc4",
+    "widths": [
+      320,
+      640,
+      960,
+      1440
+    ]
   }
 }

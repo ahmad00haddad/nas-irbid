@@ -71,9 +71,9 @@ export function NoonDot({ children }: { children: ReactNode }) {
 /** مكان الوجه في غلاف كل حلقة: [س، ص، قطر الدائرة]، نسبةً لعرض الصورة وارتفاعها وعرضها. */
 const FACE_FOCUS: Record<string, [number, number, number]> = {
   "saroukis-baker": [0.28, 0.27, 0.42],
-  "om-mohammad-masreyya": [0.51, 0.41, 0.27],
+  "om-mohammad-masreyya": [0.58, 0.36, 0.42],
   qadri: [0.44, 0.4, 0.56],
-  dalqamouni: [0.51, 0.37, 0.24],
+  dalqamouni: [0.55, 0.33, 0.42],
   darkal: [0.49, 0.3, 0.4],
   "cinema-street-hawazen": [0.49, 0.41, 0.62],
   "zaraini-kiosk": [0.43, 0.4, 0.46],
@@ -91,9 +91,11 @@ function guestCover(g: Guest, width: number) {
   return coverThumb(g.cover_image_url, width) ?? (g.youtube_id ? `https://img.youtube.com/vi/${g.youtube_id}/hqdefault.jpg` : null);
 }
 
+export const faceFocus = (slug: string) => FACE_FOCUS[slug] ?? DEFAULT_FOCUS;
+
 /** وجه الضيف، مقصوصاً من غلاف حلقته بدائرة */
 function faceStyle(slug: string) {
-  const [x, y, d] = FACE_FOCUS[slug] ?? DEFAULT_FOCUS;
+  const [x, y, d] = faceFocus(slug);
   return { position: "absolute", left: "50%", top: "50%", width: `${100 / d}%`, maxWidth: "none", height: "auto", transform: `translate(${-x * 100}%, ${-y * 100}%)` } as const;
 }
 

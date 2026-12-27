@@ -1,4 +1,5 @@
 import { GuestNoon } from "@/components/site/Brand";
+import { EpisodeVideo } from "@/components/site/EpisodeVideo";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
@@ -179,13 +180,7 @@ function EpisodeDetail() {
       {ep.youtube_id && (
         <div className="container mx-auto px-6 py-10 relative">
           <div className="mx-auto w-full max-w-md md:max-w-lg lg:max-w-xl aspect-[9/16] max-h-[85vh] rounded-2xl overflow-hidden bg-foreground shadow-deep relative z-10">
-            <iframe
-              src={`https://www.youtube.com/embed/${ep.youtube_id}`}
-              title={ep.title}
-              className="w-full h-full"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-            />
+            <EpisodeVideo key={ep.id} slug={ep.slug} title={ep.title} youtubeId={ep.youtube_id} cover={ep.cover_image_url} />
           </div>
           <RemindMe place="episode" />
           {ep.story && (
