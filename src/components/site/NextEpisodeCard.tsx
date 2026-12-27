@@ -77,10 +77,10 @@ export function LaterEpisodeHint({ next }: { next: NextEpisode }) {
       <span className="flex min-w-0 flex-1 flex-col items-start gap-x-6 gap-y-2.5 self-center sm:flex-row sm:items-center sm:justify-between">
         <span className="min-w-0">
           <span className="block text-xs font-bold tracking-widest text-primary">وبعدها…{next.when && ` · ${next.when}`}</span>
-          <span className="mt-1 block font-display text-3xl font-bold leading-snug text-primary md:text-5xl">{next.title}</span>
+          <span className="mt-1 block font-display text-2xl font-bold leading-snug text-primary md:text-4xl">{next.title}</span>
         </span>
         {next.cover && (
-          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-card px-4 py-2 text-sm font-bold text-primary shadow-sm">
+          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-card px-4 py-1.5 text-sm font-bold text-primary shadow-sm">
             {open ? "أغلق الحكاية" : "استكشف الحكاية"}
             <ChevronDown size={16} className="fold-chevron" data-open={open} aria-hidden="true" />
           </span>
@@ -91,14 +91,14 @@ export function LaterEpisodeHint({ next }: { next: NextEpisode }) {
 
   if (!next.cover) {
     return (
-      <div className="dot-drop mx-4 rounded-b-2xl shadow-sm md:mx-8">
+      <div className="dot-drop mx-4 rounded-b-2xl shadow-sm md:mx-14">
         <div className="dot-drop-head">{head}</div>
       </div>
     );
   }
 
   return (
-    <div ref={root} data-open={open} className="dot-drop relative mx-4 overflow-hidden rounded-b-2xl shadow-sm md:mx-8">
+    <div ref={root} data-open={open} className="dot-drop relative mx-4 overflow-hidden rounded-b-2xl shadow-sm md:mx-14">
       <button
         type="button"
         aria-expanded={open}
@@ -131,7 +131,7 @@ export function LaterEpisodeHint({ next }: { next: NextEpisode }) {
               <div className="dot-drop-text relative flex flex-1 flex-col justify-center pt-5 sm:px-8 sm:pt-0 lg:pl-[214px] xl:pl-[313px]">
                 <div className="pattern-noon-field absolute inset-y-0 left-0 hidden w-[182px] lg:block xl:w-[273px]" aria-hidden="true" />
                 <span className="text-xs font-bold tracking-widest text-primary">بعد الحلقة القادمة</span>
-                <p className="mt-2 font-display text-xl leading-relaxed text-foreground md:text-3xl md:leading-relaxed">
+                <p className="mt-2 font-display text-lg leading-relaxed text-foreground md:text-2xl md:leading-relaxed">
                   {next.teaser || "الاسم والحكاية نتركهما للحلقة."}
                 </p>
               </div>

@@ -385,18 +385,18 @@ html[data-intro] body::before {
    الصورة بمقاسها الكامل دائماً. وهي مغلقة تُقصّ على الوجه وتُصغَّر وتُرفع إلى مكان
    النقطة، فالفتح transform و clip-path فقط. الأرقام بلا وحدة حتى تصح القسمة. */
 .dot-drop {
-  --n: 72;                  /* عرض النون */
-  --w: 208;                 /* عرض الصورة */
-  --pad: 16;
+  --n: 62;                  /* عرض النون */
+  --w: 192;                 /* عرض الصورة */
+  --pad: 13;
   --fx: 0.53; --fy: 0.47;   /* مركز الوجه في الصورة */
   --fd: 0.6;                /* قطر الدائرة حول الوجه، نسبةً لعرض الصورة */
   --h: calc(var(--w) * 32 / 27);
   background-color: color-mix(in oklab, var(--gold) 70%, var(--card));
 }
-@media (min-width: 375px) { .dot-drop { --n: 88; --w: 248; } }
-@media (min-width: 640px) { .dot-drop { --n: 104; --w: 288; --pad: 24; } }
-@media (min-width: 1024px) { .dot-drop { --w: 352; } }
-@media (min-width: 1280px) { .dot-drop { --w: 384; } }
+@media (min-width: 375px) { .dot-drop { --n: 70; --w: 224; } }
+@media (min-width: 640px) { .dot-drop { --n: 80; --w: 236; --pad: 17; } }
+@media (min-width: 1024px) { .dot-drop { --w: 272; } }
+@media (min-width: 1280px) { .dot-drop { --w: 296; } }
 .dot-drop-head {
   display: flex;
   width: 100%;
