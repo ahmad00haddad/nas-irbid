@@ -48,3 +48,26 @@ export function NextEpisodeCard({ next, layout = "wide" }: { next: NextEpisode; 
     </div>
   );
 }
+
+/** ما بعد القادمة: سطر هادئ بصورة صغيرة، تلميح لا إعلان. */
+export function LaterEpisodeHint({ next }: { next: NextEpisode }) {
+  return (
+    <div className="flex cursor-default items-center gap-3 px-1">
+      {next.cover && (
+        <span className="h-12 w-12 shrink-0 overflow-hidden rounded-full bg-secondary" aria-hidden="true">
+          <img
+            src={next.cover}
+            srcSet={coverSrcSet(next.cover)}
+            sizes="48px"
+            alt=""
+            loading="lazy"
+            className="h-full w-full object-cover"
+          />
+        </span>
+      )}
+      <p className="text-sm text-muted-foreground">
+        وبعدها… <span className="font-display text-base text-foreground">{next.title}</span>
+      </p>
+    </div>
+  );
+}

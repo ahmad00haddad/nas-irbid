@@ -8,7 +8,7 @@ import { RotateCcw, X, Play, Heart, Eye, Clock } from "lucide-react";
 import { SearchIcon, ShareIcon } from "@/components/site/icons";
 import { PublicEpisodeCard, type PublicEpisode } from "@/components/site/PublicEpisodeCard";
 import { NextEpisodeCard } from "@/components/site/NextEpisodeCard";
-import { useNextEpisode } from "@/lib/next-episode";
+import { useNextEpisodes } from "@/lib/next-episode";
 import { formatCount } from "@/lib/format-count";
 import { Skeleton, EpisodeGridSkeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
@@ -177,12 +177,13 @@ function EpisodesPage() {
     setVisibleCount(6);
   }, [deferredQuery, sort]);
 
-  // The upcoming episode takes the second place, only in the default (latest, no search) view
-  const nextEpisode = useNextEpisode();
+  // Upcoming episodes follow the first card, only in the default (latest, no search) view
+  const upcoming = useNextEpisodes();
+  // Only the nearest one takes a tile, so the archive does not fill with "soon"
   const next =
-    nextEpisode && sort === "latest" && !deferredQuery.trim() && !episodes.some((ep) => ep.id === nextEpisode.id)
-      ? nextEpisode
-      : null;
+    sort === "latest" && !deferredQuery.trim()
+      ? upcoming.find((n) => !episodes.some((ep) => ep.id === n.id))
+      : undefined;
 
   const visibleEpisodes = filtered.slice(0, next ? visibleCount - 1 : visibleCount);
   const hasMore = visibleEpisodes.length < filtered.length;

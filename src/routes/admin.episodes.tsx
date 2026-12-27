@@ -8,7 +8,7 @@ import { toast } from "sonner";
 import { InstagramNumbers } from "@/components/admin/InstagramNumbers";
 import { reelCode } from "@/lib/reel-code";
 import { NextEpisodeCard } from "@/components/site/NextEpisodeCard";
-import { saveNextEpisode, useNextEpisode, type NextEpisode } from "@/lib/next-episode";
+import { saveNextEpisodes, upsertNext, useNextEpisodes, type NextEpisode } from "@/lib/next-episode";
 import { Plus, Trash2, Pencil, X, Eye, EyeOff, AlertTriangle, Link, MapPin, CalendarClock } from "lucide-react";
 
 
@@ -124,11 +124,13 @@ function AdminEpisodes() {
   const [editing, setEditing] = useState<Partial<Episode> | null>(null);
   const [confirmDelete, setConfirmDelete] = useState<Episode | null>(null);
   const [teasing, setTeasing] = useState<NextEpisode | null>(null);
-  const next = useNextEpisode();
+  const upcoming = useNextEpisodes();
+  const teaserOf = (id?: string) => upcoming.find((n) => n.id === id);
 
   const setNext = useMutation({
-    mutationFn: saveNextEpisode,
-    onSuccess: (_, value) => {
+    mutationFn: ({ id, value }: { id: string; value: NextEpisode | null }) =>
+      saveNextEpisodes(value ? upsertNext(upcoming, value) : upcoming.filter((n) => n.id !== id)),
+    onSuccess: (_, { value }) => {
       qc.invalidateQueries({ queryKey: ["site-settings"] });
       setTeasing(null);
       toast.success(value ? "ظهرت التشويقة في الموقع" : "أُلغيت التشويقة");
@@ -137,9 +139,9 @@ function AdminEpisodes() {
   });
 
   /** يحدّث التشويقة بعد تعديل حلقتها، أو يلغيها (null) بعد نشرها أو حذفها */
-  const syncNext = async (value: NextEpisode | null) => {
+  const syncNext = async (id: string, value: NextEpisode | null) => {
     try {
-      await saveNextEpisode(value);
+      await saveNextEpisodes(value ? upsertNext(upcoming, value) : upcoming.filter((n) => n.id !== id));
     } catch {
       toast.error("تعذّر تحديث تشويقة الحلقة القادمة. عدّلها يدوياً.");
     }
@@ -163,11 +165,11 @@ function AdminEpisodes() {
       if (payload.id) {
         const { error } = await supabase.from("episodes").update(payload).eq("id", payload.id);
         if (error) throw error;
-        if (next && payload.id === next.id) {
+        const teased = teaserOf(payload.id);
+        if (teased) {
           await syncNext(
-            payload.published
-              ? null
-              : { ...next, cover: payload.cover_image_url || null },
+            teased.id,
+            payload.published ? null : { ...teased, cover: payload.cover_image_url || null },
           );
         }
       } else {
@@ -188,7 +190,7 @@ function AdminEpisodes() {
     mutationFn: async (id: string) => {
       const { error } = await supabase.from("episodes").delete().eq("id", id);
       if (error) throw error;
-      if (next?.id === id) await syncNext(null);
+      if (teaserOf(id)) await syncNext(id, null);
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["admin-episodes"] });
@@ -204,7 +206,7 @@ function AdminEpisodes() {
         .update({ published: !ep.published, published_at: !ep.published ? new Date().toISOString() : null })
         .eq("id", ep.id);
       if (error) throw error;
-      if (!ep.published && next?.id === ep.id) await syncNext(null);
+      if (!ep.published && teaserOf(ep.id)) await syncNext(ep.id, null);
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["admin-episodes"] });
@@ -253,7 +255,7 @@ function AdminEpisodes() {
                   ) : (
                     <span className="text-[10px] font-bold text-muted-foreground tracking-widest">مسوّدة</span>
                   )}
-                  {next?.id === ep.id && (
+                  {teaserOf(ep.id) && (
                     <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-bold text-primary">الحلقة القادمة</span>
                   )}
                 </div>
@@ -265,19 +267,17 @@ function AdminEpisodes() {
                   <button
                     onClick={() =>
                       setTeasing(
-                        next?.id === ep.id
-                          ? next
-                          : {
+                        teaserOf(ep.id) ?? {
                               id: ep.id,
                               // تلميح بدل العنوان الحقيقي، حتى لا تُحرق الحلقة
                               title: [ep.profession, ep.neighborhood].filter(Boolean).join(" · ") || "حكاية جديدة",
                               cover: ep.cover_image_url || null,
                               teaser: "",
                               when: "",
-                            },
+                        },
                       )
                     }
-                    className={`inline-flex items-center gap-1.5 rounded-lg p-2 text-xs font-bold hover:bg-background/60 ${next?.id === ep.id ? "text-primary" : "text-muted-foreground"}`}
+                    className={`inline-flex items-center gap-1.5 rounded-lg p-2 text-xs font-bold hover:bg-background/60 ${teaserOf(ep.id) ? "text-primary" : "text-muted-foreground"}`}
                     title="الحلقة القادمة"
                     aria-label="الحلقة القادمة"
                   >
@@ -325,11 +325,10 @@ function AdminEpisodes() {
       {teasing && (
         <NextEpisodeDialog
           value={teasing}
-          active={next?.id === teasing.id}
-          replaces={next && next.id !== teasing.id ? next.title : null}
+          active={!!teaserOf(teasing.id)}
           saving={setNext.isPending}
           onClose={() => setTeasing(null)}
-          onSave={(v) => setNext.mutate(v)}
+          onSave={(v) => setNext.mutate({ id: teasing.id, value: v })}
         />
       )}
 
@@ -346,11 +345,10 @@ function AdminEpisodes() {
 }
 
 function NextEpisodeDialog({
-  value, active, replaces, saving, onClose, onSave,
+  value, active, saving, onClose, onSave,
 }: {
   value: NextEpisode;
   active: boolean;
-  replaces: string | null;
   saving: boolean;
   onClose: () => void;
   onSave: (v: NextEpisode | null) => void;
@@ -376,7 +374,6 @@ function NextEpisodeDialog({
             <X size={18} />
           </button>
         </div>
-        {replaces && <p className="text-sm text-muted-foreground">ستحل محل: {replaces}</p>}
         <p className="text-sm text-muted-foreground">يظهر للزوار ما تكتبه هنا والصورة فقط. اسم الشخصية وعنوان الحلقة وقصتها تبقى مخفية.</p>
         <Input label="عنوان التشويقة *" required pattern=".*\S.*" value={v.title} onChange={(e) => setV((p) => ({ ...p, title: e.target.value }))} />
         <Textarea label="سطر تشويقي (اختياري)" rows={2} value={v.teaser} onChange={(e) => setV((p) => ({ ...p, teaser: e.target.value }))} />

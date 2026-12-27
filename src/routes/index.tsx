@@ -5,8 +5,8 @@ import { ArrowLeft, Play } from "lucide-react";
 import { AskIcon, PlaceIcon, ShareIcon, SuggestIcon } from "@/components/site/icons";
 import { PublicEpisodeCard, type PublicEpisode } from "@/components/site/PublicEpisodeCard";
 import { LivingNoon } from "@/components/site/Brand";
-import { NextEpisodeCard } from "@/components/site/NextEpisodeCard";
-import { useNextEpisode } from "@/lib/next-episode";
+import { LaterEpisodeHint, NextEpisodeCard } from "@/components/site/NextEpisodeCard";
+import { useNextEpisodes } from "@/lib/next-episode";
 import { formatCount } from "@/lib/format-count";
 import { episodeSubtitles } from "@/lib/episode-subtitles";
 import { Skeleton, EpisodeCardSkeleton } from "@/components/ui/skeleton";
@@ -142,7 +142,7 @@ function Index() {
   const { latest } = Route.useLoaderData();
   const reduceMotion = useReducedMotion();
   const { data: settings } = useSiteSettings();
-  const next = useNextEpisode();
+  const upcoming = useNextEpisodes();
   const { data: episodes = [], isLoading, isError, refetch } = useQuery({
     queryKey: ["home-episodes"],
     queryFn: fetchHomeEpisodes,
@@ -343,9 +343,10 @@ function Index() {
               </MotionLink>
             </FadeIn>
             {/* Second place: right after the current episode, which keeps the priority */}
-            {next && !episodes.some((ep) => ep.id === next.id) && (
-              <FadeIn className="mb-7">
-                <NextEpisodeCard next={next} />
+            {upcoming[0] && (
+              <FadeIn className="mb-7 space-y-3">
+                <NextEpisodeCard next={upcoming[0]} />
+                {upcoming[1] && <LaterEpisodeHint next={upcoming[1]} />}
               </FadeIn>
             )}
             <StaggerContainer className={`${SWIPE_ROW} md:grid-cols-3`}>

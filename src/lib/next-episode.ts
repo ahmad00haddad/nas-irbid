@@ -13,32 +13,44 @@ export type NextEpisode = {
   when: string;
 };
 
-export function parseNextEpisode(settings: SettingsMap | undefined): NextEpisode | null {
+function toNextEpisode(v: any): NextEpisode | null {
+  if (typeof v?.id !== "string" || typeof v?.title !== "string") return null;
+  return {
+    id: v.id,
+    title: v.title,
+    cover: typeof v.cover === "string" && v.cover ? v.cover : null,
+    teaser: typeof v.teaser === "string" ? v.teaser : "",
+    when: typeof v.when === "string" ? v.when : "",
+  };
+}
+
+/** القيمة قائمة بترتيب النشر؛ الصف القديم (حلقة واحدة) ما زال مقروءاً. */
+export function parseNextEpisodes(settings: SettingsMap | undefined): NextEpisode[] {
   const raw = settings?.[NEXT_EPISODE_KEY];
-  if (!raw) return null;
+  if (!raw) return [];
   try {
     const v = JSON.parse(raw);
-    if (typeof v?.id !== "string" || typeof v?.title !== "string") return null;
-    return {
-      id: v.id,
-      title: v.title,
-      cover: typeof v.cover === "string" && v.cover ? v.cover : null,
-      teaser: typeof v.teaser === "string" ? v.teaser : "",
-      when: typeof v.when === "string" ? v.when : "",
-    };
+    return (Array.isArray(v) ? v : [v]).map(toNextEpisode).filter((x): x is NextEpisode => x !== null);
   } catch {
-    return null;
+    return [];
   }
 }
 
-export function useNextEpisode() {
-  return parseNextEpisode(useSiteSettings().data);
+export function useNextEpisodes() {
+  return parseNextEpisodes(useSiteSettings().data);
 }
 
-/** null يلغي التشويقة. قيمة فارغة بدل الحذف لأن المحرّر لا يملك صلاحية حذف الإعدادات. */
-export async function saveNextEpisode(next: NextEpisode | null) {
+/** يضيف تشويقة أو يحدّثها في مكانها. */
+export function upsertNext(list: NextEpisode[], value: NextEpisode) {
+  return list.some((n) => n.id === value.id)
+    ? list.map((n) => (n.id === value.id ? value : n))
+    : [...list, value];
+}
+
+/** قائمة فارغة تلغي التشويقات. قيمة فارغة بدل الحذف لأن المحرّر لا يملك صلاحية حذف الإعدادات. */
+export async function saveNextEpisodes(list: NextEpisode[]) {
   const { error } = await supabase
     .from("site_settings")
-    .upsert({ key: NEXT_EPISODE_KEY, value: next ? JSON.stringify(next) : "" }, { onConflict: "key" });
+    .upsert({ key: NEXT_EPISODE_KEY, value: list.length ? JSON.stringify(list) : "" }, { onConflict: "key" });
   if (error) throw error;
 }
