@@ -81,7 +81,7 @@ export function LaterEpisodeHint({ next }: { next: NextEpisode }) {
         </span>
         {next.cover && (
           <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-card px-4 py-2 text-sm font-bold text-primary shadow-sm">
-            {open ? "أغلق الصورة" : "اكشف الصورة"}
+            {open ? "أغلق الحكاية" : "استكشف الحكاية"}
             <ChevronDown size={16} className="fold-chevron" data-open={open} aria-hidden="true" />
           </span>
         )}
