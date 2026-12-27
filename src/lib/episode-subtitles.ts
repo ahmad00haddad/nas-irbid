@@ -12,4 +12,5 @@ export const episodeSubtitles: Record<string, string> = {
   "abushtaya": "جهاز صوت وسمّاعتان",
   "altal": "آخر باص إلى القرية",
   "irbid-cultural-kiosk": "بدأ بالكتب التي قرأها",
+  "sharar": "من المحل للصيد",
 };
