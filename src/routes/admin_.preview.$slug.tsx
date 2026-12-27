@@ -1,4 +1,5 @@
 import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
+import { createPortal } from "react-dom";
 import { ArrowRight } from "lucide-react";
 import { EpisodePage } from "@/components/site/EpisodePage";
 import type { PublicEpisode } from "@/components/site/PublicEpisodeCard";
@@ -48,14 +49,18 @@ function EpisodePreview() {
   return (
     <>
       <EpisodePage ep={ep} />
-      <div className="fixed inset-x-0 bottom-4 z-50 flex justify-center px-4 pointer-events-none">
-        <div className="pointer-events-auto flex items-center gap-4 rounded-full bg-foreground py-2.5 pe-5 ps-3 text-sm text-background shadow-deep">
-          <Link to="/admin/episodes" className="inline-flex items-center gap-1.5 rounded-full bg-background/15 px-3 py-1.5 font-bold hover:bg-background/25">
-            <ArrowRight size={14} /> الإدارة
-          </Link>
-          <span>{ep.published ? "معاينة: الحلقة منشورة" : "معاينة: لا يراها الزوار بعد"}</span>
-        </div>
-      </div>
+      {/* خارج حركة انتقال الصفحة، وإلا ثبت الشريط بآخر الصفحة لا بآخر الشاشة */}
+      {createPortal(
+        <div className="fixed inset-x-0 bottom-4 z-50 flex justify-center px-4 pointer-events-none">
+          <div className="pointer-events-auto flex items-center gap-4 rounded-full bg-foreground py-2.5 pe-5 ps-3 text-sm text-background shadow-deep">
+            <Link to="/admin/episodes" className="inline-flex items-center gap-1.5 rounded-full bg-background/15 px-3 py-1.5 font-bold hover:bg-background/25">
+              <ArrowRight size={14} /> الإدارة
+            </Link>
+            <span>{ep.published ? "معاينة: الحلقة منشورة" : "معاينة: لا يراها الزوار بعد"}</span>
+          </div>
+        </div>,
+        document.body,
+      )}
     </>
   );
 }
