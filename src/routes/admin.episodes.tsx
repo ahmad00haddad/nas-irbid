@@ -94,7 +94,8 @@ function parseGoogleMapsCoords(input: string): { lat: number; lng: number } | nu
 function ConfirmDialog({
   title, description, onConfirm, onCancel,
 }: { title: string; description: string; onConfirm: () => void; onCancel: () => void }) {
-  return (
+  // Portal: the page wrapper has a filter, which would keep "fixed" inside the long page
+  return createPortal(
     <div className="fixed inset-0 z-[60] bg-background/80 backdrop-blur-sm flex items-center justify-center p-4">
       <div className="bg-card border border-destructive/40 rounded-2xl w-full max-w-sm shadow-deep p-6">
         <div className="flex items-center gap-3 mb-3">
@@ -112,7 +113,8 @@ function ConfirmDialog({
           </button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 
