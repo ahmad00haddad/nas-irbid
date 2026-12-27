@@ -13,6 +13,7 @@ export const videoMeta: Record<string, { seconds: number; uploaded: string }> = 
   S70efx54A6E: { seconds: 104, uploaded: "2026-07-21" },
   CjnE2QtSJa0: { seconds: 340, uploaded: "2026-12-22" },
   oM6XxmGZ4YE: { seconds: 310, uploaded: "2026-12-22" },
+  "31R8L-u6N9A": { seconds: 333, uploaded: "2026-12-27" },
 };
 
 export const isoDuration = (seconds: number) => `PT${Math.floor(seconds / 60)}M${seconds % 60}S`;
