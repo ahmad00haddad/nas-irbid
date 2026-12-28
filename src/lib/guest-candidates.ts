@@ -90,6 +90,39 @@ export function toCandidate(raw: unknown): Candidate | null {
   };
 }
 
+/** يوحّد أشكال الحروف حتى يجد البحث «أم» عند كتابة «ام»، و«حلاقه» عند كتابة «حلاقة». */
+const searchable = (s: string) =>
+  s
+    .toLowerCase()
+    .replace(/[\u064B-\u065F\u0670\u0640]/g, "")
+    .replace(/[أإآ]/g, "ا")
+    .replace(/ؤ/g, "و")
+    .replace(/[ىئ]/g, "ي")
+    .replace(/ة/g, "ه")
+    .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660));
+
+/** كل كلمات البحث يجب أن تظهر في أي حقل من حقول الشخصية، بأي ترتيب ومع «ال» أو بدونها. */
+export function matchesSearch(c: Candidate, query: string): boolean {
+  const haystack = searchable(
+    [
+      c.name,
+      c.category,
+      c.story,
+      c.angle,
+      c.irbid,
+      c.year,
+      c.contact,
+      c.caution,
+      c.notes,
+      STATUSES[c.status].label,
+    ].join(" "),
+  );
+  return searchable(query)
+    .split(/\s+/)
+    .filter(Boolean)
+    .every((word) => haystack.includes(word.replace(/^ال(?=.{3})/, "")));
+}
+
 export function parseCandidates(json: string): Candidate[] {
   const parsed: unknown = JSON.parse(json);
   if (!Array.isArray(parsed)) throw new Error("القائمة ليست بالشكل الصحيح");

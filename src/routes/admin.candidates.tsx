@@ -21,6 +21,7 @@ import {
   changeCandidates,
   emptyCandidate,
   loadCandidates,
+  matchesSearch,
   parseCandidates,
   type Candidate,
   type CandidateStatus,
@@ -36,6 +37,7 @@ const pill =
   "px-4 py-2 rounded-full border border-border text-sm text-foreground hover:border-primary/60 inline-flex items-center gap-2";
 const primary =
   "px-5 py-2 rounded-full bg-gradient-warm text-primary-foreground text-sm font-bold disabled:opacity-50";
+const num = (n: number) => n.toLocaleString("ar-JO");
 const priorityLabel: Record<number, string> = { 1: "الأقوى", 2: "جيد", 3: "احتياط" };
 
 function Modal({
@@ -267,13 +269,9 @@ function AdminCandidates() {
     change.mutate((list) => list.map((c) => (c.id === id ? { ...c, ...p } : c)));
 
   const rows = useMemo(() => {
-    const needle = q.trim();
     return data
       .filter((c) => (!category || c.category === category) && (!status || c.status === status))
-      .filter(
-        (c) =>
-          !needle || [c.name, c.story, c.angle, c.irbid, c.notes].some((t) => t.includes(needle)),
-      )
+      .filter((c) => matchesSearch(c, q))
       .sort((a, b) => a.priority - b.priority);
   }, [data, q, category, status]);
   const categories = [...new Set<string>([...CATEGORIES, ...data.map((c) => c.category)])];
@@ -308,7 +306,7 @@ function AdminCandidates() {
           />
           <input
             aria-label="بحث"
-            placeholder="ابحث باسم أو كلمة من القصة"
+            placeholder="ابحث بأي كلمة: اسم، مهنة، مكان، جنسية"
             value={q}
             onChange={(e) => setQ(e.target.value)}
             className={`${field} ps-9`}
@@ -322,7 +320,9 @@ function AdminCandidates() {
         >
           <option value="">كل الفئات</option>
           {categories.map((c) => (
-            <option key={c}>{c}</option>
+            <option key={c} value={c}>
+              {c} ({num(data.filter((x) => x.category === c).length)})
+            </option>
           ))}
         </select>
         <select
@@ -334,11 +334,19 @@ function AdminCandidates() {
           <option value="">كل الحالات</option>
           {Object.entries(STATUSES).map(([k, s]) => (
             <option key={k} value={k}>
-              {s.label}
+              {s.label} ({num(data.filter((x) => x.status === k).length)})
             </option>
           ))}
         </select>
       </div>
+
+      {data.length > 0 && (
+        <p aria-live="polite" className="text-sm text-muted-foreground mb-3">
+          {rows.length === data.length
+            ? `العدد: ${num(data.length)}`
+            : `النتائج: ${num(rows.length)} من ${num(data.length)}`}
+        </p>
+      )}
 
       {isLoading ? (
         <p className="text-muted-foreground text-sm">جاري التحميل…</p>
@@ -365,7 +373,7 @@ function AdminCandidates() {
               </tr>
             </thead>
             <tbody>
-              {rows.map((c) => {
+              {rows.map((c, i) => {
                 const expanded = open === c.id;
                 return (
                   <Fragment key={c.id}>
@@ -376,7 +384,7 @@ function AdminCandidates() {
                           aria-expanded={expanded}
                           className="text-start font-display text-lg leading-snug text-foreground hover:text-primary"
                         >
-                          {c.name}
+                          <span className="text-muted-foreground">{num(i + 1)}.</span> {c.name}
                         </button>
                         <div className="text-[11px] text-muted-foreground mt-1">
                           {c.category} · {priorityLabel[c.priority]}
@@ -453,8 +461,7 @@ function AdminCandidates() {
                                     rel="noreferrer"
                                     className="text-xs text-primary inline-flex items-center gap-1 hover:underline"
                                   >
-                                    <ExternalLink size={11} /> مصدر{" "}
-                                    {(i + 1).toLocaleString("ar-JO")}
+                                    <ExternalLink size={11} /> مصدر {num(i + 1)}
                                   </a>
                                 ))}
                               </div>
