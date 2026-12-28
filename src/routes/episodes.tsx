@@ -196,7 +196,7 @@ function EpisodesPage() {
           أرشيف <span className="text-gradient-gold">الحلقات</span>
         </h1>
         {(totalViews > 0 || totalLikes > 0) && (
-          <div className="flex flex-wrap items-center gap-3 mb-6">
+          <div data-nosnippet="" className="flex flex-wrap items-center gap-3 mb-6">
             {totalViews > 0 && (
               <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary/10 text-primary border border-primary/20">
                 <Play size={13} className="fill-current" />
