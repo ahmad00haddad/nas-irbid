@@ -6,6 +6,7 @@ import { LayoutDashboard, Film, Users, MessageSquare, HelpCircle, LogOut, Settin
 import { AdminTour, startAdminTour } from "@/components/admin/AdminTour";
 import { AdminCommandPalette, openAdminPalette } from "@/components/admin/AdminCommandPalette";
 import { AdminHint } from "@/components/admin/AdminHint";
+import { loadCandidates } from "@/lib/guest-candidates";
 
 export const Route = createFileRoute("/admin")({
   // Client-only render so the admin shell never appears in server HTML — no SSR flash.
@@ -20,13 +21,13 @@ export const Route = createFileRoute("/admin")({
   head: () => ({ meta: [{ title: "لوحة الإدارة · ناس إربد" }, { name: "robots", content: "noindex" }] }),
 });
 
-type NavItem = { to: string; label: string; icon: any; exact?: boolean; badge?: "msgs" | "sugs" };
+type NavItem = { to: string; label: string; icon: any; exact?: boolean; badge?: "msgs" | "sugs" | "candidates" };
 
 // Nav items visible to all editors (admin + editor role)
 const editorNav: NavItem[] = [
   { to: "/admin", label: "نظرة عامة", icon: LayoutDashboard, exact: true },
   { to: "/admin/episodes", label: "الحلقات", icon: Film },
-  { to: "/admin/candidates", label: "مرشّحو الحلقات", icon: UserSearch },
+  { to: "/admin/candidates", label: "مرشّحو الحلقات", icon: UserSearch, badge: "candidates" },
   { to: "/admin/suggestions", label: "الاقتراحات", icon: Users, badge: "sugs" },
   { to: "/admin/questions", label: "بنك الأسئلة", icon: HelpCircle },
   { to: "/admin/messages", label: "الرسائل", icon: MessageSquare, badge: "msgs" },
@@ -58,6 +59,15 @@ function AdminLayout() {
   const { user: serverUser } = Route.useRouteContext();
   const { pathname } = useLocation();
   const { data: counts } = useAdminCounts();
+  // Same cache as the candidates page, so the total follows every add or delete there.
+  const { data: candidates } = useQuery({
+    queryKey: ["guest-candidates"],
+    queryFn: loadCandidates,
+    select: (list) => list.length,
+    enabled: isEditor,
+    staleTime: 30_000,
+  });
+  const badges = { ...counts, candidates };
 
   if (loading) return <div className="container mx-auto px-6 py-20 text-center text-muted-foreground">جاري التحميل…</div>;
   if (!user) return null;
@@ -115,7 +125,7 @@ function AdminLayout() {
 
             <nav data-tour="nav" className="flex flex-col gap-1">
               {navItems.map((it) => {
-                const badgeCount = it.badge ? (counts?.[it.badge] ?? 0) : 0;
+                const badgeCount = it.badge ? (badges[it.badge] ?? 0) : 0;
                 return (
                   <Link
                     key={it.to} to={it.to as "/admin"}
@@ -127,7 +137,10 @@ function AdminLayout() {
                     {it.label}
                     {badgeCount > 0 && (
                       <span className="relative ms-auto inline-flex">
-                        <span className="absolute inline-flex h-full w-full rounded-full bg-primary/40 animate-ping" />
+                        {/* The pulse means "needs attention"; the candidates total is only a count. */}
+                        {it.badge !== "candidates" && (
+                          <span className="absolute inline-flex h-full w-full rounded-full bg-primary/40 animate-ping" />
+                        )}
                         <span className="relative inline-flex min-w-5 justify-center rounded-full bg-primary px-1.5 text-[10px] font-bold leading-5 text-primary-foreground">
                           {badgeCount.toLocaleString("ar-JO")}
                         </span>
