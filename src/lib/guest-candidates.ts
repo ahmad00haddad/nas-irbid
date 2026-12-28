@@ -1,0 +1,119 @@
+import { supabase } from "@/integrations/supabase/client";
+
+/**
+ * مرشّحو الحلقات: صف واحد خاص في site_settings. سياسة القراءة العامة تسمح بمفاتيح محددة فقط،
+ * وهذا المفتاح ليس منها، فلا يراه إلا المسؤول والمحرر. لا تضع أي اسم أو رقم في الكود.
+ */
+const KEY = "guest_candidates";
+
+export const CATEGORIES = [
+  "ذوو إعاقة",
+  "جنسيات وأطياف",
+  "كفاح ونجاح",
+  "عطاء وتأثير",
+  "تراث وحِرف",
+  "فن وإبداع",
+  "كبار السن",
+] as const;
+
+export const STATUSES = {
+  idea: { label: "فكرة", color: "text-primary bg-primary/10" },
+  chosen: { label: "مختار", color: "text-green-500 bg-green-500/10" },
+  contacted: { label: "تم التواصل", color: "text-blue-500 bg-blue-500/10" },
+  filmed: { label: "تم التصوير", color: "text-foreground bg-foreground/10" },
+  rejected: { label: "غير مناسب", color: "text-muted-foreground bg-background/60" },
+} as const;
+export type CandidateStatus = keyof typeof STATUSES;
+
+export type Candidate = {
+  id: string;
+  name: string;
+  category: string;
+  story: string;
+  angle: string;
+  /** المكان والدليل على ارتباطه بإربد */
+  irbid: string;
+  /** سنة آخر دليل */
+  year: string;
+  contact: string;
+  sources: string[];
+  /** ما يجب تأكيده أو الانتباه له */
+  caution: string;
+  priority: number;
+  status: CandidateStatus;
+  notes: string;
+};
+
+export const emptyCandidate = (): Candidate => ({
+  id: crypto.randomUUID(),
+  name: "",
+  category: CATEGORIES[2],
+  story: "",
+  angle: "",
+  irbid: "",
+  year: "",
+  contact: "",
+  sources: [],
+  caution: "",
+  priority: 2,
+  status: "idea",
+  notes: "",
+});
+
+const text = (v: unknown) =>
+  typeof v === "string" ? v.trim() : typeof v === "number" ? String(v) : "";
+
+/** يقبل بيانات ناقصة (من اللصق مثلاً) ويرفض ما ليس له اسم. */
+export function toCandidate(raw: unknown): Candidate | null {
+  if (!raw || typeof raw !== "object") return null;
+  const r = raw as Record<string, unknown>;
+  const name = text(r.name);
+  if (!name) return null;
+  const status = text(r.status);
+  const priority = Number(r.priority);
+  return {
+    id: text(r.id) || crypto.randomUUID(),
+    name,
+    category: text(r.category) || CATEGORIES[2],
+    story: text(r.story),
+    angle: text(r.angle),
+    irbid: text(r.irbid),
+    year: text(r.year),
+    contact: text(r.contact),
+    sources: Array.isArray(r.sources)
+      ? r.sources.map(text).filter((s) => /^https?:\/\//.test(s))
+      : [],
+    caution: text(r.caution),
+    priority: priority === 1 || priority === 3 ? priority : 2,
+    status: Object.hasOwn(STATUSES, status) ? (status as CandidateStatus) : "idea",
+    notes: text(r.notes),
+  };
+}
+
+export function parseCandidates(json: string): Candidate[] {
+  const parsed: unknown = JSON.parse(json);
+  if (!Array.isArray(parsed)) throw new Error("القائمة ليست بالشكل الصحيح");
+  return parsed.map(toCandidate).filter((c): c is Candidate => c !== null);
+}
+
+export async function loadCandidates(): Promise<Candidate[]> {
+  const { data, error } = await supabase
+    .from("site_settings")
+    .select("value")
+    .eq("key", KEY)
+    .maybeSingle();
+  if (error) throw error;
+  return data?.value ? parseCandidates(data.value) : [];
+}
+
+/** يقرأ آخر نسخة ثم يعدّلها، حتى لا يمسح تعديلٌ من جهاز ما كُتب من جهاز آخر. */
+export async function changeCandidates(
+  change: (list: Candidate[]) => Candidate[],
+): Promise<Candidate[]> {
+  const next = change(await loadCandidates());
+  const { error } = await supabase
+    .from("site_settings")
+    .upsert({ key: KEY, value: JSON.stringify(next) }, { onConflict: "key" });
+  if (error) throw error;
+  return next;
+}

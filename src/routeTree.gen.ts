@@ -25,6 +25,7 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SuggestRouteImport } from './routes/suggest'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminAnalyticsRouteImport } from './routes/admin.analytics'
+import { Route as AdminCandidatesRouteImport } from './routes/admin.candidates'
 import { Route as AdminEpisodesRouteImport } from './routes/admin.episodes'
 import { Route as AdminMessagesRouteImport } from './routes/admin.messages'
 import { Route as AdminQuestionsRouteImport } from './routes/admin.questions'
@@ -115,6 +116,11 @@ const AdminAnalyticsRoute = AdminAnalyticsRouteImport.update({
   path: '/analytics',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminCandidatesRoute = AdminCandidatesRouteImport.update({
+  id: '/candidates',
+  path: '/candidates',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminEpisodesRoute = AdminEpisodesRouteImport.update({
   id: '/episodes',
   path: '/episodes',
@@ -177,6 +183,7 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/suggest': typeof SuggestRoute
   '/admin/analytics': typeof AdminAnalyticsRoute
+  '/admin/candidates': typeof AdminCandidatesRoute
   '/admin/episodes': typeof AdminEpisodesRoute
   '/admin/messages': typeof AdminMessagesRoute
   '/admin/questions': typeof AdminQuestionsRoute
@@ -203,6 +210,7 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/suggest': typeof SuggestRoute
   '/admin/analytics': typeof AdminAnalyticsRoute
+  '/admin/candidates': typeof AdminCandidatesRoute
   '/admin/episodes': typeof AdminEpisodesRoute
   '/admin/messages': typeof AdminMessagesRoute
   '/admin/questions': typeof AdminQuestionsRoute
@@ -231,6 +239,7 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/suggest': typeof SuggestRoute
   '/admin/analytics': typeof AdminAnalyticsRoute
+  '/admin/candidates': typeof AdminCandidatesRoute
   '/admin/episodes': typeof AdminEpisodesRoute
   '/admin/messages': typeof AdminMessagesRoute
   '/admin/questions': typeof AdminQuestionsRoute
@@ -260,6 +269,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/suggest'
     | '/admin/analytics'
+    | '/admin/candidates'
     | '/admin/episodes'
     | '/admin/messages'
     | '/admin/questions'
@@ -286,6 +296,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/suggest'
     | '/admin/analytics'
+    | '/admin/candidates'
     | '/admin/episodes'
     | '/admin/messages'
     | '/admin/questions'
@@ -313,6 +324,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/suggest'
     | '/admin/analytics'
+    | '/admin/candidates'
     | '/admin/episodes'
     | '/admin/messages'
     | '/admin/questions'
@@ -460,6 +472,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminAnalyticsRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/candidates': {
+      id: '/admin/candidates'
+      path: '/candidates'
+      fullPath: '/admin/candidates'
+      preLoaderRoute: typeof AdminCandidatesRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/episodes': {
       id: '/admin/episodes'
       path: '/episodes'
@@ -528,6 +547,7 @@ declare module '@tanstack/react-router' {
 
 interface AdminRouteChildren {
   AdminAnalyticsRoute: typeof AdminAnalyticsRoute
+  AdminCandidatesRoute: typeof AdminCandidatesRoute
   AdminEpisodesRoute: typeof AdminEpisodesRoute
   AdminMessagesRoute: typeof AdminMessagesRoute
   AdminQuestionsRoute: typeof AdminQuestionsRoute
@@ -538,6 +558,7 @@ interface AdminRouteChildren {
 
 const AdminRouteChildren: AdminRouteChildren = {
   AdminAnalyticsRoute: AdminAnalyticsRoute,
+  AdminCandidatesRoute: AdminCandidatesRoute,
   AdminEpisodesRoute: AdminEpisodesRoute,
   AdminMessagesRoute: AdminMessagesRoute,
   AdminQuestionsRoute: AdminQuestionsRoute,

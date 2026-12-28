@@ -2,7 +2,7 @@ import { createFileRoute, Outlet, Link, redirect, useLocation } from "@tanstack/
 import { useQuery } from "@tanstack/react-query";
 import { useAuth } from "@/lib/auth";
 import { supabase } from "@/integrations/supabase/client";
-import { LayoutDashboard, Film, Users, MessageSquare, HelpCircle, LogOut, Settings, ShieldAlert, BarChart3, Search, Compass } from "lucide-react";
+import { LayoutDashboard, Film, Users, MessageSquare, HelpCircle, LogOut, Settings, ShieldAlert, BarChart3, Search, Compass, UserSearch } from "lucide-react";
 import { AdminTour, startAdminTour } from "@/components/admin/AdminTour";
 import { AdminCommandPalette, openAdminPalette } from "@/components/admin/AdminCommandPalette";
 import { AdminHint } from "@/components/admin/AdminHint";
@@ -26,6 +26,7 @@ type NavItem = { to: string; label: string; icon: any; exact?: boolean; badge?: 
 const editorNav: NavItem[] = [
   { to: "/admin", label: "نظرة عامة", icon: LayoutDashboard, exact: true },
   { to: "/admin/episodes", label: "الحلقات", icon: Film },
+  { to: "/admin/candidates", label: "مرشّحو الحلقات", icon: UserSearch },
   { to: "/admin/suggestions", label: "الاقتراحات", icon: Users, badge: "sugs" },
   { to: "/admin/questions", label: "بنك الأسئلة", icon: HelpCircle },
   { to: "/admin/messages", label: "الرسائل", icon: MessageSquare, badge: "msgs" },

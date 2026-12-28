@@ -3,7 +3,7 @@ import { useNavigate } from "@tanstack/react-router";
 import {
   CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList,
 } from "@/components/ui/command";
-import { LayoutDashboard, Film, Users, HelpCircle, MessageSquare, BarChart3, Settings, Eye, Compass } from "lucide-react";
+import { LayoutDashboard, Film, Users, HelpCircle, MessageSquare, BarChart3, Settings, Eye, Compass, UserSearch } from "lucide-react";
 import { startAdminTour } from "./AdminTour";
 
 type Cmd = { label: string; to?: string; icon: any; adminOnly?: boolean; action?: () => void; hint?: string };
@@ -11,6 +11,7 @@ type Cmd = { label: string; to?: string; icon: any; adminOnly?: boolean; action?
 const COMMANDS: Cmd[] = [
   { label: "نظرة عامة", to: "/admin", icon: LayoutDashboard },
   { label: "الحلقات", to: "/admin/episodes", icon: Film, hint: "إضافة وتعديل ونشر" },
+  { label: "مرشّحو الحلقات", to: "/admin/candidates", icon: UserSearch, hint: "شخصيات نختار منها" },
   { label: "اقتراحات الجمهور", to: "/admin/suggestions", icon: Users },
   { label: "بنك الأسئلة", to: "/admin/questions", icon: HelpCircle },
   { label: "الرسائل", to: "/admin/messages", icon: MessageSquare },
