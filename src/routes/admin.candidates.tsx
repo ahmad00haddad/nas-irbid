@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Fragment, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
+import { useMotionValueEvent, useScroll } from "framer-motion";
 import { toast } from "sonner";
 import {
   AlertTriangle,
@@ -254,6 +255,13 @@ function AdminCandidates() {
   const [importing, setImporting] = useState(false);
   const [removing, setRemoving] = useState<Candidate | null>(null);
 
+  // هيدر الموقع يختفي عند النزول ويعود عند الصعود (Header.tsx)، وشريط البحث يلتصق تحته
+  const [headerHidden, setHeaderHidden] = useState(false);
+  const { scrollY } = useScroll();
+  useMotionValueEvent(scrollY, "change", (y) =>
+    setHeaderHidden(y > (scrollY.getPrevious() ?? 0) && y > 150),
+  );
+
   const {
     data = [],
     isLoading,
@@ -301,7 +309,9 @@ function AdminCandidates() {
         </div>
       </div>
 
-      <div className="md:sticky md:top-20 z-20 -mx-2 px-2 py-2 mb-1 rounded-b-xl bg-background grid grid-cols-2 sm:grid-cols-[1fr_auto_auto] gap-2">
+      <div
+        className={`md:sticky ${headerHidden ? "md:top-0" : "md:top-20"} transition-[top] duration-300 z-20 -mx-2 px-2 py-2 mb-1 rounded-b-xl bg-background grid grid-cols-2 sm:grid-cols-[1fr_auto_auto] gap-2`}
+      >
         <div className="relative col-span-2 sm:col-span-1">
           <Search
             size={14}
@@ -393,6 +403,21 @@ function AdminCandidates() {
                 const expanded = open === c.id;
                 const toggle = () => setOpen(expanded ? null : c.id);
                 const found = expanded ? undefined : hiddenMatch(c, q);
+                const statusSelect = (
+                  <select
+                    aria-label={`حالة ${c.name}`}
+                    value={c.status}
+                    disabled={change.isPending}
+                    onChange={(e) => patch(c.id, { status: e.target.value as CandidateStatus })}
+                    className={`text-xs font-bold rounded-full px-3 py-1.5 outline-none focus-visible:ring-2 ring-primary ${STATUSES[c.status].color}`}
+                  >
+                    {Object.entries(STATUSES).map(([k, s]) => (
+                      <option key={k} value={k} className="bg-card text-foreground">
+                        {s.label}
+                      </option>
+                    ))}
+                  </select>
+                );
                 return (
                   <Fragment key={c.id}>
                     <tr
@@ -405,7 +430,7 @@ function AdminCandidates() {
                         expanded ? "bg-background/50" : "hover:bg-background/40"
                       }`}
                     >
-                      <td className="ps-4 pt-[1.3rem] w-12 text-sm font-bold tabular-nums text-primary">
+                      <td className="ps-4 pt-[1.15rem] w-12 text-lg font-bold tabular-nums text-primary">
                         {num(i + 1)}
                       </td>
                       <td className="px-2 md:px-4 py-4 md:w-60">
@@ -438,6 +463,7 @@ function AdminCandidates() {
                             <b>{found.label}:</b> {found.text}
                           </p>
                         )}
+                        <div className="md:hidden mt-3">{statusSelect}</div>
                       </td>
                       <td className="hidden md:table-cell px-4 py-4 text-[15px] text-foreground/90 leading-relaxed">
                         {c.angle}
@@ -450,23 +476,7 @@ function AdminCandidates() {
                       <td className="hidden md:table-cell px-4 py-4 text-sm text-muted-foreground whitespace-nowrap">
                         {c.year || "؟"}
                       </td>
-                      <td className="px-4 py-4 w-32">
-                        <select
-                          aria-label={`حالة ${c.name}`}
-                          value={c.status}
-                          disabled={change.isPending}
-                          onChange={(e) =>
-                            patch(c.id, { status: e.target.value as CandidateStatus })
-                          }
-                          className={`text-xs font-bold rounded-full px-3 py-1.5 outline-none focus-visible:ring-2 ring-primary ${STATUSES[c.status].color}`}
-                        >
-                          {Object.entries(STATUSES).map(([k, s]) => (
-                            <option key={k} value={k} className="bg-card text-foreground">
-                              {s.label}
-                            </option>
-                          ))}
-                        </select>
-                      </td>
+                      <td className="hidden md:table-cell px-4 py-4 w-32">{statusSelect}</td>
                       <td className="hidden md:table-cell pe-4 py-4">
                         <button
                           onClick={toggle}
