@@ -70,7 +70,7 @@ export function Footer() {
             <div className="flex gap-2">
               <span>إخراج <a href="https://instagram.com/ahmad00haddad" target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-gold">أحمد حداد</a></span>
               <span>·</span>
-              <span>تقديم بسمة الذينات</span>
+              <span>تقديم <a href="https://instagram.com/bsmtli4_irbd" target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-gold">بسمة الذينات</a></span>
             </div>
             <span className="mt-1">
               جميع الحقوق محفوظة ©{" "}
