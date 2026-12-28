@@ -17,9 +17,9 @@ export const CATEGORIES = [
 ] as const;
 
 export const STATUSES = {
-  idea: { label: "فكرة", color: "text-primary bg-primary/10" },
-  chosen: { label: "مختار", color: "text-green-500 bg-green-500/10" },
-  contacted: { label: "تم التواصل", color: "text-blue-500 bg-blue-500/10" },
+  idea: { label: "فكرة", color: "text-muted-foreground bg-foreground/5" },
+  chosen: { label: "مختار", color: "text-forest bg-forest/15" },
+  contacted: { label: "تم التواصل", color: "text-blue-800 bg-blue-800/10" },
   filmed: { label: "تم التصوير", color: "text-foreground bg-foreground/10" },
   rejected: { label: "غير مناسب", color: "text-muted-foreground bg-background/60" },
 } as const;
@@ -101,6 +101,12 @@ const searchable = (s: string) =>
     .replace(/ة/g, "ه")
     .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660));
 
+const searchWords = (query: string) =>
+  searchable(query)
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((word) => word.replace(/^ال(?=.{3})/, ""));
+
 /** كل كلمات البحث يجب أن تظهر في أي حقل من حقول الشخصية، بأي ترتيب ومع «ال» أو بدونها. */
 export function matchesSearch(c: Candidate, query: string): boolean {
   const haystack = searchable(
@@ -117,10 +123,26 @@ export function matchesSearch(c: Candidate, query: string): boolean {
       STATUSES[c.status].label,
     ].join(" "),
   );
-  return searchable(query)
-    .split(/\s+/)
-    .filter(Boolean)
-    .every((word) => haystack.includes(word.replace(/^ال(?=.{3})/, "")));
+  return searchWords(query).every((word) => haystack.includes(word));
+}
+
+/** يوضّح سبب ظهور النتيجة عندما تكون الكلمة في تفصيل لا يظهر في الصف نفسه. */
+export function hiddenMatch(
+  c: Candidate,
+  query: string,
+): { label: string; text: string } | undefined {
+  const visible = searchable(
+    [c.name, c.category, c.angle, c.year, STATUSES[c.status].label].join(" "),
+  );
+  const missing = searchWords(query).filter((word) => !visible.includes(word));
+  if (!missing.length) return undefined;
+  return [
+    { label: "القصة", text: c.story },
+    { label: "التواصل", text: c.contact },
+    { label: "المكان", text: c.irbid },
+    { label: "انتباه", text: c.caution },
+    { label: "ملاحظاتك", text: c.notes },
+  ].find(({ text: t }) => missing.some((word) => searchable(t).includes(word)));
 }
 
 export function parseCandidates(json: string): Candidate[] {

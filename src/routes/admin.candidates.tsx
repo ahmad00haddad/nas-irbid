@@ -13,13 +13,16 @@ import {
   Phone,
   Plus,
   Search,
+  Star,
   Trash2,
+  X,
 } from "lucide-react";
 import {
   CATEGORIES,
   STATUSES,
   changeCandidates,
   emptyCandidate,
+  hiddenMatch,
   loadCandidates,
   matchesSearch,
   parseCandidates,
@@ -233,7 +236,7 @@ function Importer({
 function Detail({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div>
-      <div className="text-[11px] font-bold text-muted-foreground mb-1">{label}</div>
+      <div className="text-xs font-bold text-muted-foreground mb-1">{label}</div>
       <div className="text-sm text-foreground/90 leading-relaxed whitespace-pre-wrap break-words">
         {children}
       </div>
@@ -298,8 +301,8 @@ function AdminCandidates() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto_auto] gap-2 mb-4">
-        <div className="relative">
+      <div className="md:sticky md:top-20 z-20 -mx-2 px-2 py-2 mb-1 rounded-b-xl bg-background grid grid-cols-2 sm:grid-cols-[1fr_auto_auto] gap-2">
+        <div className="relative col-span-2 sm:col-span-1">
           <Search
             size={14}
             className="absolute start-3 top-1/2 -translate-y-1/2 text-muted-foreground"
@@ -309,8 +312,18 @@ function AdminCandidates() {
             placeholder="ابحث بأي كلمة: اسم، مهنة، مكان، جنسية"
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            className={`${field} ps-9`}
+            className={`${field} ps-9 pe-10`}
           />
+          {q && (
+            <button
+              type="button"
+              onClick={() => setQ("")}
+              aria-label="مسح البحث"
+              className="absolute end-1 top-1/2 -translate-y-1/2 p-2 text-muted-foreground hover:text-primary"
+            >
+              <X size={14} />
+            </button>
+          )}
         </div>
         <select
           aria-label="الفئة"
@@ -363,6 +376,9 @@ function AdminCandidates() {
           <table className="w-full text-start">
             <thead className="hidden md:table-header-group text-[11px] text-muted-foreground border-b border-border/60">
               <tr>
+                <th className="w-12">
+                  <span className="sr-only">الرقم</span>
+                </th>
                 <th className="text-start font-semibold px-4 py-3">الشخصية</th>
                 <th className="text-start font-semibold px-4 py-3">زاوية الحلقة</th>
                 <th className="text-start font-semibold px-4 py-3">آخر دليل</th>
@@ -375,26 +391,61 @@ function AdminCandidates() {
             <tbody>
               {rows.map((c, i) => {
                 const expanded = open === c.id;
+                const toggle = () => setOpen(expanded ? null : c.id);
+                const found = expanded ? undefined : hiddenMatch(c, q);
                 return (
                   <Fragment key={c.id}>
-                    <tr className="border-t border-border/40 first:border-t-0 align-top">
-                      <td className="px-4 py-4 md:w-52">
+                    <tr
+                      onClick={(e) => {
+                        // الصف كله يفتح القصة، إلا الأزرار والقوائم وتحديد النص
+                        if ((e.target as HTMLElement).closest("button, select")) return;
+                        if (!window.getSelection()?.toString()) toggle();
+                      }}
+                      className={`border-t border-border/40 first:border-t-0 align-top cursor-pointer transition-colors ${
+                        expanded ? "bg-background/50" : "hover:bg-background/40"
+                      }`}
+                    >
+                      <td className="ps-4 pt-[1.3rem] w-12 text-sm font-bold tabular-nums text-primary">
+                        {num(i + 1)}
+                      </td>
+                      <td className="px-2 md:px-4 py-4 md:w-60">
                         <button
-                          onClick={() => setOpen(expanded ? null : c.id)}
+                          onClick={toggle}
                           aria-expanded={expanded}
-                          className="text-start font-display text-lg leading-snug text-foreground hover:text-primary"
+                          className="text-start font-display text-xl leading-snug text-foreground hover:text-primary"
                         >
-                          <span className="text-muted-foreground">{num(i + 1)}.</span> {c.name}
+                          {c.name}
                         </button>
-                        <div className="text-[11px] text-muted-foreground mt-1">
-                          {c.category} · {priorityLabel[c.priority]}
+                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground mt-1">
+                          <span>{c.category}</span>
+                          <span className="inline-flex items-center gap-1">
+                            {c.priority === 1 && (
+                              <Star size={11} className="fill-current text-primary" />
+                            )}
+                            {priorityLabel[c.priority]}
+                          </span>
+                          {c.caution && (
+                            <span className="inline-flex items-center gap-1" title={c.caution}>
+                              <AlertTriangle size={11} className="text-primary" /> انتباه
+                            </span>
+                          )}
                         </div>
                         <p className="md:hidden text-sm text-foreground/80 leading-relaxed mt-2">
                           {c.angle}
                         </p>
+                        {found && (
+                          <p className="md:hidden text-xs text-muted-foreground leading-relaxed mt-2">
+                            <b>{found.label}:</b> {found.text}
+                          </p>
+                        )}
                       </td>
-                      <td className="hidden md:table-cell px-4 py-4 text-sm text-foreground/80 leading-relaxed">
+                      <td className="hidden md:table-cell px-4 py-4 text-[15px] text-foreground/90 leading-relaxed">
                         {c.angle}
+                        {found && (
+                          <p className="text-xs text-muted-foreground leading-relaxed mt-1">
+                            <b>{found.label}:</b> {found.text}
+                          </p>
+                        )}
                       </td>
                       <td className="hidden md:table-cell px-4 py-4 text-sm text-muted-foreground whitespace-nowrap">
                         {c.year || "؟"}
@@ -418,7 +469,7 @@ function AdminCandidates() {
                       </td>
                       <td className="hidden md:table-cell pe-4 py-4">
                         <button
-                          onClick={() => setOpen(expanded ? null : c.id)}
+                          onClick={toggle}
                           aria-label={`تفاصيل ${c.name}`}
                           className="p-1 text-muted-foreground hover:text-primary"
                         >
@@ -431,41 +482,51 @@ function AdminCandidates() {
                     </tr>
                     {expanded && (
                       <tr>
-                        <td colSpan={5} className="px-4 pb-6">
-                          <div className="rounded-xl bg-background/50 p-4 space-y-4">
-                            {c.story && <Detail label="القصة">{c.story}</Detail>}
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                              <Detail label="الدليل أنه من إربد">
-                                <MapPin size={12} className="inline me-1 text-primary" />
-                                {c.irbid || "غير مؤكد"}
-                                {c.year && ` (${c.year})`}
-                              </Detail>
-                              <Detail label="التواصل">
-                                <Phone size={12} className="inline me-1 text-primary" />
-                                {c.contact || "لا يوجد بعد"}
-                              </Detail>
-                            </div>
-                            {c.caution && (
-                              <Detail label="انتباه">
-                                <AlertTriangle size={12} className="inline me-1 text-primary" />
-                                {c.caution}
-                              </Detail>
-                            )}
-                            {c.sources.length > 0 && (
-                              <div className="flex flex-wrap gap-x-4 gap-y-1">
-                                {c.sources.map((s, i) => (
-                                  <a
-                                    key={s}
-                                    href={s}
-                                    target="_blank"
-                                    rel="noreferrer"
-                                    className="text-xs text-primary inline-flex items-center gap-1 hover:underline"
-                                  >
-                                    <ExternalLink size={11} /> مصدر {num(i + 1)}
-                                  </a>
-                                ))}
+                        <td colSpan={6} className="bg-background/50 px-4 md:ps-16 pb-6">
+                          <div className="border-t border-border/60 pt-5 space-y-5">
+                            <div className="grid grid-cols-1 md:grid-cols-[3fr_2fr] gap-x-10 gap-y-5">
+                              <div className="space-y-5">
+                                {c.story && (
+                                  <Detail label="القصة">
+                                    <span className="text-base leading-loose">{c.story}</span>
+                                  </Detail>
+                                )}
+                                {c.caution && (
+                                  <Detail label="انتباه">
+                                    <AlertTriangle size={12} className="inline me-1 text-primary" />
+                                    {c.caution}
+                                  </Detail>
+                                )}
                               </div>
-                            )}
+                              <div className="space-y-5">
+                                <Detail label="التواصل">
+                                  <Phone size={12} className="inline me-1 text-primary" />
+                                  {c.contact || "لا يوجد بعد"}
+                                </Detail>
+                                <Detail label="الدليل أنه من إربد">
+                                  <MapPin size={12} className="inline me-1 text-primary" />
+                                  {c.irbid || "غير مؤكد"}
+                                  {c.year && ` (${c.year})`}
+                                </Detail>
+                                {c.sources.length > 0 && (
+                                  <Detail label="المصادر">
+                                    <span className="flex flex-wrap gap-x-4 gap-y-1">
+                                      {c.sources.map((s, n) => (
+                                        <a
+                                          key={s}
+                                          href={s}
+                                          target="_blank"
+                                          rel="noreferrer"
+                                          className="text-primary inline-flex items-center gap-1 hover:underline"
+                                        >
+                                          <ExternalLink size={12} /> مصدر {num(n + 1)}
+                                        </a>
+                                      ))}
+                                    </span>
+                                  </Detail>
+                                )}
+                              </div>
+                            </div>
                             <label className="block text-[11px] font-bold text-muted-foreground">
                               ملاحظاتك
                               <textarea
