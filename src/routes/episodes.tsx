@@ -1,4 +1,4 @@
-import { uploadDateTime } from "@/lib/video-meta";
+import { uploadDateTime, videoMeta } from "@/lib/video-meta";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { Fragment, useDeferredValue, useEffect, useMemo, useState } from "react";
@@ -64,7 +64,7 @@ export const Route = createFileRoute("/episodes")({
                   : ep.youtube_id
                     ? [`https://i.ytimg.com/vi/${ep.youtube_id}/maxresdefault.jpg`]
                     : undefined,
-                uploadDate: uploadDateTime(ep.published_at ?? ep.created_at),
+                uploadDate: uploadDateTime((ep.youtube_id ? videoMeta[ep.youtube_id]?.uploaded : undefined) ?? ep.published_at ?? ep.created_at),
                 embedUrl: ep.youtube_id ? `https://www.youtube.com/embed/${ep.youtube_id}` : undefined,
               },
             })),
