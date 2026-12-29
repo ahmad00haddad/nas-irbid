@@ -18,3 +18,7 @@ export const videoMeta: Record<string, { seconds: number; uploaded: string }> = 
 };
 
 export const isoDuration = (seconds: number) => `PT${Math.floor(seconds / 60)}M${seconds % 60}S`;
+
+/** Google wants a time and zone on upload dates; a bare date is read as noon in Jordan. */
+export const uploadDateTime = (date?: string | null) =>
+  date && /^\d{4}-\d{2}-\d{2}$/.test(date) ? `${date}T12:00:00+03:00` : (date ?? undefined);

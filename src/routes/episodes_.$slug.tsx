@@ -3,7 +3,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { type PublicEpisode } from "@/components/site/PublicEpisodeCard";
 import { ErrorState } from "@/components/ui/error-state";
 import { findTopic } from "@/lib/seo-topics";
-import { videoMeta, isoDuration } from "@/lib/video-meta";
+import { videoMeta, isoDuration, uploadDateTime } from "@/lib/video-meta";
 import { EpisodePage } from "@/components/site/EpisodePage";
 
 export const Route = createFileRoute("/episodes_/$slug")({
@@ -49,7 +49,7 @@ export const Route = createFileRoute("/episodes_/$slug")({
               about: topic?.keywords.map((k) => ({ "@type": "Thing", name: k })),
               contentLocation: { "@type": "City", name: "إربد" },
               thumbnailUrl: ogImage ? [ogImage] : undefined,
-              uploadDate: video?.uploaded ?? ep.published_at ?? ep.created_at,
+              uploadDate: uploadDateTime(video?.uploaded ?? ep.published_at ?? ep.created_at),
               duration: video ? isoDuration(video.seconds) : undefined,
               embedUrl: ep.youtube_id ? `https://www.youtube.com/embed/${ep.youtube_id}` : undefined,
               sameAs: ep.youtube_id ? `https://www.youtube.com/watch?v=${ep.youtube_id}` : undefined,
