@@ -140,7 +140,6 @@ function AboutPage() {
               والمقاهي والدواوين، ونسألهم عن المهنة والحارة كما عرفوها. نسجّل القصص قبل أن تضيع،
               ونحفظ معها لهجة المدينة وأسماء حاراتها.
             </p>
-            <p className="mt-5 text-sm text-muted-foreground">إخراج أحمد حداد · تقديم بسمة الذينات</p>
           </FadeIn>
         </div>
 
@@ -550,6 +549,9 @@ function AboutPage() {
             </div>
           </div>
         </div>
+        <p className="mt-16 text-center text-[11px] leading-loose text-muted-foreground">
+          فكرة وتقديم: بسمة الذينات · إعداد: بسمة الذينات وأحمد حدّاد · إخراج وتصوير ومونتاج: أحمد حدّاد
+        </p>
       </section>
     </div>
   );

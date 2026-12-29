@@ -152,8 +152,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
             url: "https://nas-irbid.com/episodes",
             image: "https://nas-irbid.com/og-image.jpg",
             productionCompany: { "@id": "https://nas-irbid.com/#organization" },
-            director: { "@type": "Person", name: "أحمد حداد", alternateName: "Ahmad Haddad", url: "https://ahmadhaddad.lovable.app", sameAs: ["https://www.instagram.com/ahmad00haddad/"] },
-            contributor: { "@type": "Role", roleName: "تقديم", contributor: { "@type": "Person", name: "بسمة الذينات", alternateName: "Basma Althainat", sameAs: ["https://www.instagram.com/bsmtli4_irbd/"] } },
+            director: { "@type": "Person", "@id": "https://nas-irbid.com/#ahmad-haddad", name: "أحمد حدّاد", alternateName: ["أحمد حداد", "Ahmad Haddad"], url: "https://ahmadhaddad.lovable.app", sameAs: ["https://www.instagram.com/ahmad00haddad/"] },
+            contributor: [
+              { "@type": "Role", roleName: "فكرة وتقديم", contributor: { "@type": "Person", name: "بسمة الذينات", alternateName: "Basma Althainat", sameAs: ["https://www.instagram.com/bsmtli4_irbd/"] } },
+              { "@type": "Role", roleName: "تصوير ومونتاج", contributor: { "@id": "https://nas-irbid.com/#ahmad-haddad" } },
+            ],
             sameAs: ["https://www.youtube.com/playlist?list=PL2kh_LOeNn-cakuboTWXV3kxhrqTsYRLS"],
             description: "سلسلة وثائقية تعرض حكايات أهل إربد: مخبز، عطارة، مقهى، سينما، ديوان عشائري، وتراث.",
             contentLocation: { "@type": "City", name: "إربد", containedInPlace: { "@type": "Country", name: "الأردن" } },
