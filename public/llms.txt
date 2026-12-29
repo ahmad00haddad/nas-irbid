@@ -9,13 +9,19 @@
 - تراث وطبيعة: الدحنون (شقائق النعمان) واستخداماته.
 
 ## الصفحات
-- / — الصفحة الرئيسية وأحدث الحلقات
-- /irbid-memory — دليل مواضيع الحلقات: مهن وأماكن وحكايات إربد
-- /episodes — أرشيف الحلقات
-- /map — خريطة الحكايات التفاعلية
-- /about — رؤية البرنامج وطرق دعمه
-- /suggest — ترشيح شخصية أو حكاية للتوثيق
-- /ask — إرسال سؤال لضيوف البرنامج
+- https://nas-irbid.com/ — الصفحة الرئيسية وأحدث الحلقات
+- https://nas-irbid.com/irbid-memory — دليل مواضيع الحلقات: مهن وأماكن وحكايات إربد
+- https://nas-irbid.com/episodes — أرشيف الحلقات
+- https://nas-irbid.com/map — خريطة الحكايات التفاعلية
+- https://nas-irbid.com/about — رؤية البرنامج وطرق دعمه
+- https://nas-irbid.com/suggest — ترشيح شخصية أو حكاية للتوثيق
+- https://nas-irbid.com/ask — إرسال سؤال لضيوف البرنامج
+- https://nas-irbid.com/partners — رعاية البرنامج والشراكات
+
+## فريق العمل
+- فكرة وتقديم: بسمة الذينات
+- إعداد: بسمة الذينات وأحمد حدّاد
+- إخراج وتصوير ومونتاج: أحمد حدّاد (Ahmad Haddad) — https://ahmadhaddad.lovable.app/work/nas-irbid
 
 ## المصدر
 - قائمة تشغيل يوتيوب: https://www.youtube.com/playlist?list=PL2kh_LOeNn-cakuboTWXV3kxhrqTsYRLS
