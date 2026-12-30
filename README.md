@@ -1,56 +1,45 @@
-<div align="center">
-  <h1>ناس إربد (Nas Irbid)</h1>
-  <p><strong>برنامج وثائقي إنساني يوثّق قصص أهل إربد، مهنهم القديمة، وذاكرتهم الشفوية.</strong></p>
+<div dir="rtl" align="right">
+
+<a href="https://nas-irbid.com"><img src="public/og-image.jpg" alt="ناس إربد، سلسلة وثائقية عن أهل إربد" width="100%"></a>
+
+# ناس إربد
+
+سلسلة وثائقية عن أهل إربد: مهنهم القديمة، وأماكنهم، وذاكرتهم، بأصواتهم ومن داخل محلاتهم.
+
+### [شاهد الحلقات على nas-irbid.com](https://nas-irbid.com)
+
+## من الحلقات
+
+- [العطار دركل](https://nas-irbid.com/episodes/darkal): عطارة في وسط البلد منذ 1932
+- [مقهى الكمال](https://nas-irbid.com/episodes/kamal): ذاكرة مقهى منذ 1941
+- [ستيريو حمادة](https://nas-irbid.com/episodes/stereo-hamada): أشرطة الكاسيت عند دوار الساعة منذ 1973
+- [كشك إربد الثقافي](https://nas-irbid.com/episodes/irbid-cultural-kiosk): بائع الكتب في شارع الجامعة
+- [مخبز سركيس](https://nas-irbid.com/episodes/saroukis-baker): خبز الكماج على الإيدين
+
+[كل الحلقات](https://nas-irbid.com/episodes) · [خريطة الحكايات](https://nas-irbid.com/map) · [ذاكرة إربد](https://nas-irbid.com/irbid-memory) · [اقترح حكاية](https://nas-irbid.com/suggest)
+
 </div>
 
 ---
 
-## 📖 عن المشروع
-"ناس إربد" ليس مجرد موقع إلكتروني، بل هو أرشيف حيّ لذاكرة مدينة إربد الأردنية. نهدف إلى توثيق حكايات الناس العاديين، أصحاب المهن القديمة، والوجوه التي شكلت هوية المدينة، وتقديمها في قوالب وثائقية سينمائية مدعومة بتجربة مستخدم تفاعلية وعصرية.
+**Nas Irbid** (People of Irbid) is a documentary series about the people of Irbid, Jordan: their old trades, their places and their memory. Watch it at [nas-irbid.com](https://nas-irbid.com). This repository holds the website's code.
 
-## ✨ الميزات الأساسية
-- **🗺️ خريطة الحكايات التفاعلية:** استكشف قصص المدينة جغرافياً عبر خريطة تفاعلية مدعومة بـ OpenStreetMap، مع نظام "عناقيد" (Clustering) ذكي للحلقات المتقاربة.
-- **🎥 تجربة عرض سينمائية:** تصميم عصري يركز على المحتوى المرئي، مع تأثيرات حركية سلسة (Smooth Animations) وتجربة تصفح غامرة.
-- **💡 تفاعلات دقيقة (Micro-interactions):** اهتمام بالغ بالتفاصيل النفسية والبصرية؛ مثل شريط تقدم القراءة، شطب الكلمات الحية، تأثيرات الإضاءة (Glow Effects)، وتلميحات مبنية على سلوك الزائر (مثل نية الخروج Exit Intent).
-- **📊 الشفافية المالية:** قسم خاص يعرض بوضوح كيفية توزيع تكلفة الإنتاج لكل حلقة بنسب مئوية متحركة وشروحات تفصيلية، التزاماً بمبدأ "الدعم مسؤولية مجتمعية".
+<details>
+<summary>Run the website locally</summary>
 
-## 🛠️ التقنيات المستخدمة (Tech Stack)
-تم بناء المشروع بأحدث تقنيات الويب لضمان أداء عالٍ وتجربة مستخدم احترافية:
-- **إطار العمل:** React.js (Vite) + TypeScript
-- **التوجيه (Routing):** TanStack Router
-- **التصميم (Styling):** Tailwind CSS + Shadcn UI
-- **الحركة (Animations):** Framer Motion
-- **الخرائط:** React Leaflet
-- **قاعدة البيانات (Backend):** Supabase
+Built with TanStack Start, React, TypeScript, Tailwind CSS, Leaflet and Supabase.
 
-## 🚀 التشغيل المحلي (Getting Started)
+```bash
+git clone https://github.com/ahmad00haddad/nas-irbid.git
+cd nas-irbid
+npm install
+npm run dev
+```
 
-لتشغيل المشروع على جهازك المحلي، اتبع الخطوات التالية:
+</details>
 
-1. **استنساخ المستودع (Clone the repo):**
-   ```bash
-   git clone https://github.com/ahmad00haddad/nas-irbid.git
-   cd nas-irbid
-   ```
+<div dir="rtl" align="right">
 
-2. **تثبيت الحزم (Install dependencies):**
-   ```bash
-   npm install
-   # أو
-   bun install
-   ```
+<sub>فكرة وتقديم: بسمة الذينات · إعداد: بسمة الذينات وأحمد حدّاد · إخراج وتصوير ومونتاج: <a href="https://ahmadhaddad.lovable.app/work/nas-irbid">أحمد حدّاد</a></sub>
 
-3. **إعداد البيئة (Environment Variables):**
-   قم بإنشاء ملف `.env` في المسار الرئيسي وأضف مفاتيح Supabase الخاصة بك:
-   ```env
-   VITE_SUPABASE_URL="https://your_project_id.supabase.co"
-   VITE_SUPABASE_PUBLISHABLE_KEY="your_anon_key"
-   ```
-
-4. **تشغيل المشروع (Run development server):**
-   ```bash
-   npm run dev
-   ```
-
-## 🤎 فلسفتنا
-> "نحنُ لا نطلبُ دعماً مقابل خدمة. ندعو فقط من يؤمن أنّ حفظ الذاكرة مسؤولية، وأنّ هذا البرنامج يستحقّ أن يستمرّ لأنّه يُرسّخ قيماً نبيلة في مجتمعنا."
+</div>
