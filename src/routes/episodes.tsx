@@ -200,7 +200,7 @@ function EpisodesPage() {
         </h1>
         {(totalViews > 0 || totalLikes > 0) && (
           <div data-nosnippet="" className="flex flex-wrap items-center gap-3 mb-6">
-            {totalViews > 0 && (
+            {totalViews > 0 && !facebookViews && (
               <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary/10 text-primary border border-primary/20">
                 <Play size={13} className="fill-current" />
                 <span className="text-sm font-bold tracking-wide">{formatCount(totalViews)}</span>

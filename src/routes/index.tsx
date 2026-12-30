@@ -1,3 +1,4 @@
+import { ViewsSplit } from "@/components/site/ViewsSplit";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -149,7 +150,7 @@ function Index() {
     initialData: latest.length ? latest : undefined,
   });
 
-  const { data: totalViews = 0 } = useQuery({
+  const { data: views = { total: 0, facebook: 0 } } = useQuery({
     queryKey: ["total-instagram-views"],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -157,10 +158,17 @@ function Index() {
         .select("instagram_views,facebook_views")
         .eq("published", true);
       if (error) throw error;
-      return data.reduce((acc, ep) => acc + (ep.instagram_views || 0) + (ep.facebook_views || 0), 0);
+      return data.reduce(
+        (acc, ep) => ({
+          total: acc.total + (ep.instagram_views || 0) + (ep.facebook_views || 0),
+          facebook: acc.facebook + (ep.facebook_views || 0),
+        }),
+        { total: 0, facebook: 0 },
+      );
     },
   });
 
+  const totalViews = views.total;
   const upcoming = teasers.filter((n) => !episodes.some((ep) => ep.id === n.id));
   return (
     <>
@@ -236,6 +244,7 @@ function Index() {
                 <div className="font-display text-4xl md:text-5xl font-bold text-primary drop-shadow-sm tracking-tight">
                   <AnimatedCounter from={0} to={totalViews} formatter={formatCount} />
                 </div>
+                <ViewsSplit instagram={totalViews - views.facebook} facebook={views.facebook} className="mt-4 w-full" />
               </motion.div>
             )}
           </FadeIn>
