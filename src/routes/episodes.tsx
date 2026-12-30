@@ -1,3 +1,4 @@
+import { ViewsSplit } from "@/components/site/ViewsSplit";
 import { uploadDateTime, videoMeta } from "@/lib/video-meta";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
@@ -156,8 +157,8 @@ function EpisodesPage() {
 
     return base.sort((a, b) => {
       if (sort === "views") {
-        const viewsA = a.instagram_views ?? 0;
-        const viewsB = b.instagram_views ?? 0;
+        const viewsA = (a.instagram_views ?? 0) + (a.facebook_views ?? 0);
+        const viewsB = (b.instagram_views ?? 0) + (b.facebook_views ?? 0);
         if (viewsB !== viewsA) return viewsB - viewsA;
       }
       // fallback / latest: episode_number desc, then published_at desc
@@ -170,9 +171,10 @@ function EpisodesPage() {
     });
   }, [episodes, deferredQuery, sort]);
 
-  const totalViews = useMemo(() => episodes.reduce((acc, ep) => acc + (ep.instagram_views || 0), 0), [episodes]);
-  const totalLikes = useMemo(() => episodes.reduce((acc, ep) => acc + (ep.instagram_likes || 0), 0), [episodes]);
-  const totalShares = useMemo(() => episodes.reduce((acc, ep) => acc + (ep.instagram_shares || 0), 0), [episodes]);
+  const totalViews = useMemo(() => episodes.reduce((acc, ep) => acc + (ep.instagram_views || 0) + (ep.facebook_views || 0), 0), [episodes]);
+  const facebookViews = useMemo(() => episodes.reduce((acc, ep) => acc + (ep.facebook_views || 0), 0), [episodes]);
+  const totalLikes = useMemo(() => episodes.reduce((acc, ep) => acc + (ep.instagram_likes || 0) + (ep.facebook_likes || 0), 0), [episodes]);
+  const totalShares = useMemo(() => episodes.reduce((acc, ep) => acc + (ep.instagram_shares || 0) + (ep.facebook_shares || 0), 0), [episodes]);
 
   useEffect(() => {
     setVisibleCount(6);
@@ -221,6 +223,7 @@ function EpisodesPage() {
             )}
           </div>
         )}
+        <ViewsSplit instagram={totalViews - facebookViews} facebook={facebookViews} className="mb-6" />
         <p className="text-lg text-muted-foreground leading-relaxed">
           هنا حلقات «ناس إربد» وقصص ضيوفها. اختر حلقة لمشاهدتها،
           أو اقرأ الحكاية وتعرّف إلى الأماكن والمهن التي وردت فيها.

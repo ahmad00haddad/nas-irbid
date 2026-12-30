@@ -1,3 +1,4 @@
+import { ViewsSplit } from "@/components/site/ViewsSplit";
 import { GuestNoon } from "@/components/site/Brand";
 import { EpisodeVideo } from "@/components/site/EpisodeVideo";
 import { Link } from "@tanstack/react-router";
@@ -69,6 +70,7 @@ export function EpisodePage({ ep }: { ep: PublicEpisode & Record<string, any> })
             {ep.neighborhood && <span className="inline-flex items-center gap-1.5"><PlaceIcon size={16} /> {ep.neighborhood}</span>}
             {ep.decade && <span className="inline-flex items-center gap-1.5"><DateIcon size={16} /> {ep.decade}</span>}
           </div>
+          <ViewsSplit instagram={ep.instagram_views ?? 0} facebook={ep.facebook_views ?? 0} className="mt-5" />
           <ShareActions title={ep.title} slug={ep.slug} />
           </div>
         </div>
@@ -132,10 +134,14 @@ export function EpisodePage({ ep }: { ep: PublicEpisode & Record<string, any> })
         <section className="container mx-auto px-6 pb-12" aria-labelledby="audience-comments">
           <div className="max-w-3xl mx-auto">
             <h2 id="audience-comments" className="font-display text-xl md:text-2xl text-foreground">من تعليقات المشاهدين</h2>
-            <p className="mt-1 text-xs text-muted-foreground">على إنستغرام</p>
-            <ul className="mt-5 space-y-4">
+            <p className="mt-1 text-xs text-muted-foreground">على إنستغرام وفيسبوك</p>
+            {/* على الهاتف تُسحب البطاقات جانبياً فلا تطول الصفحة */}
+            <ul className={`${SWIPE_ROW} mt-3 md:mt-5 md:grid-cols-2`}>
               {ep.audience_comments.map((c) => (
-                <li key={c} className="border-r-2 border-primary/50 pr-4 leading-loose text-muted-foreground">{c}</li>
+                <li key={c} className={`${SWIPE_ITEM} rounded-2xl border border-border/60 bg-card p-4 text-sm leading-loose text-muted-foreground`}>
+                  <span aria-hidden="true" className="block h-4 font-display text-3xl leading-none text-primary/60">”</span>
+                  {c}
+                </li>
               ))}
             </ul>
           </div>

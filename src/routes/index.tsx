@@ -154,10 +154,10 @@ function Index() {
     queryFn: async () => {
       const { data, error } = await supabase
         .from("episodes")
-        .select("instagram_views")
+        .select("instagram_views,facebook_views")
         .eq("published", true);
       if (error) throw error;
-      return data.reduce((acc, ep) => acc + (ep.instagram_views || 0), 0);
+      return data.reduce((acc, ep) => acc + (ep.instagram_views || 0) + (ep.facebook_views || 0), 0);
     },
   });
 
@@ -322,10 +322,10 @@ function Index() {
                     <img src={episodes[0].cover_image_url ?? `https://img.youtube.com/vi/${episodes[0].youtube_id}/hqdefault.jpg`} srcSet={coverSrcSet(episodes[0].cover_image_url)} sizes="(max-width: 768px) 100vw, 660px" alt={`صورة حلقة ${episodes[0].title}`} className="h-full w-full object-cover elastic-zoom" />
                     <div className="absolute inset-0 bg-gradient-to-t from-foreground/60 via-transparent to-transparent" />
                     <div className="absolute bottom-6 right-6 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-glow elastic-move group-hover:scale-110"><Play size={20} fill="currentColor" /></div>
-                    {episodes[0].instagram_views && episodes[0].instagram_views > 0 ? (
+                    {(episodes[0].instagram_views ?? 0) + (episodes[0].facebook_views ?? 0) > 0 ? (
                       <div className="absolute bottom-6 left-6 flex items-center gap-1.5 z-10 text-xs font-bold text-white drop-shadow-md">
                         <Play size={12} fill="currentColor" className="opacity-90" />
-                        <span>{formatCount(episodes[0].instagram_views)}</span>
+                        <span>{formatCount((episodes[0].instagram_views ?? 0) + (episodes[0].facebook_views ?? 0))}</span>
                       </div>
                     ) : null}
                   </div>

@@ -46,7 +46,7 @@ export const episodes: Episode[] = [
     id: "zaraini",
     number: 3,
     title: "كشك الزرعيني · أول كتاب اشتريته",
-    character: "أبو محمد الزرعيني",
+    character: "أبو عمر الزرعيني",
     neighborhood: "شارع الجامعة",
     duration: "٢٥ دقيقة",
     date: "٢٠٢٦",

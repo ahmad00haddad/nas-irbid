@@ -25,6 +25,9 @@ export type PublicEpisode = {
   instagram_views?: number | null;
   instagram_likes?: number | null;
   instagram_shares?: number | null;
+  facebook_views?: number | null;
+  facebook_likes?: number | null;
+  facebook_shares?: number | null;
   audience_comments?: string[] | null;
 };
 
@@ -80,10 +83,10 @@ export function PublicEpisodeCard({ episode, asPreview = false }: { episode: Pub
           <Play size={16} fill="currentColor" />
         </div>
 
-        {episode.instagram_views && episode.instagram_views > 0 ? (
+        {(episode.instagram_views ?? 0) + (episode.facebook_views ?? 0) > 0 ? (
           <div className="absolute bottom-4 left-4 z-10 flex items-center gap-1.5 text-[11px] font-bold text-white drop-shadow-md">
             <Play size={10} fill="currentColor" className="opacity-90" />
-            <span>{formatCount(episode.instagram_views)}</span>
+            <span>{formatCount((episode.instagram_views ?? 0) + (episode.facebook_views ?? 0))}</span>
           </div>
         ) : null}
 

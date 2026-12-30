@@ -58,6 +58,9 @@ export type Database = {
           created_at: string
           decade: string | null
           episode_number: number | null
+          facebook_likes: number | null
+          facebook_shares: number | null
+          facebook_views: number | null
           gallery_urls: string[] | null
           id: string
           audience_comments: string[] | null
@@ -86,6 +89,9 @@ export type Database = {
           created_at?: string
           decade?: string | null
           episode_number?: number | null
+          facebook_likes?: number | null
+          facebook_shares?: number | null
+          facebook_views?: number | null
           gallery_urls?: string[] | null
           id?: string
           audience_comments?: string[] | null
@@ -114,6 +120,9 @@ export type Database = {
           created_at?: string
           decade?: string | null
           episode_number?: number | null
+          facebook_likes?: number | null
+          facebook_shares?: number | null
+          facebook_views?: number | null
           gallery_urls?: string[] | null
           id?: string
           audience_comments?: string[] | null

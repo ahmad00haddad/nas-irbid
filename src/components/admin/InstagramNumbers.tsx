@@ -9,6 +9,9 @@ const FIELDS = [
   { key: "instagram_views", label: "مشاهدات" },
   { key: "instagram_likes", label: "إعجابات" },
   { key: "instagram_shares", label: "مشاركات" },
+  { key: "facebook_views", label: "فيسبوك: مشاهدات" },
+  { key: "facebook_likes", label: "فيسبوك: إعجابات" },
+  { key: "facebook_shares", label: "فيسبوك: مشاركات" },
 ] as const;
 
 type Field = (typeof FIELDS)[number]["key"];
@@ -55,10 +58,10 @@ export function InstagramNumbers({ episodes }: { episodes: Row[] }) {
 
   return (
     <details className="mb-6 rounded-xl border border-border/60 bg-card">
-      <summary className="cursor-pointer p-4 text-sm font-bold text-foreground">تحديث أرقام إنستغرام</summary>
+      <summary className="cursor-pointer p-4 text-sm font-bold text-foreground">تحديث أرقام إنستغرام وفيسبوك</summary>
       <div className="border-t border-border/60 p-4">
         <p className="mb-4 text-xs leading-relaxed text-muted-foreground">
-          افتح الريل، واكتب الرقم كما تراه (113K أو 9,856). الخانة الفارغة تبقى على رقمها الحالي.
+          الصف الأول لإنستغرام والثاني لفيسبوك. افتح الريل، واكتب الرقم كما تراه (113K أو 9,856). الخانة الفارغة تبقى على رقمها الحالي.
         </p>
         <ul className="divide-y divide-border/50">
           {rows.map((ep) => (

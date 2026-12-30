@@ -37,6 +37,9 @@ type Episode = {
   instagram_views: number | null;
   instagram_likes: number | null;
   instagram_shares: number | null;
+  facebook_views: number | null;
+  facebook_likes: number | null;
+  facebook_shares: number | null;
   instagram_code: string | null;
   audience_comments: string[] | null;
   published: boolean;
@@ -45,7 +48,7 @@ type Episode = {
 const empty: Partial<Episode> = {
   slug: "", title: "", character_name: "", profession: "", neighborhood: "",
   decade: "", youtube_id: "", cover_image_url: "", short_description: "", story: "",
-  behind_the_scenes: "", episode_number: null, season: 1, latitude: null, longitude: null, instagram_views: null, instagram_likes: null, instagram_shares: null, instagram_code: null, audience_comments: null, published: false,
+  behind_the_scenes: "", episode_number: null, season: 1, latitude: null, longitude: null, instagram_views: null, instagram_likes: null, instagram_shares: null, facebook_views: null, facebook_likes: null, facebook_shares: null, instagram_code: null, audience_comments: null, published: false,
 };
 
 /** Sanitize a slug: lowercase, strip non-alphanumeric (except hyphens), collapse hyphens */
@@ -549,14 +552,14 @@ function EpisodeEditor({
           <Textarea label="ما لم يظهر في الحلقة (خلف الكواليس)" rows={5} value={v.behind_the_scenes ?? ""} onChange={(e) => set("behind_the_scenes", e.target.value)} />
 
           <Textarea
-            label="تعليقات مختارة من الجمهور (كل تعليق في سطر، حتى 3، بلا أسماء)"
+            label="تعليقات مختارة من الجمهور (كل تعليق في سطر، بلا أسماء)"
             rows={4}
             value={comments}
             onChange={(e) => setComments(e.target.value)}
           />
 
           <Input label="رابط الريل على إنستغرام" dir="ltr" placeholder="https://www.instagram.com/reel/..." value={reel} onChange={(e) => setReel(e.target.value)} />
-          <p className="text-[11px] text-muted-foreground -mt-3">لتحديث أرقام كل الحلقات مرة واحدة استخدم «تحديث أرقام إنستغرام» أعلى الصفحة.</p>
+          <p className="text-[11px] text-muted-foreground -mt-3">لتحديث أرقام كل الحلقات مرة واحدة استخدم «تحديث أرقام إنستغرام وفيسبوك» أعلى الصفحة.</p>
 
           <div className="grid sm:grid-cols-3 gap-4">
             <Input label="إجمالي المشاهدات (إنستاجرام)" type="number" placeholder="مثال: 120500" value={v.instagram_views ?? ""} onChange={(e) => set("instagram_views", e.target.value ? Number(e.target.value) : null)} />
@@ -580,7 +583,6 @@ function EpisodeEditor({
               const code = reelCode(reel);
               if (reel.trim() && !code) { toast.error("رابط الريل غير صحيح"); return; }
               const picked = comments.split("\n").map((c) => c.trim()).filter(Boolean);
-              if (picked.length > 3) { toast.error("حتى 3 تعليقات فقط"); return; }
               onSave({ ...v, instagram_code: code, audience_comments: picked.length ? picked : null });
             }}
             disabled={saving}

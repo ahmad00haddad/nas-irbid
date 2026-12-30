@@ -1,3 +1,4 @@
+import { ViewsSplit } from "@/components/site/ViewsSplit";
 import { LivingNoon } from "@/components/site/Brand";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, Check } from "lucide-react";
@@ -15,7 +16,7 @@ const DESCRIPTION =
 async function fetchReach() {
   const { data, error } = await supabase
     .from("episodes")
-    .select("slug,instagram_views,instagram_likes,instagram_shares")
+    .select("slug,instagram_views,instagram_likes,instagram_shares,facebook_views,facebook_likes,facebook_shares")
     .eq("published", true);
   if (error) throw error;
   return data;
@@ -72,15 +73,19 @@ const rules = [
 
 function PartnersPage() {
   const { reach } = Route.useLoaderData();
-  const sum = (key: "instagram_views" | "instagram_likes" | "instagram_shares") =>
-    reach.reduce((total, ep) => total + (ep[key] ?? 0), 0);
+  const sum = (key: "views" | "likes" | "shares") =>
+    reach.reduce((total, ep) => total + (ep[`instagram_${key}`] ?? 0) + (ep[`facebook_${key}`] ?? 0), 0);
+  const facebookViews = reach.reduce((total, ep) => total + (ep.facebook_views ?? 0), 0);
   const stats = [
-    { value: sum("instagram_views"), label: "مشاهدة" },
-    { value: sum("instagram_likes"), label: "إعجاب" },
-    { value: sum("instagram_shares"), label: "مشاركة" },
+    { value: sum("views"), label: "مشاهدة" },
+    { value: sum("likes"), label: "إعجاب" },
+    { value: sum("shares"), label: "مشاركة" },
   ];
   const counted = reach.filter((ep) => ep.instagram_views).length;
-  const viewsOf = (slug: string) => reach.find((ep) => ep.slug === slug)?.instagram_views;
+  const viewsOf = (slug: string) => {
+    const ep = reach.find((e) => e.slug === slug);
+    return ep && (ep.instagram_views ?? 0) + (ep.facebook_views ?? 0);
+  };
   const { data } = useSiteSettings();
   const email = (data ?? DEFAULT_SETTINGS).contact_email;
   const mailto = `mailto:${email}?subject=${encodeURIComponent("شراكة مع ناس إربد")}`;
@@ -116,8 +121,9 @@ function PartnersPage() {
               </div>
             ))}
           </dl>
+          <ViewsSplit instagram={sum("views") - facebookViews} facebook={facebookViews} className="mx-auto mt-3" />
           <p className="mt-3 text-center text-xs text-muted-foreground">
-            حصيلة {counted} حلقة على منصات التواصل الاجتماعي، من دون إعلانات مدفوعة.
+            حصيلة {counted} حلقة على إنستغرام وفيسبوك، من دون إعلانات مدفوعة.
           </p>
         </section>
       )}
